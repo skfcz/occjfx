@@ -1,0 +1,41 @@
+{
+  "version": 6,
+  "cmakeMinimumRequired": { "major": 3, "minor": 25, "patch": 0 },
+  "configurePresets": [
+    {
+      "name": "base",
+      "hidden": true,
+      "generator": "Ninja",
+      "toolchainFile": "$env{VCPKG_ROOT}/scripts/buildsystems/vcpkg.cmake",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "VCPKG_MANIFEST_MODE": "ON",
+        "VCPKG_MANIFEST_INSTALL": "ON"
+      }
+    },
+    {
+      "name": "occbuild",
+      "displayName": "Prebuilt OCCT (../../occbuild) + vcpkg dependencies",
+      "inherits": "base",
+      "binaryDir": "${sourceDir}/build",
+      "cacheVariables": {
+        "VCPKG_TARGET_TRIPLET": "x64-linux",
+        "OpenCASCADE_DIR": "$env{OCCT_BUILD_DIR}"
+      }
+    },
+    {
+      "name": "vcpkg-occt",
+      "displayName": "OCCT built by vcpkg from the local checkout (overlay port)",
+      "inherits": "base",
+      "binaryDir": "${sourceDir}/build-vcpkg",
+      "cacheVariables": {
+        "VCPKG_TARGET_TRIPLET": "x64-linux-dynamic-release",
+        "VCPKG_MANIFEST_FEATURES": "occt"
+      }
+    }
+  ],
+  "buildPresets": [
+    { "name": "occbuild", "configurePreset": "occbuild" },
+    { "name": "vcpkg-occt", "configurePreset": "vcpkg-occt" }
+  ]
+}

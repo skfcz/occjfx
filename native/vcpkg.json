@@ -1,0 +1,37 @@
+{
+  "$schema": "https://raw.githubusercontent.com/microsoft/vcpkg-tool/main/docs/vcpkg.schema.json",
+  "name": "occjfx-native",
+  "version": "0.1.0",
+  "description": "C binding layer of OpenCascade for Java (FFM) and the offscreen viewer for JavaFX.",
+  "license": "LGPL-2.1-only",
+  "dependencies": [
+    {
+      "name": "vcpkg-cmake",
+      "host": true
+    },
+    {
+      "name": "opengl",
+      "platform": "!(android | ios | uwp | wasm32)"
+    },
+    {
+      "name": "freetype",
+      "default-features": false
+    },
+    "fontconfig"
+  ],
+  "features": {
+    "occt": {
+      "description": "Build OpenCascade itself with vcpkg, from the local OCCT checkout (overlay port OCCT/adm/vcpkg/ports/opencascade). Without this feature a prebuilt OCCT is used (OpenCASCADE_DIR).",
+      "dependencies": [
+        {
+          "name": "opencascade",
+          "default-features": false,
+          "features": [
+            "freetype",
+            "opengl"
+          ]
+        }
+      ]
+    }
+  }
+}

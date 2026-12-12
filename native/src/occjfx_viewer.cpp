@@ -1,0 +1,798 @@
+// occjfx offscreen viewer: OpenCascade V3d/AIS rendering into memory for JavaFX.
+//
+// How it works
+//  - OCCT needs a native window to create its OpenGL context. A small X11 window is created
+//    (Xw_Window) but never mapped, i.e. it never appears on screen.
+//  - The V3d_View is attached to an Aspect_NeutralWindow that shares the native handle and
+//    framebuffer configuration of that hidden window, but whose size can be set freely: it
+//    follows the size of the JavaFX node.
+//  - The view renders into a persistent offscreen framebuffer object (FBO) of that size; after
+//    every frame the FBO is read back (BufferDump) and copied as BGRA into the caller's memory,
+//    e.g. the ByteBuffer behind a JavaFX PixelBuffer / WritableImage.
+//  - Navigation (rotate / pan / zoom), dynamic highlighting and picking are provided by
+//    AIS_ViewController, fed with the mouse events forwarded from JavaFX.
+//
+// This mirrors the approach of the OpenCascade <-> VTK bridge (IVtk), where OCCT data is drawn
+// by another rendering system, but keeps the native OCCT renderer and exchanges pixels instead.
+
+#include "occjfx_viewer.h"
+
+#include <AIS_InteractiveContext.hxx>
+#include <AIS_Shape.hxx>
+#include <AIS_ViewController.hxx>
+#include <Aspect_DisplayConnection.hxx>
+#include <Aspect_NeutralWindow.hxx>
+#include <Aspect_ScrollDelta.hxx>
+#include <BRepBndLib.hxx>
+#include <Bnd_Box.hxx>
+#include <Graphic3d_Camera.hxx>
+#include <gp.hxx>
+#include <Graphic3d_RenderingParams.hxx>
+#include <Image_PixMap.hxx>
+#include <Message.hxx>
+#include <Standard_NullObject.hxx>
+#include <Standard_OutOfRange.hxx>
+#include <Standard_ProgramError.hxx>
+#include <OpenGl_GraphicDriver.hxx>
+#include <Prs3d_Drawer.hxx>
+#include <Prs3d_LineAspect.hxx>
+#include <Quantity_Color.hxx>
+#include <TopoDS_Shape.hxx>
+#include <V3d_View.hxx>
+#include <V3d_Viewer.hxx>
+#include <Xw_Window.hxx>
+
+#include <algorithm>
+#include <cstring>
+#include <map>
+#include <string>
+
+namespace
+{
+Aspect_VKeyMouse toOcctButtons(int32_t theButtons)
+{
+  Aspect_VKeyMouse aButtons = Aspect_VKeyMouse_NONE;
+  if ((theButtons & OCCJFX_MOUSE_LEFT) != 0)
+  {
+    aButtons |= Aspect_VKeyMouse_LeftButton;
+  }
+  if ((theButtons & OCCJFX_MOUSE_MIDDLE) != 0)
+  {
+    aButtons |= Aspect_VKeyMouse_MiddleButton;
+  }
+  if ((theButtons & OCCJFX_MOUSE_RIGHT) != 0)
+  {
+    aButtons |= Aspect_VKeyMouse_RightButton;
+  }
+  return aButtons;
+}
+
+Aspect_VKeyFlags toOcctFlags(int32_t theModifiers)
+{
+  Aspect_VKeyFlags aFlags = Aspect_VKeyFlags_NONE;
+  if ((theModifiers & OCCJFX_MOD_SHIFT) != 0)
+  {
+    aFlags |= Aspect_VKeyFlags_SHIFT;
+  }
+  if ((theModifiers & OCCJFX_MOD_CTRL) != 0)
+  {
+    aFlags |= Aspect_VKeyFlags_CTRL;
+  }
+  if ((theModifiers & OCCJFX_MOD_ALT) != 0)
+  {
+    aFlags |= Aspect_VKeyFlags_ALT;
+  }
+  if ((theModifiers & OCCJFX_MOD_META) != 0)
+  {
+    aFlags |= Aspect_VKeyFlags_META;
+  }
+  return aFlags;
+}
+
+Quantity_Color rgb(double theR, double theG, double theB)
+{
+  auto aClamp = [](double theV) { return std::min(1.0, std::max(0.0, theV)); };
+  return Quantity_Color(aClamp(theR), aClamp(theG), aClamp(theB), Quantity_TOC_sRGB);
+}
+} // namespace
+
+//! The viewer: OCCT viewer objects plus the AIS_ViewController input handling.
+struct occjfx_viewer : public AIS_ViewController
+{
+  occ::handle<Aspect_DisplayConnection>             myDisplay;
+  occ::handle<OpenGl_GraphicDriver>                 myDriver;
+  occ::handle<V3d_Viewer>                           myViewer;
+  occ::handle<V3d_View>                             myView;
+  occ::handle<AIS_InteractiveContext>               myContext;
+  occ::handle<Xw_Window>                            myHiddenWindow;
+  occ::handle<Aspect_NeutralWindow>                 myWindow;
+  occ::handle<Standard_Transient>                   myFbo;
+  Image_PixMap                                      myImage;
+  std::map<int32_t, occ::handle<AIS_Shape>>         myObjects;
+  NCollection_DataMap<unsigned int, AIS_MouseGesture> myDefaultGestures;
+  int32_t                                           myNextId        = 1;
+  int32_t                                           myWidth         = 0;
+  int32_t                                           myHeight        = 0;
+  int32_t                                           mySelectionMode = -1;
+  bool                                              myToRender      = true;
+  std::string                                       myGlInfo;
+
+  occjfx_viewer(int32_t theWidth, int32_t theHeight)
+  {
+    myWidth  = std::max(1, theWidth);
+    myHeight = std::max(1, theHeight);
+
+    myDisplay = new Aspect_DisplayConnection();
+    myDriver  = new OpenGl_GraphicDriver(myDisplay, false);
+    // the window is never shown: no buffer swaps, no vsync
+    myDriver->ChangeOptions().buffersNoSwap      = true;
+    myDriver->ChangeOptions().swapInterval       = 0;
+    myDriver->ChangeOptions().buffersOpaqueAlpha = true;
+
+    myViewer = new V3d_Viewer(myDriver);
+    myViewer->SetDefaultLights();
+    myViewer->SetLightOn();
+
+    myContext = new AIS_InteractiveContext(myViewer);
+    myContext->SetDisplayMode(AIS_Shaded, false);
+    myContext->SetAutomaticHilight(true);
+    myContext->DefaultDrawer()->SetFaceBoundaryDraw(true);
+    myContext->DefaultDrawer()->FaceBoundaryAspect()->SetColor(Quantity_NOC_GRAY20);
+    myContext->DefaultDrawer()->SetIsoOnTriangulation(false);
+
+    // hidden X11 window: provides the GLX framebuffer configuration and drawable for the context
+    myHiddenWindow = new Xw_Window(myDisplay, "occjfx offscreen", 0, 0, 16, 16);
+    myHiddenWindow->SetVirtual(true);
+
+    myWindow = new Aspect_NeutralWindow();
+    myWindow->SetNativeHandles(myHiddenWindow->NativeHandle(), 0, myHiddenWindow->NativeFBConfig());
+    myWindow->SetVirtual(true);
+    myWindow->SetSize(myWidth, myHeight);
+
+    myView = myViewer->CreateView();
+    myView->SetImmediateUpdate(false);
+    myView->SetWindow(myWindow);
+    myView->SetBgGradientColors(rgb(0.86, 0.89, 0.94), rgb(0.42, 0.47, 0.56), Aspect_GradientFillMethod_Vertical, false);
+    myView->TriedronDisplay(Aspect_TOTP_LEFT_LOWER, Quantity_NOC_GOLD, 0.08, V3d_ZBUFFER);
+    myView->ChangeRenderingParams().NbMsaaSamples           = 4;
+    myView->ChangeRenderingParams().IsAntialiasingEnabled   = true;
+    myView->ChangeRenderingParams().ToShowStats             = false;
+    myView->SetProj(V3d_XposYnegZpos);
+    myView->Camera()->SetProjectionType(Graphic3d_Camera::Projection_Orthographic);
+
+    createFbo();
+  }
+
+  ~occjfx_viewer() override
+  {
+    myContext->RemoveAll(false);
+    if (!myFbo.IsNull())
+    {
+      myView->View()->SetFBO(occ::handle<Standard_Transient>());
+      myView->View()->FBORelease(myFbo);
+    }
+    myView->Remove();
+  }
+
+  //! (Re)creates the offscreen framebuffer with the current size.
+  void createFbo()
+  {
+    if (!myFbo.IsNull())
+    {
+      myView->View()->SetFBO(occ::handle<Standard_Transient>());
+      myView->View()->FBORelease(myFbo);
+    }
+    myFbo = myView->View()->FBOCreate(myWidth, myHeight);
+    if (myFbo.IsNull())
+    {
+      throw Standard_ProgramError("occjfx: cannot create an OpenGL framebuffer object");
+    }
+    myView->View()->SetFBO(myFbo);
+    myImage.Clear();
+    myImage.InitZero(Image_Format_BGRA, (size_t)myWidth, (size_t)myHeight);
+    myView->MustBeResized();
+    myView->Invalidate();
+    myToRender = true;
+  }
+
+  void resize(int32_t theWidth, int32_t theHeight)
+  {
+    theWidth  = std::max(1, theWidth);
+    theHeight = std::max(1, theHeight);
+    if (theWidth == myWidth && theHeight == myHeight)
+    {
+      return;
+    }
+    myWidth  = theWidth;
+    myHeight = theHeight;
+    myWindow->SetSize(myWidth, myHeight);
+    createFbo();
+  }
+
+  void invalidate()
+  {
+    myView->Invalidate();
+    myToRender = true;
+  }
+
+  bool render(uint8_t* theDst, int32_t theStride)
+  {
+    myToRender = false;
+    // apply queued navigation / highlighting; redraws the (FBO bound) view if invalidated
+    FlushViewEvents(myContext, myView, true);
+    if (myView->IsInvalidated())
+    {
+      myView->Redraw();
+    }
+    else if (myView->IsInvalidatedImmediate())
+    {
+      myView->RedrawImmediate();
+    }
+    if (!myView->View()->BufferDump(myImage, Graphic3d_BT_RGBA))
+    {
+      return false;
+    }
+    if (myGlInfo.empty())
+    {
+      NCollection_IndexedDataMap<TCollection_AsciiString, TCollection_AsciiString> aDict;
+      myView->DiagnosticInformation(aDict, Graphic3d_DiagnosticInfo_Basic);
+      for (NCollection_IndexedDataMap<TCollection_AsciiString, TCollection_AsciiString>::Iterator anIt(aDict);
+           anIt.More(); anIt.Next())
+      {
+        myGlInfo += std::string(anIt.Key().ToCString()) + ": " + anIt.Value().ToCString() + "\n";
+      }
+    }
+    // copy rows and force opaque alpha; Image_PixMap::Row() maps logical rows (0 = top) to
+    // memory, whatever the row order of the OpenGL read back is
+    const size_t aRowBytes = (size_t)myWidth * 4;
+    for (int32_t aRow = 0; aRow < myHeight; ++aRow)
+    {
+      const uint8_t* aSrc = myImage.Row((size_t)aRow);
+      uint8_t*       aOut = theDst + (size_t)aRow * (size_t)theStride;
+      std::memcpy(aOut, aSrc, aRowBytes);
+      for (size_t aPx = 3; aPx < aRowBytes; aPx += 4)
+      {
+        aOut[aPx] = 255;
+      }
+    }
+    myToRender = myToRender || toAskNextFrame();
+    return true;
+  }
+
+  // AIS_ViewController: object picked / selection changed -> new frame
+  void OnSelectionChanged(const occ::handle<AIS_InteractiveContext>&, const occ::handle<V3d_View>&) override
+  {
+    myToRender = true;
+  }
+
+  int32_t display(const TopoDS_Shape& theShape,
+                  const Quantity_Color& theColor,
+                  double                theTransparency,
+                  int32_t               theMode)
+  {
+    occ::handle<AIS_Shape> aPrs = new AIS_Shape(theShape);
+    aPrs->SetColor(theColor);
+    // face boundaries are drawn per object (the setting is not inherited once SetColor()
+    // gave the object its own drawer aspects)
+    aPrs->Attributes()->SetFaceBoundaryDraw(myContext->DefaultDrawer()->FaceBoundaryDraw());
+    aPrs->Attributes()->SetFaceBoundaryAspect(new Prs3d_LineAspect(Quantity_NOC_GRAY25, Aspect_TOL_SOLID, 1.0));
+    if (theTransparency > 0.0)
+    {
+      aPrs->SetTransparency(std::min(1.0, theTransparency));
+    }
+    myContext->Display(aPrs, theMode == OCCJFX_WIREFRAME ? AIS_WireFrame : AIS_Shaded, 0, false);
+    applySelectionMode(aPrs);
+    const int32_t anId = myNextId++;
+    myObjects[anId]    = aPrs;
+    invalidate();
+    return anId;
+  }
+
+  occ::handle<AIS_Shape> object(int32_t theId) const
+  {
+    auto anIt = myObjects.find(theId);
+    return anIt == myObjects.end() ? occ::handle<AIS_Shape>() : anIt->second;
+  }
+
+  int32_t idOf(const occ::handle<AIS_InteractiveObject>& theObj) const
+  {
+    for (const auto& aPair : myObjects)
+    {
+      if (aPair.second == theObj)
+      {
+        return aPair.first;
+      }
+    }
+    return 0;
+  }
+
+  void applySelectionMode(const occ::handle<AIS_Shape>& thePrs)
+  {
+    myContext->Deactivate(thePrs);
+    const int aMode = mySelectionMode < 0 ? 0 : AIS_Shape::SelectionMode((TopAbs_ShapeEnum)mySelectionMode);
+    myContext->Activate(thePrs, aMode);
+  }
+
+  //! Positions the i-th selected entity; returns false if out of range.
+  bool seekSelected(int32_t theIndex)
+  {
+    int32_t anI = 0;
+    for (myContext->InitSelected(); myContext->MoreSelected(); myContext->NextSelected(), ++anI)
+    {
+      if (anI == theIndex)
+      {
+        return true;
+      }
+    }
+    return false;
+  }
+};
+
+// =============================================================================================
+// C API
+// =============================================================================================
+
+#define OCCJFX_GUARD_BEGIN                                                                         \
+  try                                                                                              \
+  {
+#define OCCJFX_GUARD_END(theRet)                                                                   \
+  }                                                                                                \
+  catch (...)                                                                                      \
+  {                                                                                                \
+    occjfx::handle_exception();                                                                    \
+  }                                                                                                \
+  return theRet;
+
+extern "C" {
+
+OCCJFX_API occjfx_viewer* occjfx_viewer_create(int32_t theWidth, int32_t theHeight)
+{
+  OCCJFX_GUARD_BEGIN
+  return new occjfx_viewer(theWidth, theHeight);
+  OCCJFX_GUARD_END(nullptr)
+}
+
+OCCJFX_API void occjfx_viewer_destroy(occjfx_viewer* theViewer)
+{
+  OCCJFX_GUARD_BEGIN
+  delete theViewer;
+  return;
+  OCCJFX_GUARD_END()
+}
+
+OCCJFX_API bool occjfx_viewer_resize(occjfx_viewer* theViewer, int32_t theWidth, int32_t theHeight)
+{
+  OCCJFX_GUARD_BEGIN
+  theViewer->resize(theWidth, theHeight);
+  return true;
+  OCCJFX_GUARD_END(false)
+}
+
+OCCJFX_API int32_t occjfx_viewer_width(const occjfx_viewer* theViewer)
+{
+  return theViewer->myWidth;
+}
+
+OCCJFX_API int32_t occjfx_viewer_height(const occjfx_viewer* theViewer)
+{
+  return theViewer->myHeight;
+}
+
+OCCJFX_API int32_t occjfx_viewer_display(occjfx_viewer*         theViewer,
+                                         const occ_TopoDS_Shape* theShape,
+                                         double                  theR,
+                                         double                  theG,
+                                         double                  theB,
+                                         double                  theTransparency,
+                                         int32_t                 theMode)
+{
+  OCCJFX_GUARD_BEGIN
+  const TopoDS_Shape* aShape = reinterpret_cast<const TopoDS_Shape*>(theShape);
+  if (aShape == nullptr || aShape->IsNull())
+  {
+    throw Standard_NullObject("occjfx_viewer_display: null shape");
+  }
+  return theViewer->display(*aShape, rgb(theR, theG, theB), theTransparency, theMode);
+  OCCJFX_GUARD_END(0)
+}
+
+OCCJFX_API bool occjfx_viewer_remove(occjfx_viewer* theViewer, int32_t theId)
+{
+  OCCJFX_GUARD_BEGIN
+  occ::handle<AIS_Shape> aPrs = theViewer->object(theId);
+  if (aPrs.IsNull())
+  {
+    return false;
+  }
+  theViewer->myContext->Remove(aPrs, false);
+  theViewer->myObjects.erase(theId);
+  theViewer->invalidate();
+  return true;
+  OCCJFX_GUARD_END(false)
+}
+
+OCCJFX_API bool occjfx_viewer_set_color(occjfx_viewer* theViewer, int32_t theId, double theR, double theG, double theB)
+{
+  OCCJFX_GUARD_BEGIN
+  occ::handle<AIS_Shape> aPrs = theViewer->object(theId);
+  if (aPrs.IsNull())
+  {
+    return false;
+  }
+  theViewer->myContext->SetColor(aPrs, rgb(theR, theG, theB), false);
+  theViewer->invalidate();
+  return true;
+  OCCJFX_GUARD_END(false)
+}
+
+OCCJFX_API bool occjfx_viewer_set_transparency(occjfx_viewer* theViewer, int32_t theId, double theTransparency)
+{
+  OCCJFX_GUARD_BEGIN
+  occ::handle<AIS_Shape> aPrs = theViewer->object(theId);
+  if (aPrs.IsNull())
+  {
+    return false;
+  }
+  theViewer->myContext->SetTransparency(aPrs, std::min(1.0, std::max(0.0, theTransparency)), false);
+  theViewer->invalidate();
+  return true;
+  OCCJFX_GUARD_END(false)
+}
+
+OCCJFX_API bool occjfx_viewer_set_object_display_mode(occjfx_viewer* theViewer, int32_t theId, int32_t theMode)
+{
+  OCCJFX_GUARD_BEGIN
+  occ::handle<AIS_Shape> aPrs = theViewer->object(theId);
+  if (aPrs.IsNull())
+  {
+    return false;
+  }
+  theViewer->myContext->SetDisplayMode(aPrs, theMode == OCCJFX_WIREFRAME ? AIS_WireFrame : AIS_Shaded, false);
+  theViewer->invalidate();
+  return true;
+  OCCJFX_GUARD_END(false)
+}
+
+OCCJFX_API void occjfx_viewer_clear(occjfx_viewer* theViewer)
+{
+  OCCJFX_GUARD_BEGIN
+  theViewer->myContext->RemoveAll(false);
+  theViewer->myObjects.clear();
+  theViewer->invalidate();
+  return;
+  OCCJFX_GUARD_END()
+}
+
+OCCJFX_API void occjfx_viewer_set_display_mode(occjfx_viewer* theViewer, int32_t theMode)
+{
+  OCCJFX_GUARD_BEGIN
+  theViewer->myContext->SetDisplayMode(theMode == OCCJFX_WIREFRAME ? AIS_WireFrame : AIS_Shaded, false);
+  for (const auto& aPair : theViewer->myObjects)
+  {
+    theViewer->myContext->SetDisplayMode(aPair.second,
+                                         theMode == OCCJFX_WIREFRAME ? AIS_WireFrame : AIS_Shaded,
+                                         false);
+  }
+  theViewer->invalidate();
+  return;
+  OCCJFX_GUARD_END()
+}
+
+OCCJFX_API void occjfx_viewer_set_edges_visible(occjfx_viewer* theViewer, bool theVisible)
+{
+  OCCJFX_GUARD_BEGIN
+  theViewer->myContext->DefaultDrawer()->SetFaceBoundaryDraw(theVisible);
+  for (const auto& aPair : theViewer->myObjects)
+  {
+    aPair.second->Attributes()->SetFaceBoundaryDraw(theVisible);
+    theViewer->myContext->Redisplay(aPair.second, false);
+  }
+  theViewer->invalidate();
+  return;
+  OCCJFX_GUARD_END()
+}
+
+OCCJFX_API void occjfx_viewer_fit_all(occjfx_viewer* theViewer)
+{
+  OCCJFX_GUARD_BEGIN
+  theViewer->myView->FitAll(0.05, false);
+  theViewer->invalidate();
+  return;
+  OCCJFX_GUARD_END()
+}
+
+OCCJFX_API void occjfx_viewer_set_view(occjfx_viewer* theViewer, int32_t theOrientation)
+{
+  OCCJFX_GUARD_BEGIN
+  V3d_TypeOfOrientation anOrient = V3d_XposYnegZpos;
+  switch (theOrientation)
+  {
+    case OCCJFX_VIEW_FRONT:
+      anOrient = V3d_Yneg;
+      break;
+    case OCCJFX_VIEW_BACK:
+      anOrient = V3d_Ypos;
+      break;
+    case OCCJFX_VIEW_TOP:
+      anOrient = V3d_Zpos;
+      break;
+    case OCCJFX_VIEW_BOTTOM:
+      anOrient = V3d_Zneg;
+      break;
+    case OCCJFX_VIEW_LEFT:
+      anOrient = V3d_Xneg;
+      break;
+    case OCCJFX_VIEW_RIGHT:
+      anOrient = V3d_Xpos;
+      break;
+    default:
+      break;
+  }
+  theViewer->myView->SetProj(anOrient, false);
+  theViewer->myView->FitAll(0.05, false);
+  theViewer->invalidate();
+  return;
+  OCCJFX_GUARD_END()
+}
+
+OCCJFX_API void occjfx_viewer_set_perspective(occjfx_viewer* theViewer, bool thePerspective)
+{
+  OCCJFX_GUARD_BEGIN
+  theViewer->myView->Camera()->SetProjectionType(thePerspective ? Graphic3d_Camera::Projection_Perspective
+                                                                 : Graphic3d_Camera::Projection_Orthographic);
+  theViewer->invalidate();
+  return;
+  OCCJFX_GUARD_END()
+}
+
+OCCJFX_API void occjfx_viewer_set_background(occjfx_viewer* theViewer,
+                                             double         theTopR,
+                                             double         theTopG,
+                                             double         theTopB,
+                                             double         theBottomR,
+                                             double         theBottomG,
+                                             double         theBottomB)
+{
+  OCCJFX_GUARD_BEGIN
+  theViewer->myView->SetBgGradientColors(rgb(theTopR, theTopG, theTopB),
+                                         rgb(theBottomR, theBottomG, theBottomB),
+                                         Aspect_GradientFillMethod_Vertical,
+                                         false);
+  theViewer->invalidate();
+  return;
+  OCCJFX_GUARD_END()
+}
+
+OCCJFX_API void occjfx_viewer_set_axes_visible(occjfx_viewer* theViewer, bool theVisible)
+{
+  OCCJFX_GUARD_BEGIN
+  if (theVisible)
+  {
+    theViewer->myView->TriedronDisplay(Aspect_TOTP_LEFT_LOWER, Quantity_NOC_GOLD, 0.08, V3d_ZBUFFER);
+  }
+  else
+  {
+    theViewer->myView->TriedronErase();
+  }
+  theViewer->invalidate();
+  return;
+  OCCJFX_GUARD_END()
+}
+
+OCCJFX_API void occjfx_viewer_set_camera(occjfx_viewer* theViewer,
+                                         double         theEyeX,
+                                         double         theEyeY,
+                                         double         theEyeZ,
+                                         double         theCenterX,
+                                         double         theCenterY,
+                                         double         theCenterZ,
+                                         double         theUpX,
+                                         double         theUpY,
+                                         double         theUpZ,
+                                         double         theFovyOrHeight,
+                                         bool           thePerspective)
+{
+  OCCJFX_GUARD_BEGIN
+  const gp_Pnt anEye(theEyeX, theEyeY, theEyeZ);
+  const gp_Pnt aCenter(theCenterX, theCenterY, theCenterZ);
+  if (anEye.Distance(aCenter) <= gp::Resolution())
+  {
+    throw Standard_ProgramError("occjfx_viewer_set_camera: eye and center coincide");
+  }
+  const occ::handle<Graphic3d_Camera>& aCam = theViewer->myView->Camera();
+  aCam->SetProjectionType(thePerspective ? Graphic3d_Camera::Projection_Perspective
+                                         : Graphic3d_Camera::Projection_Orthographic);
+  aCam->SetEyeAndCenter(anEye, aCenter);
+  aCam->SetUp(gp_Dir(theUpX, theUpY, theUpZ));
+  aCam->OrthogonalizeUp();
+  if (thePerspective)
+  {
+    aCam->SetFOVy(std::min(170.0, std::max(1.0, theFovyOrHeight)));
+  }
+  else if (theFovyOrHeight > 0.0)
+  {
+    aCam->SetScale(theFovyOrHeight);
+  }
+  theViewer->myView->Invalidate();
+  theViewer->myToRender = true;
+  return;
+  OCCJFX_GUARD_END()
+}
+
+OCCJFX_API void occjfx_viewer_get_camera(occjfx_viewer* theViewer, double* theOut)
+{
+  OCCJFX_GUARD_BEGIN
+  const occ::handle<Graphic3d_Camera>& aCam = theViewer->myView->Camera();
+  const gp_Pnt                         anEye   = aCam->Eye();
+  const gp_Pnt                         aCenter = aCam->Center();
+  const gp_Dir                         anUp    = aCam->Up();
+  const double aValues[12] = {anEye.X(),   anEye.Y(),   anEye.Z(),   aCenter.X(),  aCenter.Y(),
+                              aCenter.Z(), anUp.X(),    anUp.Y(),    anUp.Z(),     aCam->FOVy(),
+                              aCam->Scale(), aCam->IsOrthographic() ? 0.0 : 1.0};
+  std::memcpy(theOut, aValues, sizeof(aValues));
+  return;
+  OCCJFX_GUARD_END()
+}
+
+OCCJFX_API bool occjfx_viewer_bounding_box(occjfx_viewer* theViewer, double* theOut)
+{
+  OCCJFX_GUARD_BEGIN
+  Bnd_Box aBox;
+  for (const auto& aPair : theViewer->myObjects)
+  {
+    BRepBndLib::Add(aPair.second->Shape(), aBox);
+  }
+  if (aBox.IsVoid())
+  {
+    return false;
+  }
+  aBox.Get(theOut[0], theOut[1], theOut[2], theOut[3], theOut[4], theOut[5]);
+  return true;
+  OCCJFX_GUARD_END(false)
+}
+
+OCCJFX_API void occjfx_viewer_set_antialiasing(occjfx_viewer* theViewer, int32_t theSamples)
+{
+  OCCJFX_GUARD_BEGIN
+  theViewer->myView->ChangeRenderingParams().NbMsaaSamples         = std::max(0, theSamples);
+  theViewer->myView->ChangeRenderingParams().IsAntialiasingEnabled = theSamples > 0;
+  theViewer->invalidate();
+  return;
+  OCCJFX_GUARD_END()
+}
+
+OCCJFX_API bool occjfx_viewer_mouse_move(occjfx_viewer* theViewer,
+                                         int32_t        theX,
+                                         int32_t        theY,
+                                         int32_t        theButtons,
+                                         int32_t        theModifiers)
+{
+  OCCJFX_GUARD_BEGIN
+  const bool toRedraw = theViewer->UpdateMousePosition(NCollection_Vec2<int>(theX, theY),
+                                                       toOcctButtons(theButtons),
+                                                       toOcctFlags(theModifiers),
+                                                       false);
+  // dynamic highlighting is evaluated lazily in FlushViewEvents: always render a frame
+  theViewer->myToRender = true;
+  return toRedraw || true;
+  OCCJFX_GUARD_END(false)
+}
+
+OCCJFX_API bool occjfx_viewer_mouse_buttons(occjfx_viewer* theViewer,
+                                            int32_t        theX,
+                                            int32_t        theY,
+                                            int32_t        theButtons,
+                                            int32_t        theModifiers)
+{
+  OCCJFX_GUARD_BEGIN
+  theViewer->UpdateMouseButtons(NCollection_Vec2<int>(theX, theY),
+                                toOcctButtons(theButtons),
+                                toOcctFlags(theModifiers),
+                                false);
+  theViewer->myToRender = true;
+  return true;
+  OCCJFX_GUARD_END(false)
+}
+
+OCCJFX_API bool occjfx_viewer_mouse_scroll(occjfx_viewer* theViewer, int32_t theX, int32_t theY, double theDelta)
+{
+  OCCJFX_GUARD_BEGIN
+  theViewer->UpdateZoom(Aspect_ScrollDelta(NCollection_Vec2<int>(theX, theY), theDelta));
+  theViewer->myToRender = true;
+  return true;
+  OCCJFX_GUARD_END(false)
+}
+
+OCCJFX_API void occjfx_viewer_set_navigation_enabled(occjfx_viewer* theViewer, bool theEnabled)
+{
+  OCCJFX_GUARD_BEGIN
+  if (!theEnabled && !theViewer->MouseGestureMap().IsEmpty())
+  {
+    theViewer->myDefaultGestures = theViewer->MouseGestureMap();
+    theViewer->ChangeMouseGestureMap().Clear();
+  }
+  else if (theEnabled && theViewer->MouseGestureMap().IsEmpty())
+  {
+    theViewer->ChangeMouseGestureMap() = theViewer->myDefaultGestures;
+  }
+  theViewer->SetAllowRotation(theEnabled);
+  theViewer->SetAllowPanning(theEnabled);
+  theViewer->SetAllowZooming(theEnabled);
+  return;
+  OCCJFX_GUARD_END()
+}
+
+OCCJFX_API void occjfx_viewer_set_selection_mode(occjfx_viewer* theViewer, int32_t theShapeType)
+{
+  OCCJFX_GUARD_BEGIN
+  theViewer->mySelectionMode = theShapeType < 0 || theShapeType > (int32_t)TopAbs_VERTEX ? -1 : theShapeType;
+  theViewer->myContext->ClearSelected(false);
+  for (const auto& aPair : theViewer->myObjects)
+  {
+    theViewer->applySelectionMode(aPair.second);
+  }
+  theViewer->invalidate();
+  return;
+  OCCJFX_GUARD_END()
+}
+
+OCCJFX_API int32_t occjfx_viewer_selection_count(occjfx_viewer* theViewer)
+{
+  OCCJFX_GUARD_BEGIN
+  return theViewer->myContext->NbSelected();
+  OCCJFX_GUARD_END(0)
+}
+
+OCCJFX_API occ_TopoDS_Shape* occjfx_viewer_selected_shape(occjfx_viewer* theViewer, int32_t theIndex)
+{
+  OCCJFX_GUARD_BEGIN
+  if (!theViewer->seekSelected(theIndex) || !theViewer->myContext->HasSelectedShape())
+  {
+    return nullptr;
+  }
+  return reinterpret_cast<occ_TopoDS_Shape*>(new TopoDS_Shape(theViewer->myContext->SelectedShape()));
+  OCCJFX_GUARD_END(nullptr)
+}
+
+OCCJFX_API int32_t occjfx_viewer_selected_id(occjfx_viewer* theViewer, int32_t theIndex)
+{
+  OCCJFX_GUARD_BEGIN
+  if (!theViewer->seekSelected(theIndex))
+  {
+    return 0;
+  }
+  return theViewer->idOf(theViewer->myContext->SelectedInteractive());
+  OCCJFX_GUARD_END(0)
+}
+
+OCCJFX_API void occjfx_viewer_clear_selection(occjfx_viewer* theViewer)
+{
+  OCCJFX_GUARD_BEGIN
+  theViewer->myContext->ClearSelected(false);
+  theViewer->invalidate();
+  return;
+  OCCJFX_GUARD_END()
+}
+
+OCCJFX_API bool occjfx_viewer_render(occjfx_viewer* theViewer, void* theDst, int32_t theStride)
+{
+  OCCJFX_GUARD_BEGIN
+  if (theDst == nullptr || theStride < theViewer->myWidth * 4)
+  {
+    throw Standard_OutOfRange("occjfx_viewer_render: destination buffer too small");
+  }
+  return theViewer->render(static_cast<uint8_t*>(theDst), theStride);
+  OCCJFX_GUARD_END(false)
+}
+
+OCCJFX_API bool occjfx_viewer_needs_render(occjfx_viewer* theViewer)
+{
+  return theViewer->myToRender;
+}
+
+OCCJFX_API const char* occjfx_viewer_gl_info(occjfx_viewer* theViewer)
+{
+  return theViewer->myGlInfo.c_str();
+}
+
+} // extern "C"

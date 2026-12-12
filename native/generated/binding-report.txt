@@ -1,0 +1,1043 @@
+occjfx binding report
+=====================
+classes:   101
+enums:     26
+functions: 1787
+skipped:   465
+
+Bound classes
+-------------
+Standard_Transient                       2 ctors, 3 methods, transient
+TopLoc_Location                          3 ctors, 15 methods
+gp                                       0 ctors, 16 methods
+gp_XYZ                                   2 ctors, 42 methods
+gp_Trsf                                  1 ctors, 33 methods
+gp_XY                                    2 ctors, 34 methods
+gp_Pnt2d                                 3 ctors, 27 methods
+gp_Vec2d                                 5 ctors, 46 methods
+gp_Dir2d                                 4 ctors, 25 methods
+gp_Ax2d                                  2 ctors, 23 methods
+gp_Vec                                   5 ctors, 58 methods
+gp_Dir                                   5 ctors, 37 methods
+gp_Pnt                                   3 ctors, 34 methods
+TopoDS_Shape                             1 ctors, 44 methods
+BRepBuilderAPI_Command                   0 ctors, 2 methods
+BRepBuilderAPI_MakeShape                 0 ctors, 3 methods, extends BRepBuilderAPI_Command
+BRepAlgoAPI_Algo                         0 ctors, 1 methods, extends BRepBuilderAPI_MakeShape
+TopoDS_Vertex                            1 ctors, 0 methods, extends TopoDS_Shape
+TopExp                                   1 ctors, 8 methods
+BRepAlgoAPI_BuilderAlgo                  1 ctors, 17 methods, extends BRepAlgoAPI_Algo
+BRepAlgoAPI_BooleanOperation             1 ctors, 5 methods, extends BRepAlgoAPI_BuilderAlgo
+BRepAlgoAPI_Common                       2 ctors, 0 methods, extends BRepAlgoAPI_BooleanOperation
+BRepAlgoAPI_Cut                          2 ctors, 0 methods, extends BRepAlgoAPI_BooleanOperation
+BRepAlgoAPI_Fuse                         2 ctors, 0 methods, extends BRepAlgoAPI_BooleanOperation
+BRepAlgoAPI_Section                      11 ctors, 12 methods, extends BRepAlgoAPI_BooleanOperation
+BRepBndLib                               1 ctors, 6 methods
+BRepBuilderAPI_MakeEdge                  17 ctors, 11 methods, extends BRepBuilderAPI_MakeShape
+BRepBuilderAPI_MakeFace                  13 ctors, 7 methods, extends BRepBuilderAPI_MakeShape
+TopoDS_Edge                              1 ctors, 0 methods, extends TopoDS_Shape
+BRepBuilderAPI_MakePolygon               11 ctors, 9 methods, extends BRepBuilderAPI_MakeShape
+BRepBuilderAPI_MakeVertex                1 ctors, 1 methods, extends BRepBuilderAPI_MakeShape
+Bnd_Box                                  2 ctors, 55 methods
+BRepBuilderAPI_MakeWire                  7 ctors, 7 methods, extends BRepBuilderAPI_MakeShape
+TopoDS_Face                              1 ctors, 0 methods, extends TopoDS_Shape
+BRepBuilderAPI_ModifyShape               0 ctors, 1 methods, extends BRepBuilderAPI_MakeShape
+BRepBuilderAPI_Sewing                    6 ctors, 46 methods, transient, extends Standard_Transient
+BRepBuilderAPI_Transform                 4 ctors, 4 methods, extends BRepBuilderAPI_ModifyShape
+gp_Ax1                                   2 ctors, 27 methods
+gp_Ax2                                   3 ctors, 29 methods
+gp_Circ                                  2 ctors, 31 methods
+gp_Lin                                   3 ctors, 31 methods
+BRepFilletAPI_LocalOperation             0 ctors, 17 methods, extends BRepBuilderAPI_MakeShape
+Geom_Geometry                            0 ctors, 18 methods, transient, extends Standard_Transient
+Geom_Curve                               0 ctors, 21 methods, transient, extends Geom_Geometry
+Geom_Surface                             0 ctors, 28 methods, transient, extends Geom_Geometry
+gp_Ax3                                   4 ctors, 35 methods
+gp_Pln                                   4 ctors, 39 methods
+BRepFilletAPI_MakeChamfer                1 ctors, 32 methods, extends BRepFilletAPI_LocalOperation
+BRepFilletAPI_MakeFillet                 2 ctors, 44 methods, extends BRepFilletAPI_LocalOperation
+BRepGProp                                1 ctors, 29 methods
+BRepMesh_DiscretRoot                     0 ctors, 5 methods, transient, extends Standard_Transient
+BRepMesh_IncrementalMesh                 5 ctors, 6 methods, transient, extends BRepMesh_DiscretRoot
+TopoDS_Wire                              1 ctors, 0 methods, extends TopoDS_Shape
+BRepPrimAPI_MakeSweep                    0 ctors, 2 methods, extends BRepBuilderAPI_MakeShape
+BRepOffsetAPI_MakePipe                   4 ctors, 5 methods, extends BRepPrimAPI_MakeSweep
+TopoDS_Compound                          1 ctors, 0 methods, extends TopoDS_Shape
+BRepOffsetAPI_MakeOffsetShape            1 ctors, 10 methods, extends BRepBuilderAPI_MakeShape
+BRepOffsetAPI_MakeThickSolid             1 ctors, 2 methods, extends BRepOffsetAPI_MakeOffsetShape
+BRepOffsetAPI_ThruSections               4 ctors, 25 methods, extends BRepBuilderAPI_MakeShape
+TopoDS_Builder                           1 ctors, 7 methods
+TopoDS_Shell                             1 ctors, 0 methods, extends TopoDS_Shape
+TopoDS_Solid                             1 ctors, 0 methods, extends TopoDS_Shape
+TopoDS_CompSolid                         1 ctors, 0 methods, extends TopoDS_Shape
+BRep_Builder                             1 ctors, 31 methods, extends TopoDS_Builder
+BRep_Tool                                1 ctors, 36 methods
+BRepPrimAPI_MakeBox                      5 ctors, 13 methods, extends BRepBuilderAPI_MakeShape
+BRepPrimAPI_MakeOneAxis                  0 ctors, 4 methods, extends BRepBuilderAPI_MakeShape
+BRepPrimAPI_MakeCone                     4 ctors, 0 methods, extends BRepPrimAPI_MakeOneAxis
+BRepPrimAPI_MakeCylinder                 4 ctors, 0 methods, extends BRepPrimAPI_MakeOneAxis
+BRepPrimAPI_MakePrism                    7 ctors, 6 methods, extends BRepPrimAPI_MakeSweep
+BRepPrimAPI_MakeRevol                    4 ctors, 7 methods, extends BRepPrimAPI_MakeSweep
+BRepPrimAPI_MakeSphere                   12 ctors, 0 methods, extends BRepPrimAPI_MakeOneAxis
+BRepPrimAPI_MakeTorus                    8 ctors, 0 methods, extends BRepPrimAPI_MakeOneAxis
+BRepPrimAPI_MakeWedge                    4 ctors, 3 methods, extends BRepBuilderAPI_MakeShape
+BRepTools                                1 ctors, 39 methods
+GC_Root                                  1 ctors, 3 methods
+Geom_BoundedCurve                        0 ctors, 3 methods, transient, extends Geom_Curve
+Geom_TrimmedCurve                        3 ctors, 22 methods, transient, extends Geom_BoundedCurve
+GC_MakeArcOfCircle                       5 ctors, 1 methods, extends GC_Root
+Geom_Conic                               0 ctors, 14 methods, transient, extends Geom_Curve
+Geom_Circle                              2 ctors, 15 methods, transient, extends Geom_Conic
+GC_MakeCircle                            8 ctors, 1 methods, extends GC_Root
+Geom_Line                                3 ctors, 21 methods, transient, extends Geom_Curve
+GC_MakeLine                              5 ctors, 1 methods, extends GC_Root
+GC_MakeSegment                           4 ctors, 1 methods, extends GC_Root
+GProp_GProps                             2 ctors, 7 methods
+Geom_ElementarySurface                   0 ctors, 14 methods, transient, extends Geom_Surface
+Geom_CylindricalSurface                  1 ctors, 18 methods, transient, extends Geom_ElementarySurface
+Geom_Plane                               4 ctors, 20 methods, transient, extends Geom_ElementarySurface
+Geom_SphericalSurface                    1 ctors, 19 methods, transient, extends Geom_ElementarySurface
+XSControl_Reader                         2 ctors, 19 methods
+IGESControl_Reader                       1 ctors, 4 methods, extends XSControl_Reader
+Quantity_Color                           3 ctors, 36 methods
+STEPControl_Reader                       1 ctors, 6 methods, extends XSControl_Reader
+STEPControl_Writer                       1 ctors, 8 methods
+StlAPI_Reader                            1 ctors, 1 methods
+StlAPI_Writer                            1 ctors, 2 methods
+TopoDS_Iterator                          4 ctors, 6 methods
+TopExp_Explorer                          3 ctors, 10 methods
+TopoDS                                   0 ctors, 8 methods
+gp_Quaternion                            5 ctors, 35 methods
+
+Skipped declarations
+--------------------
+Standard_Transient: const opencascade::handle<Standard_Type> & get_type_descriptor()
+    -> return type: class Standard_Type is not bound
+Standard_Transient: const opencascade::handle<Standard_Type> & DynamicType() const
+    -> return type: class Standard_Type is not bound
+Standard_Transient: bool IsInstance(const opencascade::handle<Standard_Type> & theType) const
+    -> parameter 'theType': class Standard_Type is not bound
+Standard_Transient: bool IsKind(const opencascade::handle<Standard_Type> & theType) const
+    -> parameter 'theType': class Standard_Type is not bound
+Standard_Transient: Standard_Transient * This() const
+    -> excluded by configuration
+Standard_Transient: int GetRefCount() const
+    -> excluded by configuration
+Standard_Transient: void IncrementRefCounter()
+    -> excluded by configuration
+Standard_Transient: int DecrementRefCounter()
+    -> excluded by configuration
+Standard_Transient: void Delete() const
+    -> excluded by configuration
+TopLoc_Location: TopLoc_Location(const occ::handle<TopLoc_Datum3D> & D)
+    -> parameter 'D': class TopLoc_Datum3D is not bound
+TopLoc_Location: const occ::handle<TopLoc_Datum3D> & FirstDatum() const
+    -> return type: class TopLoc_Datum3D is not bound
+TopLoc_Location: void DumpJson(Standard_OStream & theOStream, int theDepth = ...) const
+    -> excluded by configuration
+TopLoc_Location: void ShallowDump(Standard_OStream & S) const
+    -> parameter 'S': template class (Standard_OStream &)
+gp_XYZ: const double * GetData() const
+    -> return type: pointer to const double (const double *)
+gp_XYZ: double * ChangeData()
+    -> return type: pointer to double (double *)
+gp_XYZ: void Multiply(const gp_Mat & theMatrix)
+    -> parameter 'theMatrix': class gp_Mat is not bound
+gp_XYZ: gp_XYZ Multiplied(const gp_Mat & theMatrix) const
+    -> parameter 'theMatrix': class gp_Mat is not bound
+gp_XYZ: void DumpJson(Standard_OStream & theOStream, int theDepth = ...) const
+    -> excluded by configuration
+gp_XYZ: bool InitFromJson(const Standard_SStream & theSStream, int & theStreamPos)
+    -> excluded by configuration
+gp_Trsf: gp_Trsf(const gp_Mat & theMatrix, const gp_XYZ & theTranslation, const double theScale, const gp_TrsfForm theForm)
+    -> parameter 'theMatrix': class gp_Mat is not bound
+gp_Trsf: gp_Trsf(const gp_Trsf2d & theT)
+    -> parameter 'theT': class gp_Trsf2d is not bound
+gp_Trsf: gp_Mat VectorialPart() const
+    -> return type: class gp_Mat is not bound
+gp_Trsf: const gp_Mat & HVectorialPart() const
+    -> return type: class gp_Mat is not bound
+gp_Trsf: void DumpJson(Standard_OStream & theOStream, int theDepth = ...) const
+    -> excluded by configuration
+gp_Trsf: bool InitFromJson(const Standard_SStream & theSStream, int & theStreamPos)
+    -> excluded by configuration
+gp_XY: void Multiply(const gp_Mat2d & theMatrix)
+    -> parameter 'theMatrix': class gp_Mat2d is not bound
+gp_XY: gp_XY Multiplied(const gp_Mat2d & theMatrix) const
+    -> parameter 'theMatrix': class gp_Mat2d is not bound
+gp_Pnt2d: void Transform(const gp_Trsf2d & theT)
+    -> parameter 'theT': class gp_Trsf2d is not bound
+gp_Pnt2d: gp_Pnt2d Transformed(const gp_Trsf2d & theT) const
+    -> parameter 'theT': class gp_Trsf2d is not bound
+gp_Pnt2d: void DumpJson(Standard_OStream & theOStream, int theDepth = ...) const
+    -> excluded by configuration
+gp_Vec2d: void Transform(const gp_Trsf2d & theT)
+    -> parameter 'theT': class gp_Trsf2d is not bound
+gp_Vec2d: gp_Vec2d Transformed(const gp_Trsf2d & theT) const
+    -> parameter 'theT': class gp_Trsf2d is not bound
+gp_Dir2d: gp_Dir2d(const D theDir)
+    -> parameter 'theDir': nested or anonymous enum (const D)
+gp_Dir2d: void Transform(const gp_Trsf2d & theT)
+    -> parameter 'theT': class gp_Trsf2d is not bound
+gp_Dir2d: gp_Dir2d Transformed(const gp_Trsf2d & theT) const
+    -> parameter 'theT': class gp_Trsf2d is not bound
+gp_Dir2d: void DumpJson(Standard_OStream & theOStream, int theDepth = ...) const
+    -> excluded by configuration
+gp_Ax2d: gp_Ax2d(const gp_Pnt2d & theP, const gp_Dir2d::D theDir)
+    -> parameter 'theDir': nested or anonymous enum (const gp_Dir2d::D)
+gp_Ax2d: gp_Ax2d(const gp_Dir2d::D theDir)
+    -> parameter 'theDir': nested or anonymous enum (const gp_Dir2d::D)
+gp_Ax2d: void Transform(const gp_Trsf2d & theT)
+    -> parameter 'theT': class gp_Trsf2d is not bound
+gp_Ax2d: gp_Ax2d Transformed(const gp_Trsf2d & theT) const
+    -> parameter 'theT': class gp_Trsf2d is not bound
+gp_Ax2d: void DumpJson(Standard_OStream & theOStream, int theDepth = ...) const
+    -> excluded by configuration
+gp_Vec: void DumpJson(Standard_OStream & theOStream, int theDepth = ...) const
+    -> excluded by configuration
+gp_Dir: gp_Dir(const D theDir)
+    -> parameter 'theDir': nested or anonymous enum (const D)
+gp_Dir: void DumpJson(Standard_OStream & theOStream, int theDepth = ...) const
+    -> excluded by configuration
+gp_Dir: bool InitFromJson(const Standard_SStream & theSStream, int & theStreamPos)
+    -> excluded by configuration
+gp_Pnt: void DumpJson(Standard_OStream & theOStream, int theDepth = ...) const
+    -> excluded by configuration
+gp_Pnt: bool InitFromJson(const Standard_SStream & theSStream, int & theStreamPos)
+    -> excluded by configuration
+TopoDS_Shape: const occ::handle<TopoDS_TShape> & TShape() const
+    -> return type: class TopoDS_TShape is not bound
+TopoDS_Shape: void TShape(const occ::handle<TopoDS_TShape> & theTShape)
+    -> parameter 'theTShape': class TopoDS_TShape is not bound
+TopoDS_Shape: void DumpJson(Standard_OStream & theOStream, int theDepth = ...) const
+    -> excluded by configuration
+BRepBuilderAPI_MakeShape: void Build(const Message_ProgressRange & theRange = ...)
+    -> parameter 'theRange': class Message_ProgressRange is not bound
+BRepBuilderAPI_MakeShape: const NCollection_List<TopoDS_Shape> & Generated(const TopoDS_Shape & S)
+    -> return type: template class (const NCollection_List<TopoDS_Shape> &)
+BRepBuilderAPI_MakeShape: const NCollection_List<TopoDS_Shape> & Modified(const TopoDS_Shape & S)
+    -> return type: template class (const NCollection_List<TopoDS_Shape> &)
+TopExp: void MapShapes(const TopoDS_Shape & S, const TopAbs_ShapeEnum T, NCollection_IndexedMap<TopoDS_Shape, TopTools_ShapeMapHasher> & M)
+    -> parameter 'M': template class (NCollection_IndexedMap<TopoDS_Shape, TopTools_ShapeMapHasher> &)
+TopExp: void MapShapes(const TopoDS_Shape & S, NCollection_IndexedMap<TopoDS_Shape, TopTools_ShapeMapHasher> & M, const bool cumOri = ..., const bool cumLoc = ...) [2 args]
+    -> parameter 'M': template class (NCollection_IndexedMap<TopoDS_Shape, TopTools_ShapeMapHasher> &)
+TopExp: void MapShapes(const TopoDS_Shape & S, NCollection_IndexedMap<TopoDS_Shape, TopTools_ShapeMapHasher> & M, const bool cumOri = ..., const bool cumLoc = ...) [3 args]
+    -> parameter 'M': template class (NCollection_IndexedMap<TopoDS_Shape, TopTools_ShapeMapHasher> &)
+TopExp: void MapShapes(const TopoDS_Shape & S, NCollection_IndexedMap<TopoDS_Shape, TopTools_ShapeMapHasher> & M, const bool cumOri = ..., const bool cumLoc = ...)
+    -> parameter 'M': template class (NCollection_IndexedMap<TopoDS_Shape, TopTools_ShapeMapHasher> &)
+TopExp: void MapShapes(const TopoDS_Shape & S, NCollection_Map<TopoDS_Shape, TopTools_ShapeMapHasher> & M, const bool cumOri = ..., const bool cumLoc = ...) [2 args]
+    -> parameter 'M': template class (NCollection_Map<TopoDS_Shape, TopTools_ShapeMapHasher> &)
+TopExp: void MapShapes(const TopoDS_Shape & S, NCollection_Map<TopoDS_Shape, TopTools_ShapeMapHasher> & M, const bool cumOri = ..., const bool cumLoc = ...) [3 args]
+    -> parameter 'M': template class (NCollection_Map<TopoDS_Shape, TopTools_ShapeMapHasher> &)
+TopExp: void MapShapes(const TopoDS_Shape & S, NCollection_Map<TopoDS_Shape, TopTools_ShapeMapHasher> & M, const bool cumOri = ..., const bool cumLoc = ...)
+    -> parameter 'M': template class (NCollection_Map<TopoDS_Shape, TopTools_ShapeMapHasher> &)
+TopExp: void MapShapesAndAncestors(const TopoDS_Shape & S, const TopAbs_ShapeEnum TS, const TopAbs_ShapeEnum TA, NCollection_IndexedDataMap<TopoDS_Shape, NCollection_List<TopoDS_Shape>, TopTools_ShapeMapHasher> & M)
+    -> parameter 'M': template class (NCollection_IndexedDataMap<TopoDS_Shape, NCollection_List<TopoDS_Shape>, TopTools_ShapeMapHasher> &)
+TopExp: void MapShapesAndUniqueAncestors(const TopoDS_Shape & S, const TopAbs_ShapeEnum TS, const TopAbs_ShapeEnum TA, NCollection_IndexedDataMap<TopoDS_Shape, NCollection_List<TopoDS_Shape>, TopTools_ShapeMapHasher> & M, const bool useOrientation = ...) [4 args]
+    -> parameter 'M': template class (NCollection_IndexedDataMap<TopoDS_Shape, NCollection_List<TopoDS_Shape>, TopTools_ShapeMapHasher> &)
+TopExp: void MapShapesAndUniqueAncestors(const TopoDS_Shape & S, const TopAbs_ShapeEnum TS, const TopAbs_ShapeEnum TA, NCollection_IndexedDataMap<TopoDS_Shape, NCollection_List<TopoDS_Shape>, TopTools_ShapeMapHasher> & M, const bool useOrientation = ...)
+    -> parameter 'M': template class (NCollection_IndexedDataMap<TopoDS_Shape, NCollection_List<TopoDS_Shape>, TopTools_ShapeMapHasher> &)
+BRepAlgoAPI_BuilderAlgo: BRepAlgoAPI_BuilderAlgo(const BOPAlgo_PaveFiller & thePF)
+    -> parameter 'thePF': class BOPAlgo_PaveFiller is not bound
+BRepAlgoAPI_BuilderAlgo: void SetArguments(const NCollection_List<TopoDS_Shape> & theLS)
+    -> parameter 'theLS': template class (const NCollection_List<TopoDS_Shape> &)
+BRepAlgoAPI_BuilderAlgo: const NCollection_List<TopoDS_Shape> & Arguments() const
+    -> return type: template class (const NCollection_List<TopoDS_Shape> &)
+BRepAlgoAPI_BuilderAlgo: void Build(const Message_ProgressRange & theRange = ...)
+    -> parameter 'theRange': class Message_ProgressRange is not bound
+BRepAlgoAPI_BuilderAlgo: const NCollection_List<TopoDS_Shape> & Modified(const TopoDS_Shape & theS)
+    -> return type: template class (const NCollection_List<TopoDS_Shape> &)
+BRepAlgoAPI_BuilderAlgo: const NCollection_List<TopoDS_Shape> & Generated(const TopoDS_Shape & theS)
+    -> return type: template class (const NCollection_List<TopoDS_Shape> &)
+BRepAlgoAPI_BuilderAlgo: const NCollection_List<TopoDS_Shape> & SectionEdges()
+    -> return type: template class (const NCollection_List<TopoDS_Shape> &)
+BRepAlgoAPI_BuilderAlgo: BOPAlgo_PaveFiller *const & DSFiller() const
+    -> return type: pointer type (BOPAlgo_PaveFiller *const &)
+BRepAlgoAPI_BuilderAlgo: BOPAlgo_Builder *const & Builder() const
+    -> return type: pointer type (BOPAlgo_Builder *const &)
+BRepAlgoAPI_BuilderAlgo: occ::handle<BRepTools_History> History() const
+    -> return type: class BRepTools_History is not bound
+BRepAlgoAPI_BooleanOperation: BRepAlgoAPI_BooleanOperation(const BOPAlgo_PaveFiller & thePF)
+    -> parameter 'thePF': class BOPAlgo_PaveFiller is not bound
+BRepAlgoAPI_BooleanOperation: void SetTools(const NCollection_List<TopoDS_Shape> & theLS)
+    -> parameter 'theLS': template class (const NCollection_List<TopoDS_Shape> &)
+BRepAlgoAPI_BooleanOperation: const NCollection_List<TopoDS_Shape> & Tools() const
+    -> return type: template class (const NCollection_List<TopoDS_Shape> &)
+BRepAlgoAPI_BooleanOperation: void Build(const Message_ProgressRange & theRange = ...)
+    -> parameter 'theRange': class Message_ProgressRange is not bound
+BRepAlgoAPI_Common: BRepAlgoAPI_Common(const BOPAlgo_PaveFiller & PF)
+    -> parameter 'PF': class BOPAlgo_PaveFiller is not bound
+BRepAlgoAPI_Common: BRepAlgoAPI_Common(const TopoDS_Shape & S1, const TopoDS_Shape & S2, const Message_ProgressRange & theRange = ...)
+    -> parameter 'theRange': class Message_ProgressRange is not bound
+BRepAlgoAPI_Common: BRepAlgoAPI_Common(const TopoDS_Shape & S1, const TopoDS_Shape & S2, const BOPAlgo_PaveFiller & PF, const Message_ProgressRange & theRange = ...) [3 args]
+    -> parameter 'PF': class BOPAlgo_PaveFiller is not bound
+BRepAlgoAPI_Common: BRepAlgoAPI_Common(const TopoDS_Shape & S1, const TopoDS_Shape & S2, const BOPAlgo_PaveFiller & PF, const Message_ProgressRange & theRange = ...)
+    -> parameter 'PF': class BOPAlgo_PaveFiller is not bound
+BRepAlgoAPI_Cut: BRepAlgoAPI_Cut(const BOPAlgo_PaveFiller & PF)
+    -> parameter 'PF': class BOPAlgo_PaveFiller is not bound
+BRepAlgoAPI_Cut: BRepAlgoAPI_Cut(const TopoDS_Shape & S1, const TopoDS_Shape & S2, const Message_ProgressRange & theRange = ...)
+    -> parameter 'theRange': class Message_ProgressRange is not bound
+BRepAlgoAPI_Cut: BRepAlgoAPI_Cut(const TopoDS_Shape & S1, const TopoDS_Shape & S2, const BOPAlgo_PaveFiller & aDSF, const bool bFWD = ..., const Message_ProgressRange & theRange = ...) [3 args]
+    -> parameter 'aDSF': class BOPAlgo_PaveFiller is not bound
+BRepAlgoAPI_Cut: BRepAlgoAPI_Cut(const TopoDS_Shape & S1, const TopoDS_Shape & S2, const BOPAlgo_PaveFiller & aDSF, const bool bFWD = ..., const Message_ProgressRange & theRange = ...) [4 args]
+    -> parameter 'aDSF': class BOPAlgo_PaveFiller is not bound
+BRepAlgoAPI_Cut: BRepAlgoAPI_Cut(const TopoDS_Shape & S1, const TopoDS_Shape & S2, const BOPAlgo_PaveFiller & aDSF, const bool bFWD = ..., const Message_ProgressRange & theRange = ...)
+    -> parameter 'aDSF': class BOPAlgo_PaveFiller is not bound
+BRepAlgoAPI_Fuse: BRepAlgoAPI_Fuse(const BOPAlgo_PaveFiller & PF)
+    -> parameter 'PF': class BOPAlgo_PaveFiller is not bound
+BRepAlgoAPI_Fuse: BRepAlgoAPI_Fuse(const TopoDS_Shape & S1, const TopoDS_Shape & S2, const Message_ProgressRange & theRange = ...)
+    -> parameter 'theRange': class Message_ProgressRange is not bound
+BRepAlgoAPI_Fuse: BRepAlgoAPI_Fuse(const TopoDS_Shape & S1, const TopoDS_Shape & S2, const BOPAlgo_PaveFiller & aDSF, const Message_ProgressRange & theRange = ...) [3 args]
+    -> parameter 'aDSF': class BOPAlgo_PaveFiller is not bound
+BRepAlgoAPI_Fuse: BRepAlgoAPI_Fuse(const TopoDS_Shape & S1, const TopoDS_Shape & S2, const BOPAlgo_PaveFiller & aDSF, const Message_ProgressRange & theRange = ...)
+    -> parameter 'aDSF': class BOPAlgo_PaveFiller is not bound
+BRepAlgoAPI_Section: BRepAlgoAPI_Section(const BOPAlgo_PaveFiller & PF)
+    -> parameter 'PF': class BOPAlgo_PaveFiller is not bound
+BRepAlgoAPI_Section: BRepAlgoAPI_Section(const TopoDS_Shape & S1, const TopoDS_Shape & S2, const BOPAlgo_PaveFiller & aDSF, const bool PerformNow = ...) [3 args]
+    -> parameter 'aDSF': class BOPAlgo_PaveFiller is not bound
+BRepAlgoAPI_Section: BRepAlgoAPI_Section(const TopoDS_Shape & S1, const TopoDS_Shape & S2, const BOPAlgo_PaveFiller & aDSF, const bool PerformNow = ...)
+    -> parameter 'aDSF': class BOPAlgo_PaveFiller is not bound
+BRepAlgoAPI_Section: void Build(const Message_ProgressRange & theRange = ...)
+    -> parameter 'theRange': class Message_ProgressRange is not bound
+BRepBndLib: void AddOBB(const TopoDS_Shape & theS, Bnd_OBB & theOBB, const bool theIsTriangulationUsed = ..., const bool theIsOptimal = ..., const bool theIsShapeToleranceUsed = ...) [2 args]
+    -> parameter 'theOBB': class Bnd_OBB is not bound
+BRepBndLib: void AddOBB(const TopoDS_Shape & theS, Bnd_OBB & theOBB, const bool theIsTriangulationUsed = ..., const bool theIsOptimal = ..., const bool theIsShapeToleranceUsed = ...) [3 args]
+    -> parameter 'theOBB': class Bnd_OBB is not bound
+BRepBndLib: void AddOBB(const TopoDS_Shape & theS, Bnd_OBB & theOBB, const bool theIsTriangulationUsed = ..., const bool theIsOptimal = ..., const bool theIsShapeToleranceUsed = ...) [4 args]
+    -> parameter 'theOBB': class Bnd_OBB is not bound
+BRepBndLib: void AddOBB(const TopoDS_Shape & theS, Bnd_OBB & theOBB, const bool theIsTriangulationUsed = ..., const bool theIsOptimal = ..., const bool theIsShapeToleranceUsed = ...)
+    -> parameter 'theOBB': class Bnd_OBB is not bound
+BRepBuilderAPI_MakeEdge: BRepBuilderAPI_MakeEdge(const gp_Elips & L)
+    -> parameter 'L': class gp_Elips is not bound
+BRepBuilderAPI_MakeEdge: BRepBuilderAPI_MakeEdge(const gp_Elips & L, const double p1, const double p2)
+    -> parameter 'L': class gp_Elips is not bound
+BRepBuilderAPI_MakeEdge: BRepBuilderAPI_MakeEdge(const gp_Elips & L, const gp_Pnt & P1, const gp_Pnt & P2)
+    -> parameter 'L': class gp_Elips is not bound
+BRepBuilderAPI_MakeEdge: BRepBuilderAPI_MakeEdge(const gp_Elips & L, const TopoDS_Vertex & V1, const TopoDS_Vertex & V2)
+    -> parameter 'L': class gp_Elips is not bound
+BRepBuilderAPI_MakeEdge: BRepBuilderAPI_MakeEdge(const gp_Hypr & L)
+    -> parameter 'L': class gp_Hypr is not bound
+BRepBuilderAPI_MakeEdge: BRepBuilderAPI_MakeEdge(const gp_Hypr & L, const double p1, const double p2)
+    -> parameter 'L': class gp_Hypr is not bound
+BRepBuilderAPI_MakeEdge: BRepBuilderAPI_MakeEdge(const gp_Hypr & L, const gp_Pnt & P1, const gp_Pnt & P2)
+    -> parameter 'L': class gp_Hypr is not bound
+BRepBuilderAPI_MakeEdge: BRepBuilderAPI_MakeEdge(const gp_Hypr & L, const TopoDS_Vertex & V1, const TopoDS_Vertex & V2)
+    -> parameter 'L': class gp_Hypr is not bound
+BRepBuilderAPI_MakeEdge: BRepBuilderAPI_MakeEdge(const gp_Parab & L)
+    -> parameter 'L': class gp_Parab is not bound
+BRepBuilderAPI_MakeEdge: BRepBuilderAPI_MakeEdge(const gp_Parab & L, const double p1, const double p2)
+    -> parameter 'L': class gp_Parab is not bound
+BRepBuilderAPI_MakeEdge: BRepBuilderAPI_MakeEdge(const gp_Parab & L, const gp_Pnt & P1, const gp_Pnt & P2)
+    -> parameter 'L': class gp_Parab is not bound
+BRepBuilderAPI_MakeEdge: BRepBuilderAPI_MakeEdge(const gp_Parab & L, const TopoDS_Vertex & V1, const TopoDS_Vertex & V2)
+    -> parameter 'L': class gp_Parab is not bound
+BRepBuilderAPI_MakeEdge: BRepBuilderAPI_MakeEdge(const occ::handle<Geom2d_Curve> & L, const occ::handle<Geom_Surface> & S)
+    -> parameter 'L': class Geom2d_Curve is not bound
+BRepBuilderAPI_MakeEdge: BRepBuilderAPI_MakeEdge(const occ::handle<Geom2d_Curve> & L, const occ::handle<Geom_Surface> & S, const double p1, const double p2)
+    -> parameter 'L': class Geom2d_Curve is not bound
+BRepBuilderAPI_MakeEdge: BRepBuilderAPI_MakeEdge(const occ::handle<Geom2d_Curve> & L, const occ::handle<Geom_Surface> & S, const gp_Pnt & P1, const gp_Pnt & P2)
+    -> parameter 'L': class Geom2d_Curve is not bound
+BRepBuilderAPI_MakeEdge: BRepBuilderAPI_MakeEdge(const occ::handle<Geom2d_Curve> & L, const occ::handle<Geom_Surface> & S, const TopoDS_Vertex & V1, const TopoDS_Vertex & V2)
+    -> parameter 'L': class Geom2d_Curve is not bound
+BRepBuilderAPI_MakeEdge: BRepBuilderAPI_MakeEdge(const occ::handle<Geom2d_Curve> & L, const occ::handle<Geom_Surface> & S, const gp_Pnt & P1, const gp_Pnt & P2, const double p1, const double p2)
+    -> parameter 'L': class Geom2d_Curve is not bound
+BRepBuilderAPI_MakeEdge: BRepBuilderAPI_MakeEdge(const occ::handle<Geom2d_Curve> & L, const occ::handle<Geom_Surface> & S, const TopoDS_Vertex & V1, const TopoDS_Vertex & V2, const double p1, const double p2)
+    -> parameter 'L': class Geom2d_Curve is not bound
+BRepBuilderAPI_MakeEdge: void Init(const occ::handle<Geom2d_Curve> & C, const occ::handle<Geom_Surface> & S)
+    -> parameter 'C': class Geom2d_Curve is not bound
+BRepBuilderAPI_MakeEdge: void Init(const occ::handle<Geom2d_Curve> & C, const occ::handle<Geom_Surface> & S, const double p1, const double p2)
+    -> parameter 'C': class Geom2d_Curve is not bound
+BRepBuilderAPI_MakeEdge: void Init(const occ::handle<Geom2d_Curve> & C, const occ::handle<Geom_Surface> & S, const gp_Pnt & P1, const gp_Pnt & P2)
+    -> parameter 'C': class Geom2d_Curve is not bound
+BRepBuilderAPI_MakeEdge: void Init(const occ::handle<Geom2d_Curve> & C, const occ::handle<Geom_Surface> & S, const TopoDS_Vertex & V1, const TopoDS_Vertex & V2)
+    -> parameter 'C': class Geom2d_Curve is not bound
+BRepBuilderAPI_MakeEdge: void Init(const occ::handle<Geom2d_Curve> & C, const occ::handle<Geom_Surface> & S, const gp_Pnt & P1, const gp_Pnt & P2, const double p1, const double p2)
+    -> parameter 'C': class Geom2d_Curve is not bound
+BRepBuilderAPI_MakeEdge: void Init(const occ::handle<Geom2d_Curve> & C, const occ::handle<Geom_Surface> & S, const TopoDS_Vertex & V1, const TopoDS_Vertex & V2, const double p1, const double p2)
+    -> parameter 'C': class Geom2d_Curve is not bound
+BRepBuilderAPI_MakeFace: BRepBuilderAPI_MakeFace(const gp_Cylinder & C)
+    -> parameter 'C': class gp_Cylinder is not bound
+BRepBuilderAPI_MakeFace: BRepBuilderAPI_MakeFace(const gp_Cone & C)
+    -> parameter 'C': class gp_Cone is not bound
+BRepBuilderAPI_MakeFace: BRepBuilderAPI_MakeFace(const gp_Sphere & S)
+    -> parameter 'S': class gp_Sphere is not bound
+BRepBuilderAPI_MakeFace: BRepBuilderAPI_MakeFace(const gp_Torus & C)
+    -> parameter 'C': class gp_Torus is not bound
+BRepBuilderAPI_MakeFace: BRepBuilderAPI_MakeFace(const gp_Cylinder & C, const double UMin, const double UMax, const double VMin, const double VMax)
+    -> parameter 'C': class gp_Cylinder is not bound
+BRepBuilderAPI_MakeFace: BRepBuilderAPI_MakeFace(const gp_Cone & C, const double UMin, const double UMax, const double VMin, const double VMax)
+    -> parameter 'C': class gp_Cone is not bound
+BRepBuilderAPI_MakeFace: BRepBuilderAPI_MakeFace(const gp_Sphere & S, const double UMin, const double UMax, const double VMin, const double VMax)
+    -> parameter 'S': class gp_Sphere is not bound
+BRepBuilderAPI_MakeFace: BRepBuilderAPI_MakeFace(const gp_Torus & C, const double UMin, const double UMax, const double VMin, const double VMax)
+    -> parameter 'C': class gp_Torus is not bound
+BRepBuilderAPI_MakeFace: BRepBuilderAPI_MakeFace(const gp_Cylinder & C, const TopoDS_Wire & W, const bool Inside = ...) [2 args]
+    -> parameter 'C': class gp_Cylinder is not bound
+BRepBuilderAPI_MakeFace: BRepBuilderAPI_MakeFace(const gp_Cylinder & C, const TopoDS_Wire & W, const bool Inside = ...)
+    -> parameter 'C': class gp_Cylinder is not bound
+BRepBuilderAPI_MakeFace: BRepBuilderAPI_MakeFace(const gp_Cone & C, const TopoDS_Wire & W, const bool Inside = ...) [2 args]
+    -> parameter 'C': class gp_Cone is not bound
+BRepBuilderAPI_MakeFace: BRepBuilderAPI_MakeFace(const gp_Cone & C, const TopoDS_Wire & W, const bool Inside = ...)
+    -> parameter 'C': class gp_Cone is not bound
+BRepBuilderAPI_MakeFace: BRepBuilderAPI_MakeFace(const gp_Sphere & S, const TopoDS_Wire & W, const bool Inside = ...) [2 args]
+    -> parameter 'S': class gp_Sphere is not bound
+BRepBuilderAPI_MakeFace: BRepBuilderAPI_MakeFace(const gp_Sphere & S, const TopoDS_Wire & W, const bool Inside = ...)
+    -> parameter 'S': class gp_Sphere is not bound
+BRepBuilderAPI_MakeFace: BRepBuilderAPI_MakeFace(const gp_Torus & C, const TopoDS_Wire & W, const bool Inside = ...) [2 args]
+    -> parameter 'C': class gp_Torus is not bound
+BRepBuilderAPI_MakeFace: BRepBuilderAPI_MakeFace(const gp_Torus & C, const TopoDS_Wire & W, const bool Inside = ...)
+    -> parameter 'C': class gp_Torus is not bound
+Bnd_Box: Limits Get() const
+    -> return type: nested or namespaced class (Limits)
+Bnd_Box: std::optional<gp_Pnt> Center() const
+    -> return type: template class (std::optional<gp_Pnt>)
+Bnd_Box: void Dump() const
+    -> excluded by configuration
+Bnd_Box: void DumpJson(Standard_OStream & theOStream, int theDepth = ...) const
+    -> excluded by configuration
+Bnd_Box: bool InitFromJson(const Standard_SStream & theSStream, int & theStreamPos)
+    -> excluded by configuration
+BRepBuilderAPI_MakeWire: void Add(const NCollection_List<TopoDS_Shape> & L)
+    -> parameter 'L': template class (const NCollection_List<TopoDS_Shape> &)
+BRepBuilderAPI_ModifyShape: const NCollection_List<TopoDS_Shape> & Modified(const TopoDS_Shape & S)
+    -> return type: template class (const NCollection_List<TopoDS_Shape> &)
+BRepBuilderAPI_Sewing: void Perform(const Message_ProgressRange & theProgress = ...)
+    -> parameter 'theProgress': class Message_ProgressRange is not bound
+BRepBuilderAPI_Sewing: void SetContext(const occ::handle<BRepTools_ReShape> & theContext)
+    -> parameter 'theContext': class BRepTools_ReShape is not bound
+BRepBuilderAPI_Sewing: const occ::handle<BRepTools_ReShape> & GetContext() const
+    -> return type: class BRepTools_ReShape is not bound
+BRepBuilderAPI_Sewing: const NCollection_List<TopoDS_Shape> & ContigousEdgeCouple(const int index) const
+    -> return type: template class (const NCollection_List<TopoDS_Shape> &)
+BRepBuilderAPI_Sewing: void Dump() const
+    -> excluded by configuration
+BRepBuilderAPI_Sewing: const occ::handle<Standard_Type> & get_type_descriptor()
+    -> return type: class Standard_Type is not bound
+BRepBuilderAPI_Sewing: const occ::handle<Standard_Type> & DynamicType() const
+    -> return type: class Standard_Type is not bound
+BRepBuilderAPI_Transform: const NCollection_List<TopoDS_Shape> & Modified(const TopoDS_Shape & S)
+    -> return type: template class (const NCollection_List<TopoDS_Shape> &)
+gp_Ax1: gp_Ax1(const gp_Pnt & theP, const gp_Dir::D theDir)
+    -> parameter 'theDir': nested or anonymous enum (const gp_Dir::D)
+gp_Ax1: gp_Ax1(const gp_Dir::D theDir)
+    -> parameter 'theDir': nested or anonymous enum (const gp_Dir::D)
+gp_Ax1: void DumpJson(Standard_OStream & theOStream, int theDepth = ...) const
+    -> excluded by configuration
+gp_Ax1: bool InitFromJson(const Standard_SStream & theSStream, int & theStreamPos)
+    -> excluded by configuration
+gp_Ax2: gp_Ax2(const gp_Pnt & theP, const gp_Dir::D theN, const gp_Dir::D theVx)
+    -> parameter 'theN': nested or anonymous enum (const gp_Dir::D)
+gp_Ax2: gp_Ax2(const gp_Pnt & theP, const gp_Dir::D theV)
+    -> parameter 'theV': nested or anonymous enum (const gp_Dir::D)
+gp_Ax2: gp_Ax2(const gp_Dir::D theV)
+    -> parameter 'theV': nested or anonymous enum (const gp_Dir::D)
+gp_Ax2: void DumpJson(Standard_OStream & theOStream, int theDepth = ...) const
+    -> excluded by configuration
+gp_Ax2: bool InitFromJson(const Standard_SStream & theSStream, int & theStreamPos)
+    -> excluded by configuration
+BRepFilletAPI_LocalOperation: occ::handle<NCollection_HArray1<ChFiDS_CircSection>> Sect(const int IC, const int IS) const
+    -> return type: handle of template or nested class (occ::handle<NCollection_HArray1<ChFiDS_CircSection>>)
+Geom_Geometry: void DumpJson(Standard_OStream & theOStream, int theDepth = ...) const
+    -> excluded by configuration
+Geom_Geometry: const occ::handle<Standard_Type> & get_type_descriptor()
+    -> return type: class Standard_Type is not bound
+Geom_Geometry: const occ::handle<Standard_Type> & DynamicType() const
+    -> return type: class Standard_Type is not bound
+Geom_Curve: ResD1 EvalD1(const double U) const
+    -> return type: nested or namespaced class (ResD1)
+Geom_Curve: ResD2 EvalD2(const double U) const
+    -> return type: nested or namespaced class (ResD2)
+Geom_Curve: ResD3 EvalD3(const double U) const
+    -> return type: nested or namespaced class (ResD3)
+Geom_Curve: void DumpJson(Standard_OStream & theOStream, int theDepth = ...) const
+    -> excluded by configuration
+Geom_Curve: const occ::handle<Standard_Type> & get_type_descriptor()
+    -> return type: class Standard_Type is not bound
+Geom_Curve: const occ::handle<Standard_Type> & DynamicType() const
+    -> return type: class Standard_Type is not bound
+Geom_Surface: gp_GTrsf2d ParametricTransformation(const gp_Trsf & T) const
+    -> return type: class gp_GTrsf2d is not bound
+Geom_Surface: ResD1 EvalD1(const double U, const double V) const
+    -> return type: nested or namespaced class (ResD1)
+Geom_Surface: ResD2 EvalD2(const double U, const double V) const
+    -> return type: nested or namespaced class (ResD2)
+Geom_Surface: ResD3 EvalD3(const double U, const double V) const
+    -> return type: nested or namespaced class (ResD3)
+Geom_Surface: void DumpJson(Standard_OStream & theOStream, int theDepth = ...) const
+    -> excluded by configuration
+Geom_Surface: const occ::handle<Standard_Type> & get_type_descriptor()
+    -> return type: class Standard_Type is not bound
+Geom_Surface: const occ::handle<Standard_Type> & DynamicType() const
+    -> return type: class Standard_Type is not bound
+gp_Ax3: gp_Ax3(const gp_Pnt & theP, const gp_Dir::D theN, const gp_Dir::D theVx)
+    -> parameter 'theN': nested or anonymous enum (const gp_Dir::D)
+gp_Ax3: gp_Ax3(const gp_Pnt & theP, const gp_Dir::D theV)
+    -> parameter 'theV': nested or anonymous enum (const gp_Dir::D)
+gp_Ax3: gp_Ax3(const gp_Dir::D theV)
+    -> parameter 'theV': nested or anonymous enum (const gp_Dir::D)
+gp_Ax3: void DumpJson(Standard_OStream & theOStream, int theDepth = ...) const
+    -> excluded by configuration
+gp_Ax3: bool InitFromJson(const Standard_SStream & theSStream, int & theStreamPos)
+    -> excluded by configuration
+gp_Pln: void DumpJson(Standard_OStream & theOStream, int theDepth = ...) const
+    -> excluded by configuration
+BRepFilletAPI_MakeChamfer: void Build(const Message_ProgressRange & theRange = ...)
+    -> parameter 'theRange': class Message_ProgressRange is not bound
+BRepFilletAPI_MakeChamfer: occ::handle<TopOpeBRepBuild_HBuilder> Builder() const
+    -> return type: class TopOpeBRepBuild_HBuilder is not bound
+BRepFilletAPI_MakeChamfer: const NCollection_List<TopoDS_Shape> & Generated(const TopoDS_Shape & EorV)
+    -> return type: template class (const NCollection_List<TopoDS_Shape> &)
+BRepFilletAPI_MakeChamfer: const NCollection_List<TopoDS_Shape> & Modified(const TopoDS_Shape & F)
+    -> return type: template class (const NCollection_List<TopoDS_Shape> &)
+BRepFilletAPI_MakeChamfer: occ::handle<NCollection_HArray1<ChFiDS_CircSection>> Sect(const int IC, const int IS) const
+    -> return type: handle of template or nested class (occ::handle<NCollection_HArray1<ChFiDS_CircSection>>)
+BRepFilletAPI_MakeFillet: void Add(const occ::handle<Law_Function> & L, const TopoDS_Edge & E)
+    -> parameter 'L': class Law_Function is not bound
+BRepFilletAPI_MakeFillet: void Add(const NCollection_Array1<gp_Pnt2d> & UandR, const TopoDS_Edge & E)
+    -> parameter 'UandR': template class (const NCollection_Array1<gp_Pnt2d> &)
+BRepFilletAPI_MakeFillet: void SetRadius(const occ::handle<Law_Function> & L, const int IC, const int IinC)
+    -> parameter 'L': class Law_Function is not bound
+BRepFilletAPI_MakeFillet: void SetRadius(const NCollection_Array1<gp_Pnt2d> & UandR, const int IC, const int IinC)
+    -> parameter 'UandR': template class (const NCollection_Array1<gp_Pnt2d> &)
+BRepFilletAPI_MakeFillet: occ::handle<Law_Function> GetLaw(const int IC, const TopoDS_Edge & E)
+    -> return type: class Law_Function is not bound
+BRepFilletAPI_MakeFillet: void SetLaw(const int IC, const TopoDS_Edge & E, const occ::handle<Law_Function> & L)
+    -> parameter 'L': class Law_Function is not bound
+BRepFilletAPI_MakeFillet: void Build(const Message_ProgressRange & theRange = ...)
+    -> parameter 'theRange': class Message_ProgressRange is not bound
+BRepFilletAPI_MakeFillet: occ::handle<TopOpeBRepBuild_HBuilder> Builder() const
+    -> return type: class TopOpeBRepBuild_HBuilder is not bound
+BRepFilletAPI_MakeFillet: const NCollection_List<TopoDS_Shape> & Generated(const TopoDS_Shape & EorV)
+    -> return type: template class (const NCollection_List<TopoDS_Shape> &)
+BRepFilletAPI_MakeFillet: const NCollection_List<TopoDS_Shape> & Modified(const TopoDS_Shape & F)
+    -> return type: template class (const NCollection_List<TopoDS_Shape> &)
+BRepFilletAPI_MakeFillet: const NCollection_List<TopoDS_Shape> & NewFaces(const int I)
+    -> return type: template class (const NCollection_List<TopoDS_Shape> &)
+BRepFilletAPI_MakeFillet: occ::handle<NCollection_HArray1<ChFiDS_CircSection>> Sect(const int IC, const int IS) const
+    -> return type: handle of template or nested class (occ::handle<NCollection_HArray1<ChFiDS_CircSection>>)
+BRepMesh_DiscretRoot: void Perform(const Message_ProgressRange & theRange = ...)
+    -> parameter 'theRange': class Message_ProgressRange is not bound
+BRepMesh_DiscretRoot: const occ::handle<Standard_Type> & get_type_descriptor()
+    -> return type: class Standard_Type is not bound
+BRepMesh_DiscretRoot: const occ::handle<Standard_Type> & DynamicType() const
+    -> return type: class Standard_Type is not bound
+BRepMesh_IncrementalMesh: BRepMesh_IncrementalMesh(const TopoDS_Shape & theShape, const IMeshTools_Parameters & theParameters, const Message_ProgressRange & theRange = ...) [2 args]
+    -> parameter 'theParameters': class IMeshTools_Parameters is not bound
+BRepMesh_IncrementalMesh: BRepMesh_IncrementalMesh(const TopoDS_Shape & theShape, const IMeshTools_Parameters & theParameters, const Message_ProgressRange & theRange = ...)
+    -> parameter 'theParameters': class IMeshTools_Parameters is not bound
+BRepMesh_IncrementalMesh: void Perform(const Message_ProgressRange & theRange = ...)
+    -> parameter 'theRange': class Message_ProgressRange is not bound
+BRepMesh_IncrementalMesh: void Perform(const occ::handle<IMeshTools_Context> & theContext, const Message_ProgressRange & theRange = ...) [1 args]
+    -> parameter 'theContext': class IMeshTools_Context is not bound
+BRepMesh_IncrementalMesh: void Perform(const occ::handle<IMeshTools_Context> & theContext, const Message_ProgressRange & theRange = ...)
+    -> parameter 'theContext': class IMeshTools_Context is not bound
+BRepMesh_IncrementalMesh: const IMeshTools_Parameters & Parameters() const
+    -> return type: class IMeshTools_Parameters is not bound
+BRepMesh_IncrementalMesh: IMeshTools_Parameters & ChangeParameters()
+    -> return type: class IMeshTools_Parameters is not bound
+BRepMesh_IncrementalMesh: int Discret(const TopoDS_Shape & theShape, const double theLinDeflection, const double theAngDeflection, BRepMesh_DiscretRoot *& theAlgo)
+    -> parameter 'theAlgo': pointer type (BRepMesh_DiscretRoot *&)
+BRepMesh_IncrementalMesh: const occ::handle<Standard_Type> & get_type_descriptor()
+    -> return type: class Standard_Type is not bound
+BRepMesh_IncrementalMesh: const occ::handle<Standard_Type> & DynamicType() const
+    -> return type: class Standard_Type is not bound
+BRepOffsetAPI_MakePipe: const BRepFill_Pipe & Pipe() const
+    -> return type: class BRepFill_Pipe is not bound
+BRepOffsetAPI_MakePipe: void Build(const Message_ProgressRange & theRange = ...)
+    -> parameter 'theRange': class Message_ProgressRange is not bound
+BRepOffsetAPI_MakePipe: const NCollection_List<TopoDS_Shape> & Generated(const TopoDS_Shape & S)
+    -> return type: template class (const NCollection_List<TopoDS_Shape> &)
+BRepOffsetAPI_MakeOffsetShape: void PerformByJoin(const TopoDS_Shape & S, const double Offset, const double Tol, const BRepOffset_Mode Mode = ..., const bool Intersection = ..., const bool SelfInter = ..., const GeomAbs_JoinType Join = ..., const bool RemoveIntEdges = ..., const Message_ProgressRange & theRange = ...)
+    -> parameter 'theRange': class Message_ProgressRange is not bound
+BRepOffsetAPI_MakeOffsetShape: const BRepOffset_MakeOffset & MakeOffset() const
+    -> return type: class BRepOffset_MakeOffset is not bound
+BRepOffsetAPI_MakeOffsetShape: void Build(const Message_ProgressRange & theRange = ...)
+    -> parameter 'theRange': class Message_ProgressRange is not bound
+BRepOffsetAPI_MakeOffsetShape: const NCollection_List<TopoDS_Shape> & Generated(const TopoDS_Shape & S)
+    -> return type: template class (const NCollection_List<TopoDS_Shape> &)
+BRepOffsetAPI_MakeOffsetShape: const NCollection_List<TopoDS_Shape> & Modified(const TopoDS_Shape & S)
+    -> return type: template class (const NCollection_List<TopoDS_Shape> &)
+BRepOffsetAPI_MakeThickSolid: void MakeThickSolidByJoin(const TopoDS_Shape & S, const NCollection_List<TopoDS_Shape> & ClosingFaces, const double Offset, const double Tol, const BRepOffset_Mode Mode = ..., const bool Intersection = ..., const bool SelfInter = ..., const GeomAbs_JoinType Join = ..., const bool RemoveIntEdges = ..., const Message_ProgressRange & theRange = ...) [4 args]
+    -> parameter 'ClosingFaces': template class (const NCollection_List<TopoDS_Shape> &)
+BRepOffsetAPI_MakeThickSolid: void MakeThickSolidByJoin(const TopoDS_Shape & S, const NCollection_List<TopoDS_Shape> & ClosingFaces, const double Offset, const double Tol, const BRepOffset_Mode Mode = ..., const bool Intersection = ..., const bool SelfInter = ..., const GeomAbs_JoinType Join = ..., const bool RemoveIntEdges = ..., const Message_ProgressRange & theRange = ...) [5 args]
+    -> parameter 'ClosingFaces': template class (const NCollection_List<TopoDS_Shape> &)
+BRepOffsetAPI_MakeThickSolid: void MakeThickSolidByJoin(const TopoDS_Shape & S, const NCollection_List<TopoDS_Shape> & ClosingFaces, const double Offset, const double Tol, const BRepOffset_Mode Mode = ..., const bool Intersection = ..., const bool SelfInter = ..., const GeomAbs_JoinType Join = ..., const bool RemoveIntEdges = ..., const Message_ProgressRange & theRange = ...) [6 args]
+    -> parameter 'ClosingFaces': template class (const NCollection_List<TopoDS_Shape> &)
+BRepOffsetAPI_MakeThickSolid: void MakeThickSolidByJoin(const TopoDS_Shape & S, const NCollection_List<TopoDS_Shape> & ClosingFaces, const double Offset, const double Tol, const BRepOffset_Mode Mode = ..., const bool Intersection = ..., const bool SelfInter = ..., const GeomAbs_JoinType Join = ..., const bool RemoveIntEdges = ..., const Message_ProgressRange & theRange = ...) [7 args]
+    -> parameter 'ClosingFaces': template class (const NCollection_List<TopoDS_Shape> &)
+BRepOffsetAPI_MakeThickSolid: void MakeThickSolidByJoin(const TopoDS_Shape & S, const NCollection_List<TopoDS_Shape> & ClosingFaces, const double Offset, const double Tol, const BRepOffset_Mode Mode = ..., const bool Intersection = ..., const bool SelfInter = ..., const GeomAbs_JoinType Join = ..., const bool RemoveIntEdges = ..., const Message_ProgressRange & theRange = ...) [8 args]
+    -> parameter 'ClosingFaces': template class (const NCollection_List<TopoDS_Shape> &)
+BRepOffsetAPI_MakeThickSolid: void MakeThickSolidByJoin(const TopoDS_Shape & S, const NCollection_List<TopoDS_Shape> & ClosingFaces, const double Offset, const double Tol, const BRepOffset_Mode Mode = ..., const bool Intersection = ..., const bool SelfInter = ..., const GeomAbs_JoinType Join = ..., const bool RemoveIntEdges = ..., const Message_ProgressRange & theRange = ...) [9 args]
+    -> parameter 'ClosingFaces': template class (const NCollection_List<TopoDS_Shape> &)
+BRepOffsetAPI_MakeThickSolid: void MakeThickSolidByJoin(const TopoDS_Shape & S, const NCollection_List<TopoDS_Shape> & ClosingFaces, const double Offset, const double Tol, const BRepOffset_Mode Mode = ..., const bool Intersection = ..., const bool SelfInter = ..., const GeomAbs_JoinType Join = ..., const bool RemoveIntEdges = ..., const Message_ProgressRange & theRange = ...)
+    -> parameter 'ClosingFaces': template class (const NCollection_List<TopoDS_Shape> &)
+BRepOffsetAPI_MakeThickSolid: void Build(const Message_ProgressRange & theRange = ...)
+    -> parameter 'theRange': class Message_ProgressRange is not bound
+BRepOffsetAPI_MakeThickSolid: const NCollection_List<TopoDS_Shape> & Modified(const TopoDS_Shape & S)
+    -> return type: template class (const NCollection_List<TopoDS_Shape> &)
+BRepOffsetAPI_ThruSections: void Build(const Message_ProgressRange & theRange = ...)
+    -> parameter 'theRange': class Message_ProgressRange is not bound
+BRepOffsetAPI_ThruSections: const NCollection_List<TopoDS_Shape> & Generated(const TopoDS_Shape & S)
+    -> return type: template class (const NCollection_List<TopoDS_Shape> &)
+BRepOffsetAPI_ThruSections: const NCollection_List<TopoDS_Shape> & Wires() const
+    -> return type: template class (const NCollection_List<TopoDS_Shape> &)
+BRep_Builder: void MakeFace(TopoDS_Face & theFace, const occ::handle<Poly_Triangulation> & theTriangulation) const
+    -> parameter 'theTriangulation': class Poly_Triangulation is not bound
+BRep_Builder: void MakeFace(TopoDS_Face & theFace, const NCollection_List<occ::handle<Poly_Triangulation>> & theTriangulations, const occ::handle<Poly_Triangulation> & theActiveTriangulation = ...) const [2 args]
+    -> parameter 'theTriangulations': template class (const NCollection_List<occ::handle<Poly_Triangulation>> &)
+BRep_Builder: void MakeFace(TopoDS_Face & theFace, const NCollection_List<occ::handle<Poly_Triangulation>> & theTriangulations, const occ::handle<Poly_Triangulation> & theActiveTriangulation = ...) const
+    -> parameter 'theTriangulations': template class (const NCollection_List<occ::handle<Poly_Triangulation>> &)
+BRep_Builder: void UpdateFace(const TopoDS_Face & theFace, const occ::handle<Poly_Triangulation> & theTriangulation, const bool theToReset = ...) const [2 args]
+    -> parameter 'theTriangulation': class Poly_Triangulation is not bound
+BRep_Builder: void UpdateFace(const TopoDS_Face & theFace, const occ::handle<Poly_Triangulation> & theTriangulation, const bool theToReset = ...) const
+    -> parameter 'theTriangulation': class Poly_Triangulation is not bound
+BRep_Builder: void MakeEdge(TopoDS_Edge & E, const occ::handle<Poly_Polygon3D> & P) const
+    -> parameter 'P': class Poly_Polygon3D is not bound
+BRep_Builder: void MakeEdge(TopoDS_Edge & E, const occ::handle<Poly_PolygonOnTriangulation> & N, const occ::handle<Poly_Triangulation> & T) const
+    -> parameter 'N': class Poly_PolygonOnTriangulation is not bound
+BRep_Builder: void MakeEdge(TopoDS_Edge & E, const occ::handle<Poly_PolygonOnTriangulation> & N, const occ::handle<Poly_Triangulation> & T, const TopLoc_Location & L) const
+    -> parameter 'N': class Poly_PolygonOnTriangulation is not bound
+BRep_Builder: void UpdateEdge(const TopoDS_Edge & E, const occ::handle<Geom2d_Curve> & C, const TopoDS_Face & F, const double Tol) const
+    -> parameter 'C': class Geom2d_Curve is not bound
+BRep_Builder: void UpdateEdge(const TopoDS_Edge & E, const occ::handle<Geom2d_Curve> & C1, const occ::handle<Geom2d_Curve> & C2, const TopoDS_Face & F, const double Tol) const
+    -> parameter 'C1': class Geom2d_Curve is not bound
+BRep_Builder: void UpdateEdge(const TopoDS_Edge & E, const occ::handle<Geom2d_Curve> & C, const occ::handle<Geom_Surface> & S, const TopLoc_Location & L, const double Tol) const
+    -> parameter 'C': class Geom2d_Curve is not bound
+BRep_Builder: void UpdateEdge(const TopoDS_Edge & E, const occ::handle<Geom2d_Curve> & C, const occ::handle<Geom_Surface> & S, const TopLoc_Location & L, const double Tol, const gp_Pnt2d & Pf, const gp_Pnt2d & Pl) const
+    -> parameter 'C': class Geom2d_Curve is not bound
+BRep_Builder: void UpdateEdge(const TopoDS_Edge & E, const occ::handle<Geom2d_Curve> & C1, const occ::handle<Geom2d_Curve> & C2, const occ::handle<Geom_Surface> & S, const TopLoc_Location & L, const double Tol) const
+    -> parameter 'C1': class Geom2d_Curve is not bound
+BRep_Builder: void UpdateEdge(const TopoDS_Edge & E, const occ::handle<Geom2d_Curve> & C1, const occ::handle<Geom2d_Curve> & C2, const occ::handle<Geom_Surface> & S, const TopLoc_Location & L, const double Tol, const gp_Pnt2d & Pf, const gp_Pnt2d & Pl) const
+    -> parameter 'C1': class Geom2d_Curve is not bound
+BRep_Builder: void UpdateEdge(const TopoDS_Edge & E, const occ::handle<Poly_Polygon3D> & P) const
+    -> parameter 'P': class Poly_Polygon3D is not bound
+BRep_Builder: void UpdateEdge(const TopoDS_Edge & E, const occ::handle<Poly_Polygon3D> & P, const TopLoc_Location & L) const
+    -> parameter 'P': class Poly_Polygon3D is not bound
+BRep_Builder: void UpdateEdge(const TopoDS_Edge & E, const occ::handle<Poly_PolygonOnTriangulation> & N, const occ::handle<Poly_Triangulation> & T) const
+    -> parameter 'N': class Poly_PolygonOnTriangulation is not bound
+BRep_Builder: void UpdateEdge(const TopoDS_Edge & E, const occ::handle<Poly_PolygonOnTriangulation> & N, const occ::handle<Poly_Triangulation> & T, const TopLoc_Location & L) const
+    -> parameter 'N': class Poly_PolygonOnTriangulation is not bound
+BRep_Builder: void UpdateEdge(const TopoDS_Edge & E, const occ::handle<Poly_PolygonOnTriangulation> & N1, const occ::handle<Poly_PolygonOnTriangulation> & N2, const occ::handle<Poly_Triangulation> & T) const
+    -> parameter 'N1': class Poly_PolygonOnTriangulation is not bound
+BRep_Builder: void UpdateEdge(const TopoDS_Edge & E, const occ::handle<Poly_PolygonOnTriangulation> & N1, const occ::handle<Poly_PolygonOnTriangulation> & N2, const occ::handle<Poly_Triangulation> & T, const TopLoc_Location & L) const
+    -> parameter 'N1': class Poly_PolygonOnTriangulation is not bound
+BRep_Builder: void UpdateEdge(const TopoDS_Edge & E, const occ::handle<Poly_Polygon2D> & P, const TopoDS_Face & S) const
+    -> parameter 'P': class Poly_Polygon2D is not bound
+BRep_Builder: void UpdateEdge(const TopoDS_Edge & E, const occ::handle<Poly_Polygon2D> & P, const occ::handle<Geom_Surface> & S, const TopLoc_Location & T) const
+    -> parameter 'P': class Poly_Polygon2D is not bound
+BRep_Builder: void UpdateEdge(const TopoDS_Edge & E, const occ::handle<Poly_Polygon2D> & P1, const occ::handle<Poly_Polygon2D> & P2, const TopoDS_Face & S) const
+    -> parameter 'P1': class Poly_Polygon2D is not bound
+BRep_Builder: void UpdateEdge(const TopoDS_Edge & E, const occ::handle<Poly_Polygon2D> & P1, const occ::handle<Poly_Polygon2D> & P2, const occ::handle<Geom_Surface> & S, const TopLoc_Location & L) const
+    -> parameter 'P1': class Poly_Polygon2D is not bound
+BRep_Tool: const occ::handle<Poly_Triangulation> & Triangulation(const TopoDS_Face & theFace, TopLoc_Location & theLocation, const Poly_MeshPurpose theMeshPurpose = ...) [2 args]
+    -> return type: class Poly_Triangulation is not bound
+BRep_Tool: const occ::handle<Poly_Triangulation> & Triangulation(const TopoDS_Face & theFace, TopLoc_Location & theLocation, const Poly_MeshPurpose theMeshPurpose = ...)
+    -> return type: class Poly_Triangulation is not bound
+BRep_Tool: const NCollection_List<occ::handle<Poly_Triangulation>> & Triangulations(const TopoDS_Face & theFace, TopLoc_Location & theLocation)
+    -> return type: template class (const NCollection_List<occ::handle<Poly_Triangulation>> &)
+BRep_Tool: const occ::handle<Poly_Polygon3D> & Polygon3D(const TopoDS_Edge & E, TopLoc_Location & L)
+    -> return type: class Poly_Polygon3D is not bound
+BRep_Tool: occ::handle<Geom2d_Curve> CurveOnSurface(const TopoDS_Edge & E, const TopoDS_Face & F, double & First, double & Last, bool * theIsStored = ...) [4 args]
+    -> return type: class Geom2d_Curve is not bound
+BRep_Tool: occ::handle<Geom2d_Curve> CurveOnSurface(const TopoDS_Edge & E, const TopoDS_Face & F, double & First, double & Last, bool * theIsStored = ...)
+    -> parameter 'theIsStored': pointer to bool (bool *)
+BRep_Tool: occ::handle<Geom2d_Curve> CurveOnSurface(const TopoDS_Edge & E, const occ::handle<Geom_Surface> & S, const TopLoc_Location & L, double & First, double & Last, bool * theIsStored = ...) [5 args]
+    -> return type: class Geom2d_Curve is not bound
+BRep_Tool: occ::handle<Geom2d_Curve> CurveOnSurface(const TopoDS_Edge & E, const occ::handle<Geom_Surface> & S, const TopLoc_Location & L, double & First, double & Last, bool * theIsStored = ...)
+    -> parameter 'theIsStored': pointer to bool (bool *)
+BRep_Tool: occ::handle<Geom2d_Curve> CurveOnPlane(const TopoDS_Edge & E, const occ::handle<Geom_Surface> & S, const TopLoc_Location & L, double & First, double & Last)
+    -> return type: class Geom2d_Curve is not bound
+BRep_Tool: void CurveOnSurface(const TopoDS_Edge & E, occ::handle<Geom2d_Curve> & C, occ::handle<Geom_Surface> & S, TopLoc_Location & L, double & First, double & Last)
+    -> parameter 'C': handle output parameter
+BRep_Tool: void CurveOnSurface(const TopoDS_Edge & E, occ::handle<Geom2d_Curve> & C, occ::handle<Geom_Surface> & S, TopLoc_Location & L, double & First, double & Last, const int Index)
+    -> parameter 'C': handle output parameter
+BRep_Tool: occ::handle<Poly_Polygon2D> PolygonOnSurface(const TopoDS_Edge & E, const TopoDS_Face & F)
+    -> return type: class Poly_Polygon2D is not bound
+BRep_Tool: occ::handle<Poly_Polygon2D> PolygonOnSurface(const TopoDS_Edge & E, const occ::handle<Geom_Surface> & S, const TopLoc_Location & L)
+    -> return type: class Poly_Polygon2D is not bound
+BRep_Tool: void PolygonOnSurface(const TopoDS_Edge & E, occ::handle<Poly_Polygon2D> & C, occ::handle<Geom_Surface> & S, TopLoc_Location & L)
+    -> parameter 'C': handle output parameter
+BRep_Tool: void PolygonOnSurface(const TopoDS_Edge & E, occ::handle<Poly_Polygon2D> & C, occ::handle<Geom_Surface> & S, TopLoc_Location & L, const int Index)
+    -> parameter 'C': handle output parameter
+BRep_Tool: const occ::handle<Poly_PolygonOnTriangulation> & PolygonOnTriangulation(const TopoDS_Edge & E, const occ::handle<Poly_Triangulation> & T, const TopLoc_Location & L)
+    -> parameter 'T': class Poly_Triangulation is not bound
+BRep_Tool: void PolygonOnTriangulation(const TopoDS_Edge & E, occ::handle<Poly_PolygonOnTriangulation> & P, occ::handle<Poly_Triangulation> & T, TopLoc_Location & L)
+    -> parameter 'P': handle output parameter
+BRep_Tool: void PolygonOnTriangulation(const TopoDS_Edge & E, occ::handle<Poly_PolygonOnTriangulation> & P, occ::handle<Poly_Triangulation> & T, TopLoc_Location & L, const int Index)
+    -> parameter 'P': handle output parameter
+BRep_Tool: bool IsClosed(const TopoDS_Edge & E, const occ::handle<Poly_Triangulation> & T, const TopLoc_Location & L)
+    -> parameter 'T': class Poly_Triangulation is not bound
+BRepPrimAPI_MakeBox: BRepPrim_Wedge & Wedge()
+    -> return type: class BRepPrim_Wedge is not bound
+BRepPrimAPI_MakeBox: void Build(const Message_ProgressRange & theRange = ...)
+    -> parameter 'theRange': class Message_ProgressRange is not bound
+BRepPrimAPI_MakeOneAxis: void * OneAxis()
+    -> return type: pointer to void (void *)
+BRepPrimAPI_MakeOneAxis: void Build(const Message_ProgressRange & theRange = ...)
+    -> parameter 'theRange': class Message_ProgressRange is not bound
+BRepPrimAPI_MakeCone: void * OneAxis()
+    -> return type: pointer to void (void *)
+BRepPrimAPI_MakeCone: BRepPrim_Cone & Cone()
+    -> return type: class BRepPrim_Cone is not bound
+BRepPrimAPI_MakeCylinder: void * OneAxis()
+    -> return type: pointer to void (void *)
+BRepPrimAPI_MakeCylinder: BRepPrim_Cylinder & Cylinder()
+    -> return type: class BRepPrim_Cylinder is not bound
+BRepPrimAPI_MakePrism: const BRepSweep_Prism & Prism() const
+    -> return type: class BRepSweep_Prism is not bound
+BRepPrimAPI_MakePrism: void Build(const Message_ProgressRange & theRange = ...)
+    -> parameter 'theRange': class Message_ProgressRange is not bound
+BRepPrimAPI_MakePrism: const NCollection_List<TopoDS_Shape> & Generated(const TopoDS_Shape & S)
+    -> return type: template class (const NCollection_List<TopoDS_Shape> &)
+BRepPrimAPI_MakeRevol: const BRepSweep_Revol & Revol() const
+    -> return type: class BRepSweep_Revol is not bound
+BRepPrimAPI_MakeRevol: void Build(const Message_ProgressRange & theRange = ...)
+    -> parameter 'theRange': class Message_ProgressRange is not bound
+BRepPrimAPI_MakeRevol: const NCollection_List<TopoDS_Shape> & Generated(const TopoDS_Shape & S)
+    -> return type: template class (const NCollection_List<TopoDS_Shape> &)
+BRepPrimAPI_MakeRevol: const NCollection_List<TopoDS_Shape> & Degenerated() const
+    -> return type: template class (const NCollection_List<TopoDS_Shape> &)
+BRepPrimAPI_MakeSphere: void * OneAxis()
+    -> return type: pointer to void (void *)
+BRepPrimAPI_MakeSphere: BRepPrim_Sphere & Sphere()
+    -> return type: class BRepPrim_Sphere is not bound
+BRepPrimAPI_MakeTorus: void * OneAxis()
+    -> return type: pointer to void (void *)
+BRepPrimAPI_MakeTorus: BRepPrim_Torus & Torus()
+    -> return type: class BRepPrim_Torus is not bound
+BRepPrimAPI_MakeWedge: BRepPrim_Wedge & Wedge()
+    -> return type: class BRepPrim_Wedge is not bound
+BRepPrimAPI_MakeWedge: void Build(const Message_ProgressRange & theRange = ...)
+    -> parameter 'theRange': class Message_ProgressRange is not bound
+BRepTools: void AddUVBounds(const TopoDS_Face & F, Bnd_Box2d & B)
+    -> parameter 'B': class Bnd_Box2d is not bound
+BRepTools: void AddUVBounds(const TopoDS_Face & F, const TopoDS_Wire & W, Bnd_Box2d & B)
+    -> parameter 'B': class Bnd_Box2d is not bound
+BRepTools: void AddUVBounds(const TopoDS_Face & F, const TopoDS_Edge & E, Bnd_Box2d & B)
+    -> parameter 'B': class Bnd_Box2d is not bound
+BRepTools: bool LoadTriangulation(const TopoDS_Shape & theShape, const int theTriangulationIdx = ..., const bool theToSetAsActive = ..., const occ::handle<OSD_FileSystem> & theFileSystem = ...)
+    -> parameter 'theFileSystem': class OSD_FileSystem is not bound
+BRepTools: bool LoadAllTriangulations(const TopoDS_Shape & theShape, const occ::handle<OSD_FileSystem> & theFileSystem = ...)
+    -> parameter 'theFileSystem': class OSD_FileSystem is not bound
+BRepTools: void Map3DEdges(const TopoDS_Shape & S, NCollection_IndexedMap<TopoDS_Shape, TopTools_ShapeMapHasher> & M)
+    -> parameter 'M': template class (NCollection_IndexedMap<TopoDS_Shape, TopTools_ShapeMapHasher> &)
+BRepTools: void Dump(const TopoDS_Shape & Sh, Standard_OStream & S)
+    -> excluded by configuration
+BRepTools: void Write(const TopoDS_Shape & theShape, Standard_OStream & theStream, const Message_ProgressRange & theProgress = ...) [2 args]
+    -> parameter 'theStream': template class (Standard_OStream &)
+BRepTools: void Write(const TopoDS_Shape & theShape, Standard_OStream & theStream, const Message_ProgressRange & theProgress = ...)
+    -> parameter 'theStream': template class (Standard_OStream &)
+BRepTools: void Write(const TopoDS_Shape & theShape, Standard_OStream & theStream, const bool theWithTriangles, const bool theWithNormals, const TopTools_FormatVersion theVersion, const Message_ProgressRange & theProgress = ...) [5 args]
+    -> parameter 'theStream': template class (Standard_OStream &)
+BRepTools: void Write(const TopoDS_Shape & theShape, Standard_OStream & theStream, const bool theWithTriangles, const bool theWithNormals, const TopTools_FormatVersion theVersion, const Message_ProgressRange & theProgress = ...)
+    -> parameter 'theStream': template class (Standard_OStream &)
+BRepTools: void Read(TopoDS_Shape & Sh, Standard_IStream & S, const BRep_Builder & B, const Message_ProgressRange & theProgress = ...) [3 args]
+    -> parameter 'S': template class (Standard_IStream &)
+BRepTools: void Read(TopoDS_Shape & Sh, Standard_IStream & S, const BRep_Builder & B, const Message_ProgressRange & theProgress = ...)
+    -> parameter 'S': template class (Standard_IStream &)
+BRepTools: bool Write(const TopoDS_Shape & theShape, const char *const theFile, const Message_ProgressRange & theProgress = ...)
+    -> parameter 'theProgress': class Message_ProgressRange is not bound
+BRepTools: bool Write(const TopoDS_Shape & theShape, const char *const theFile, const bool theWithTriangles, const bool theWithNormals, const TopTools_FormatVersion theVersion, const Message_ProgressRange & theProgress = ...)
+    -> parameter 'theProgress': class Message_ProgressRange is not bound
+BRepTools: bool Read(TopoDS_Shape & Sh, const char *const File, const BRep_Builder & B, const Message_ProgressRange & theProgress = ...)
+    -> parameter 'theProgress': class Message_ProgressRange is not bound
+BRepTools: double EvalAndUpdateTol(const TopoDS_Edge & theE, const occ::handle<Geom_Curve> & theC3d, const occ::handle<Geom2d_Curve> & theC2d, const occ::handle<Geom_Surface> & theS, const double theF, const double theL)
+    -> parameter 'theC2d': class Geom2d_Curve is not bound
+BRepTools: void CheckLocations(const TopoDS_Shape & theS, NCollection_List<TopoDS_Shape> & theProblemShapes)
+    -> parameter 'theProblemShapes': template class (NCollection_List<TopoDS_Shape> &)
+Geom_BoundedCurve: void DumpJson(Standard_OStream & theOStream, int theDepth = ...) const
+    -> excluded by configuration
+Geom_BoundedCurve: const occ::handle<Standard_Type> & get_type_descriptor()
+    -> return type: class Standard_Type is not bound
+Geom_BoundedCurve: const occ::handle<Standard_Type> & DynamicType() const
+    -> return type: class Standard_Type is not bound
+Geom_TrimmedCurve: Geom_Curve::ResD1 EvalD1(const double U) const
+    -> return type: nested or namespaced class (Geom_Curve::ResD1)
+Geom_TrimmedCurve: Geom_Curve::ResD2 EvalD2(const double U) const
+    -> return type: nested or namespaced class (Geom_Curve::ResD2)
+Geom_TrimmedCurve: Geom_Curve::ResD3 EvalD3(const double U) const
+    -> return type: nested or namespaced class (Geom_Curve::ResD3)
+Geom_TrimmedCurve: void DumpJson(Standard_OStream & theOStream, int theDepth = ...) const
+    -> excluded by configuration
+Geom_TrimmedCurve: const occ::handle<Standard_Type> & get_type_descriptor()
+    -> return type: class Standard_Type is not bound
+Geom_TrimmedCurve: const occ::handle<Standard_Type> & DynamicType() const
+    -> return type: class Standard_Type is not bound
+Geom_Conic: void DumpJson(Standard_OStream & theOStream, int theDepth = ...) const
+    -> excluded by configuration
+Geom_Conic: const occ::handle<Standard_Type> & get_type_descriptor()
+    -> return type: class Standard_Type is not bound
+Geom_Conic: const occ::handle<Standard_Type> & DynamicType() const
+    -> return type: class Standard_Type is not bound
+Geom_Circle: Geom_Curve::ResD1 EvalD1(const double U) const
+    -> return type: nested or namespaced class (Geom_Curve::ResD1)
+Geom_Circle: Geom_Curve::ResD2 EvalD2(const double U) const
+    -> return type: nested or namespaced class (Geom_Curve::ResD2)
+Geom_Circle: Geom_Curve::ResD3 EvalD3(const double U) const
+    -> return type: nested or namespaced class (Geom_Curve::ResD3)
+Geom_Circle: void DumpJson(Standard_OStream & theOStream, int theDepth = ...) const
+    -> excluded by configuration
+Geom_Circle: const occ::handle<Standard_Type> & get_type_descriptor()
+    -> return type: class Standard_Type is not bound
+Geom_Circle: const occ::handle<Standard_Type> & DynamicType() const
+    -> return type: class Standard_Type is not bound
+Geom_Line: Geom_Curve::ResD1 EvalD1(const double U) const
+    -> return type: nested or namespaced class (Geom_Curve::ResD1)
+Geom_Line: Geom_Curve::ResD2 EvalD2(const double U) const
+    -> return type: nested or namespaced class (Geom_Curve::ResD2)
+Geom_Line: Geom_Curve::ResD3 EvalD3(const double U) const
+    -> return type: nested or namespaced class (Geom_Curve::ResD3)
+Geom_Line: void DumpJson(Standard_OStream & theOStream, int theDepth = ...) const
+    -> excluded by configuration
+Geom_Line: const occ::handle<Standard_Type> & get_type_descriptor()
+    -> return type: class Standard_Type is not bound
+Geom_Line: const occ::handle<Standard_Type> & DynamicType() const
+    -> return type: class Standard_Type is not bound
+GProp_GProps: gp_Mat MatrixOfInertia() const
+    -> return type: class gp_Mat is not bound
+GProp_GProps: GProp_PrincipalProps PrincipalProperties() const
+    -> return type: class GProp_PrincipalProps is not bound
+Geom_ElementarySurface: void DumpJson(Standard_OStream & theOStream, int theDepth = ...) const
+    -> excluded by configuration
+Geom_ElementarySurface: const occ::handle<Standard_Type> & get_type_descriptor()
+    -> return type: class Standard_Type is not bound
+Geom_ElementarySurface: const occ::handle<Standard_Type> & DynamicType() const
+    -> return type: class Standard_Type is not bound
+Geom_CylindricalSurface: Geom_CylindricalSurface(const gp_Cylinder & C)
+    -> parameter 'C': class gp_Cylinder is not bound
+Geom_CylindricalSurface: void SetCylinder(const gp_Cylinder & C)
+    -> parameter 'C': class gp_Cylinder is not bound
+Geom_CylindricalSurface: gp_Cylinder Cylinder() const
+    -> return type: class gp_Cylinder is not bound
+Geom_CylindricalSurface: gp_GTrsf2d ParametricTransformation(const gp_Trsf & T) const
+    -> return type: class gp_GTrsf2d is not bound
+Geom_CylindricalSurface: Geom_Surface::ResD1 EvalD1(const double U, const double V) const
+    -> return type: nested or namespaced class (Geom_Surface::ResD1)
+Geom_CylindricalSurface: Geom_Surface::ResD2 EvalD2(const double U, const double V) const
+    -> return type: nested or namespaced class (Geom_Surface::ResD2)
+Geom_CylindricalSurface: Geom_Surface::ResD3 EvalD3(const double U, const double V) const
+    -> return type: nested or namespaced class (Geom_Surface::ResD3)
+Geom_CylindricalSurface: void DumpJson(Standard_OStream & theOStream, int theDepth = ...) const
+    -> excluded by configuration
+Geom_CylindricalSurface: const occ::handle<Standard_Type> & get_type_descriptor()
+    -> return type: class Standard_Type is not bound
+Geom_CylindricalSurface: const occ::handle<Standard_Type> & DynamicType() const
+    -> return type: class Standard_Type is not bound
+Geom_Plane: gp_GTrsf2d ParametricTransformation(const gp_Trsf & T) const
+    -> return type: class gp_GTrsf2d is not bound
+Geom_Plane: Geom_Surface::ResD1 EvalD1(const double U, const double V) const
+    -> return type: nested or namespaced class (Geom_Surface::ResD1)
+Geom_Plane: Geom_Surface::ResD2 EvalD2(const double U, const double V) const
+    -> return type: nested or namespaced class (Geom_Surface::ResD2)
+Geom_Plane: Geom_Surface::ResD3 EvalD3(const double U, const double V) const
+    -> return type: nested or namespaced class (Geom_Surface::ResD3)
+Geom_Plane: void DumpJson(Standard_OStream & theOStream, int theDepth = ...) const
+    -> excluded by configuration
+Geom_Plane: const occ::handle<Standard_Type> & get_type_descriptor()
+    -> return type: class Standard_Type is not bound
+Geom_Plane: const occ::handle<Standard_Type> & DynamicType() const
+    -> return type: class Standard_Type is not bound
+Geom_SphericalSurface: Geom_SphericalSurface(const gp_Sphere & S)
+    -> parameter 'S': class gp_Sphere is not bound
+Geom_SphericalSurface: void SetSphere(const gp_Sphere & S)
+    -> parameter 'S': class gp_Sphere is not bound
+Geom_SphericalSurface: gp_Sphere Sphere() const
+    -> return type: class gp_Sphere is not bound
+Geom_SphericalSurface: Geom_Surface::ResD1 EvalD1(const double U, const double V) const
+    -> return type: nested or namespaced class (Geom_Surface::ResD1)
+Geom_SphericalSurface: Geom_Surface::ResD2 EvalD2(const double U, const double V) const
+    -> return type: nested or namespaced class (Geom_Surface::ResD2)
+Geom_SphericalSurface: Geom_Surface::ResD3 EvalD3(const double U, const double V) const
+    -> return type: nested or namespaced class (Geom_Surface::ResD3)
+Geom_SphericalSurface: void DumpJson(Standard_OStream & theOStream, int theDepth = ...) const
+    -> excluded by configuration
+Geom_SphericalSurface: const occ::handle<Standard_Type> & get_type_descriptor()
+    -> return type: class Standard_Type is not bound
+Geom_SphericalSurface: const occ::handle<Standard_Type> & DynamicType() const
+    -> return type: class Standard_Type is not bound
+XSControl_Reader: XSControl_Reader(const occ::handle<XSControl_WorkSession> & WS, const bool scratch = ...) [1 args]
+    -> parameter 'WS': class XSControl_WorkSession is not bound
+XSControl_Reader: XSControl_Reader(const occ::handle<XSControl_WorkSession> & WS, const bool scratch = ...)
+    -> parameter 'WS': class XSControl_WorkSession is not bound
+XSControl_Reader: void SetWS(const occ::handle<XSControl_WorkSession> & WS, const bool scratch = ...) [1 args]
+    -> parameter 'WS': class XSControl_WorkSession is not bound
+XSControl_Reader: void SetWS(const occ::handle<XSControl_WorkSession> & WS, const bool scratch = ...)
+    -> parameter 'WS': class XSControl_WorkSession is not bound
+XSControl_Reader: occ::handle<XSControl_WorkSession> WS() const
+    -> return type: class XSControl_WorkSession is not bound
+XSControl_Reader: IFSelect_ReturnStatus ReadStream(const char *const theName, std::istream & theIStream)
+    -> parameter 'theIStream': template class (std::istream &)
+XSControl_Reader: occ::handle<Interface_InterfaceModel> Model() const
+    -> return type: class Interface_InterfaceModel is not bound
+XSControl_Reader: occ::handle<NCollection_HSequence<occ::handle<Standard_Transient>>> GiveList(const char *const first = ..., const char *const second = ...) [0 args]
+    -> return type: handle of template or nested class (occ::handle<NCollection_HSequence<occ::handle<Standard_Transient>>>)
+XSControl_Reader: occ::handle<NCollection_HSequence<occ::handle<Standard_Transient>>> GiveList(const char *const first = ..., const char *const second = ...) [1 args]
+    -> return type: handle of template or nested class (occ::handle<NCollection_HSequence<occ::handle<Standard_Transient>>>)
+XSControl_Reader: occ::handle<NCollection_HSequence<occ::handle<Standard_Transient>>> GiveList(const char *const first = ..., const char *const second = ...)
+    -> return type: handle of template or nested class (occ::handle<NCollection_HSequence<occ::handle<Standard_Transient>>>)
+XSControl_Reader: occ::handle<NCollection_HSequence<occ::handle<Standard_Transient>>> GiveList(const char *const first, const occ::handle<Standard_Transient> & ent)
+    -> return type: handle of template or nested class (occ::handle<NCollection_HSequence<occ::handle<Standard_Transient>>>)
+XSControl_Reader: bool TransferOneRoot(const int num = ..., const Message_ProgressRange & theProgress = ...)
+    -> parameter 'theProgress': class Message_ProgressRange is not bound
+XSControl_Reader: bool TransferOne(const int num, const Message_ProgressRange & theProgress = ...)
+    -> parameter 'theProgress': class Message_ProgressRange is not bound
+XSControl_Reader: bool TransferEntity(const occ::handle<Standard_Transient> & start, const Message_ProgressRange & theProgress = ...)
+    -> parameter 'theProgress': class Message_ProgressRange is not bound
+XSControl_Reader: int TransferList(const occ::handle<NCollection_HSequence<occ::handle<Standard_Transient>>> & list, const Message_ProgressRange & theProgress = ...) [1 args]
+    -> parameter 'list': handle of template or nested class (const occ::handle<NCollection_HSequence<occ::handle<Standard_Transient>>> &)
+XSControl_Reader: int TransferList(const occ::handle<NCollection_HSequence<occ::handle<Standard_Transient>>> & list, const Message_ProgressRange & theProgress = ...)
+    -> parameter 'list': handle of template or nested class (const occ::handle<NCollection_HSequence<occ::handle<Standard_Transient>>> &)
+XSControl_Reader: int TransferRoots(const Message_ProgressRange & theProgress = ...)
+    -> parameter 'theProgress': class Message_ProgressRange is not bound
+XSControl_Reader: void PrintCheckLoad(Standard_OStream & theStream, const bool failsonly, const IFSelect_PrintCount mode) const
+    -> parameter 'theStream': template class (Standard_OStream &)
+XSControl_Reader: void PrintCheckTransfer(Standard_OStream & theStream, const bool failsonly, const IFSelect_PrintCount mode) const
+    -> parameter 'theStream': template class (Standard_OStream &)
+XSControl_Reader: void PrintStatsTransfer(Standard_OStream & theStream, const int what, const int mode = ...) const [2 args]
+    -> parameter 'theStream': template class (Standard_OStream &)
+XSControl_Reader: void PrintStatsTransfer(Standard_OStream & theStream, const int what, const int mode = ...) const
+    -> parameter 'theStream': template class (Standard_OStream &)
+XSControl_Reader: void GetStatsTransfer(const occ::handle<NCollection_HSequence<occ::handle<Standard_Transient>>> & list, int & nbMapped, int & nbWithResult, int & nbWithFail) const
+    -> parameter 'list': handle of template or nested class (const occ::handle<NCollection_HSequence<occ::handle<Standard_Transient>>> &)
+XSControl_Reader: void SetShapeFixParameters(const XSAlgo_ShapeProcessor::ParameterMap & theParameters)
+    -> parameter 'theParameters': template class (const XSAlgo_ShapeProcessor::ParameterMap &)
+XSControl_Reader: void SetShapeFixParameters(XSAlgo_ShapeProcessor::ParameterMap && theParameters)
+    -> parameter 'theParameters': rvalue reference (XSAlgo_ShapeProcessor::ParameterMap &&)
+XSControl_Reader: void SetShapeFixParameters(const DE_ShapeFixParameters & theParameters, const XSAlgo_ShapeProcessor::ParameterMap & theAdditionalParameters = ...) [1 args]
+    -> parameter 'theParameters': class DE_ShapeFixParameters is not bound
+XSControl_Reader: void SetShapeFixParameters(const DE_ShapeFixParameters & theParameters, const XSAlgo_ShapeProcessor::ParameterMap & theAdditionalParameters = ...)
+    -> parameter 'theParameters': class DE_ShapeFixParameters is not bound
+XSControl_Reader: const XSAlgo_ShapeProcessor::ParameterMap & GetShapeFixParameters() const
+    -> return type: template class (const XSAlgo_ShapeProcessor::ParameterMap &)
+XSControl_Reader: void SetShapeProcessFlags(const ShapeProcess::OperationsFlags & theFlags)
+    -> parameter 'theFlags': template class (const ShapeProcess::OperationsFlags &)
+XSControl_Reader: const XSAlgo_ShapeProcessor::ProcessingFlags & GetShapeProcessFlags() const
+    -> return type: template class (const XSAlgo_ShapeProcessor::ProcessingFlags &)
+IGESControl_Reader: IGESControl_Reader(const occ::handle<XSControl_WorkSession> & WS, const bool scratch = ...) [1 args]
+    -> parameter 'WS': class XSControl_WorkSession is not bound
+IGESControl_Reader: IGESControl_Reader(const occ::handle<XSControl_WorkSession> & WS, const bool scratch = ...)
+    -> parameter 'WS': class XSControl_WorkSession is not bound
+IGESControl_Reader: occ::handle<IGESData_IGESModel> IGESModel() const
+    -> return type: class IGESData_IGESModel is not bound
+Quantity_Color: Quantity_Color(const NCollection_Vec3<float> & theRgb)
+    -> parameter 'theRgb': template class (const NCollection_Vec3<float> &)
+Quantity_Color: const NCollection_Vec3<float> & Rgb() const
+    -> return type: template class (const NCollection_Vec3<float> &)
+Quantity_Color: bool ColorFromName(const char *const theName, Quantity_NameOfColor & theColor)
+    -> parameter 'theColor': enum output parameter
+Quantity_Color: NCollection_Vec3<float> Convert_sRGB_To_HLS(const NCollection_Vec3<float> & theRgb)
+    -> parameter 'theRgb': template class (const NCollection_Vec3<float> &)
+Quantity_Color: NCollection_Vec3<float> Convert_HLS_To_sRGB(const NCollection_Vec3<float> & theHls)
+    -> parameter 'theHls': template class (const NCollection_Vec3<float> &)
+Quantity_Color: NCollection_Vec3<float> Convert_LinearRGB_To_HLS(const NCollection_Vec3<float> & theRgb)
+    -> parameter 'theRgb': template class (const NCollection_Vec3<float> &)
+Quantity_Color: NCollection_Vec3<float> Convert_HLS_To_LinearRGB(const NCollection_Vec3<float> & theHls)
+    -> parameter 'theHls': template class (const NCollection_Vec3<float> &)
+Quantity_Color: NCollection_Vec3<float> Convert_LinearRGB_To_Lab(const NCollection_Vec3<float> & theRgb)
+    -> parameter 'theRgb': template class (const NCollection_Vec3<float> &)
+Quantity_Color: NCollection_Vec3<float> Convert_Lab_To_Lch(const NCollection_Vec3<float> & theLab)
+    -> parameter 'theLab': template class (const NCollection_Vec3<float> &)
+Quantity_Color: NCollection_Vec3<float> Convert_Lab_To_LinearRGB(const NCollection_Vec3<float> & theLab)
+    -> parameter 'theLab': template class (const NCollection_Vec3<float> &)
+Quantity_Color: NCollection_Vec3<float> Convert_Lch_To_Lab(const NCollection_Vec3<float> & theLch)
+    -> parameter 'theLch': template class (const NCollection_Vec3<float> &)
+Quantity_Color: NCollection_Vec3<float> Convert_LinearRGB_To_sRGB_approx22(const NCollection_Vec3<float> & theRGB)
+    -> parameter 'theRGB': template class (const NCollection_Vec3<float> &)
+Quantity_Color: NCollection_Vec3<float> Convert_sRGB_To_LinearRGB_approx22(const NCollection_Vec3<float> & theRGB)
+    -> parameter 'theRGB': template class (const NCollection_Vec3<float> &)
+Quantity_Color: void DumpJson(Standard_OStream & theOStream, int theDepth = ...) const
+    -> excluded by configuration
+Quantity_Color: bool InitFromJson(const Standard_SStream & theSStream, int & theStreamPos)
+    -> excluded by configuration
+STEPControl_Reader: STEPControl_Reader(const occ::handle<XSControl_WorkSession> & WS, const bool scratch = ...) [1 args]
+    -> parameter 'WS': class XSControl_WorkSession is not bound
+STEPControl_Reader: STEPControl_Reader(const occ::handle<XSControl_WorkSession> & WS, const bool scratch = ...)
+    -> parameter 'WS': class XSControl_WorkSession is not bound
+STEPControl_Reader: occ::handle<StepData_StepModel> StepModel() const
+    -> return type: class StepData_StepModel is not bound
+STEPControl_Reader: IFSelect_ReturnStatus ReadStream(const char *const theName, std::istream & theIStream)
+    -> parameter 'theIStream': template class (std::istream &)
+STEPControl_Reader: IFSelect_ReturnStatus ReadFile(const char *const filename, const DESTEP_Parameters & theParams)
+    -> parameter 'theParams': class DESTEP_Parameters is not bound
+STEPControl_Reader: IFSelect_ReturnStatus ReadStream(const char *const theName, const DESTEP_Parameters & theParams, std::istream & theIStream)
+    -> parameter 'theParams': class DESTEP_Parameters is not bound
+STEPControl_Reader: bool TransferRoot(const int num = ..., const Message_ProgressRange & theProgress = ...)
+    -> parameter 'theProgress': class Message_ProgressRange is not bound
+STEPControl_Reader: void FileUnits(NCollection_Sequence<TCollection_AsciiString> & theUnitLengthNames, NCollection_Sequence<TCollection_AsciiString> & theUnitAngleNames, NCollection_Sequence<TCollection_AsciiString> & theUnitSolidAngleNames)
+    -> parameter 'theUnitLengthNames': template class (NCollection_Sequence<TCollection_AsciiString> &)
+STEPControl_Writer: STEPControl_Writer(const occ::handle<XSControl_WorkSession> & WS, const bool scratch = ...) [1 args]
+    -> parameter 'WS': class XSControl_WorkSession is not bound
+STEPControl_Writer: STEPControl_Writer(const occ::handle<XSControl_WorkSession> & WS, const bool scratch = ...)
+    -> parameter 'WS': class XSControl_WorkSession is not bound
+STEPControl_Writer: void SetWS(const occ::handle<XSControl_WorkSession> & WS, const bool scratch = ...) [1 args]
+    -> parameter 'WS': class XSControl_WorkSession is not bound
+STEPControl_Writer: void SetWS(const occ::handle<XSControl_WorkSession> & WS, const bool scratch = ...)
+    -> parameter 'WS': class XSControl_WorkSession is not bound
+STEPControl_Writer: occ::handle<XSControl_WorkSession> WS() const
+    -> return type: class XSControl_WorkSession is not bound
+STEPControl_Writer: occ::handle<StepData_StepModel> Model(const bool newone = ...) [0 args]
+    -> return type: class StepData_StepModel is not bound
+STEPControl_Writer: occ::handle<StepData_StepModel> Model(const bool newone = ...)
+    -> return type: class StepData_StepModel is not bound
+STEPControl_Writer: IFSelect_ReturnStatus Transfer(const TopoDS_Shape & sh, const STEPControl_StepModelType mode, const bool compgraph = ..., const Message_ProgressRange & theProgress = ...)
+    -> parameter 'theProgress': class Message_ProgressRange is not bound
+STEPControl_Writer: IFSelect_ReturnStatus Transfer(const TopoDS_Shape & sh, const STEPControl_StepModelType mode, const DESTEP_Parameters & theParams, const bool compgraph = ..., const Message_ProgressRange & theProgress = ...) [3 args]
+    -> parameter 'theParams': class DESTEP_Parameters is not bound
+STEPControl_Writer: IFSelect_ReturnStatus Transfer(const TopoDS_Shape & sh, const STEPControl_StepModelType mode, const DESTEP_Parameters & theParams, const bool compgraph = ..., const Message_ProgressRange & theProgress = ...) [4 args]
+    -> parameter 'theParams': class DESTEP_Parameters is not bound
+STEPControl_Writer: IFSelect_ReturnStatus Transfer(const TopoDS_Shape & sh, const STEPControl_StepModelType mode, const DESTEP_Parameters & theParams, const bool compgraph = ..., const Message_ProgressRange & theProgress = ...)
+    -> parameter 'theParams': class DESTEP_Parameters is not bound
+STEPControl_Writer: IFSelect_ReturnStatus WriteStream(std::ostream & theOStream)
+    -> parameter 'theOStream': template class (std::ostream &)
+STEPControl_Writer: void SetShapeFixParameters(const XSAlgo_ShapeProcessor::ParameterMap & theParameters)
+    -> parameter 'theParameters': template class (const XSAlgo_ShapeProcessor::ParameterMap &)
+STEPControl_Writer: void SetShapeFixParameters(XSAlgo_ShapeProcessor::ParameterMap && theParameters)
+    -> parameter 'theParameters': rvalue reference (XSAlgo_ShapeProcessor::ParameterMap &&)
+STEPControl_Writer: void SetShapeFixParameters(const DE_ShapeFixParameters & theParameters)
+    -> parameter 'theParameters': class DE_ShapeFixParameters is not bound
+STEPControl_Writer: void SetShapeFixParameters(const DE_ShapeFixParameters & theParameters, const XSAlgo_ShapeProcessor::ParameterMap & theAdditionalParameters)
+    -> parameter 'theParameters': class DE_ShapeFixParameters is not bound
+STEPControl_Writer: const XSAlgo_ShapeProcessor::ParameterMap & GetShapeFixParameters() const
+    -> return type: template class (const XSAlgo_ShapeProcessor::ParameterMap &)
+STEPControl_Writer: void SetShapeProcessFlags(const ShapeProcess::OperationsFlags & theFlags)
+    -> parameter 'theFlags': template class (const ShapeProcess::OperationsFlags &)
+STEPControl_Writer: const XSAlgo_ShapeProcessor::ProcessingFlags & GetShapeProcessFlags() const
+    -> return type: template class (const XSAlgo_ShapeProcessor::ProcessingFlags &)
+StlAPI_Reader: bool Read(TopoDS_Shape & theShape, Standard_IStream & theStream)
+    -> parameter 'theStream': template class (Standard_IStream &)
+StlAPI_Writer: bool Write(const TopoDS_Shape & theShape, const char *const theFileName, const Message_ProgressRange & theProgress = ...)
+    -> parameter 'theProgress': class Message_ProgressRange is not bound
+StlAPI_Writer: bool Write(const TopoDS_Shape & theShape, Standard_OStream & theStream, const Message_ProgressRange & theProgress = ...) [2 args]
+    -> parameter 'theStream': template class (Standard_OStream &)
+StlAPI_Writer: bool Write(const TopoDS_Shape & theShape, Standard_OStream & theStream, const Message_ProgressRange & theProgress = ...)
+    -> parameter 'theStream': template class (Standard_OStream &)
+TopoDS_Iterator: NCollection_ForwardRangeIterator<TopoDS_Iterator> begin()
+    -> return type: template class (NCollection_ForwardRangeIterator<TopoDS_Iterator>)
+TopoDS_Iterator: NCollection_ForwardRangeSentinel end() const
+    -> return type: class NCollection_ForwardRangeSentinel is not bound
+TopExp_Explorer: NCollection_ForwardRangeIterator<TopExp_Explorer> begin()
+    -> return type: template class (NCollection_ForwardRangeIterator<TopExp_Explorer>)
+TopExp_Explorer: NCollection_ForwardRangeSentinel end() const
+    -> return type: class NCollection_ForwardRangeSentinel is not bound
+TopoDS: TopoDS_Vertex & Vertex(TopoDS_Shape & theShape)
+    -> same Java signature as const TopoDS_Vertex & Vertex(const TopoDS_Shape & theShape)
+TopoDS: TopoDS_Edge & Edge(TopoDS_Shape & theShape)
+    -> same Java signature as const TopoDS_Edge & Edge(const TopoDS_Shape & theShape)
+TopoDS: TopoDS_Wire & Wire(TopoDS_Shape & theShape)
+    -> same Java signature as const TopoDS_Wire & Wire(const TopoDS_Shape & theShape)
+TopoDS: TopoDS_Face & Face(TopoDS_Shape & theShape)
+    -> same Java signature as const TopoDS_Face & Face(const TopoDS_Shape & theShape)
+TopoDS: TopoDS_Shell & Shell(TopoDS_Shape & theShape)
+    -> same Java signature as const TopoDS_Shell & Shell(const TopoDS_Shape & theShape)
+TopoDS: TopoDS_Solid & Solid(TopoDS_Shape & theShape)
+    -> same Java signature as const TopoDS_Solid & Solid(const TopoDS_Shape & theShape)
+TopoDS: TopoDS_CompSolid & CompSolid(TopoDS_Shape & theShape)
+    -> same Java signature as const TopoDS_CompSolid & CompSolid(const TopoDS_Shape & theShape)
+TopoDS: TopoDS_Compound & Compound(TopoDS_Shape & theShape)
+    -> same Java signature as const TopoDS_Compound & Compound(const TopoDS_Shape & theShape)
+gp_Quaternion: gp_Quaternion(const gp_Mat & theMat)
+    -> parameter 'theMat': class gp_Mat is not bound
+gp_Quaternion: void SetMatrix(const gp_Mat & theMat)
+    -> parameter 'theMat': class gp_Mat is not bound
+gp_Quaternion: gp_Mat GetMatrix() const
+    -> return type: class gp_Mat is not bound
