@@ -1,4 +1,4 @@
-package org.occjfx.fx.demo;
+package de.cadoculus.occjfx.fx.demo;
 
 import javafx.application.Application;
 

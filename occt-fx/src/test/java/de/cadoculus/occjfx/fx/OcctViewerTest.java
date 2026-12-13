@@ -1,9 +1,9 @@
-package org.occjfx.fx;
+package de.cadoculus.occjfx.fx;
 
 import org.junit.jupiter.api.Assumptions;
 import org.junit.jupiter.api.Test;
-import org.occjfx.fx.demo.DemoShapes;
-import org.occjfx.occt.topods.TopoDS_Shape;
+import de.cadoculus.occjfx.fx.demo.DemoShapes;
+import de.cadoculus.occjfx.occt.topods.TopoDS_Shape;
 
 import javax.imageio.ImageIO;
 import java.awt.image.BufferedImage;

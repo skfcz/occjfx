@@ -1,4 +1,4 @@
-package org.occjfx.fx;
+package de.cadoculus.occjfx.fx;
 
 import javafx.animation.AnimationTimer;
 import javafx.application.Platform;
@@ -6,6 +6,7 @@ import javafx.beans.property.ReadOnlyObjectProperty;
 import javafx.beans.property.ReadOnlyObjectWrapper;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
+import javafx.geometry.Point3D;
 import javafx.geometry.Rectangle2D;
 import javafx.scene.image.ImageView;
 import javafx.scene.image.PixelBuffer;
@@ -16,12 +17,14 @@ import javafx.scene.input.ScrollEvent;
 import javafx.scene.layout.Region;
 import javafx.scene.paint.Color;
 import javafx.stage.Window;
-import org.occjfx.occt.topods.TopoDS_Shape;
+import de.cadoculus.occjfx.occt.topods.TopoDS_Shape;
 
 import java.lang.foreign.MemorySegment;
 import java.nio.ByteBuffer;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
+import java.util.function.Consumer;
 
 /**
  * A JavaFX node showing an OpenCascade 3D view.
@@ -37,12 +40,18 @@ import java.util.List;
  *   <li>left click: select, Shift+click: add to selection</li>
  * </ul>
  * The view renders at device resolution on HiDPI screens.
+ * <p>
+ * {@link #setOnHover} and {@link #setOnSelect} report the picked objects, faces or edges (as
+ * {@link Pick}s with object id, face / edge index and attribute record), see
+ * {@link OcctViewer.SelectionMode} for the granularity.
  */
 public class OcctView extends Region {
 
     private final ImageView imageView = new ImageView();
     private final OcctViewer viewer;
     private final ReadOnlyObjectWrapper<String> error = new ReadOnlyObjectWrapper<>(this, "error");
+    private final ReadOnlyObjectWrapper<Point3D> hoveredPoint = new ReadOnlyObjectWrapper<>(this, "hoveredPoint");
+    private boolean mouseInside;
     private final ObservableList<TopoDS_Shape> selection = FXCollections.observableArrayList();
     private final AnimationTimer timer;
 
@@ -56,6 +65,10 @@ public class OcctView extends Region {
     private boolean firstFit = true;
     private boolean autoFit = true;
     private boolean disposed;
+    private Consumer<Pick> onHover;
+    private Consumer<List<Pick>> onSelect;
+    private Pick hovered;
+    private List<Pick> picked = List.of();
 
     /** Creates the view; must be called on the JavaFX application thread. */
     public OcctView() {
@@ -78,10 +91,15 @@ public class OcctView extends Region {
             mouseButtons(e);
             selectionCheckPending = true;
         });
+        addEventHandler(MouseEvent.MOUSE_ENTERED, e -> mouseInside = true);
+        addEventHandler(MouseEvent.MOUSE_EXITED, e -> {
+            mouseInside = false;
+            hoveredPoint.set(null);
+        });
         addEventHandler(MouseEvent.MOUSE_MOVED, this::mouseMove);
         addEventHandler(MouseEvent.MOUSE_DRAGGED, this::mouseMove);
         addEventHandler(ScrollEvent.SCROLL, e -> {
-            if (e.getDeltaY() != 0) {
+            if (e.getDeltaY() != 0 && !disposed) {
                 viewer.mouseScroll(px(e.getX()), px(e.getY()), e.getDeltaY() / 40.0);
                 requestRender();
             }
@@ -148,6 +166,8 @@ public class OcctView extends Region {
     public void clear() {
         viewer.clear();
         selection.clear();
+        picked = List.of();
+        hovered = null;
         firstFit = true;
         requestRender();
     }
@@ -155,6 +175,84 @@ public class OcctView extends Region {
     public void fitAll() {
         viewer.fitAll();
         requestRender();
+    }
+
+    /**
+     * Displays a shape with user attributes (see {@link OcctViewer#displayAttributed}) in the
+     * given color; all faces and edges refer to {@code record} until set otherwise.
+     */
+    public int displayAttributed(TopoDS_Shape shape, Color color, int record) {
+        int id = viewer.displayAttributed(shape, color.getRed(), color.getGreen(), color.getBlue(),
+                1.0 - color.getOpacity(), OcctViewer.DisplayMode.SHADED, record);
+        if (firstFit && autoFit) {
+            firstFit = false;
+            viewer.fitAll();
+        }
+        requestRender();
+        return id;
+    }
+
+    /** Uses the attribute table for the shaders, see {@link OcctViewer#setAttributeTable}. */
+    public void setAttributeTable(AttributeTable table) {
+        viewer.setAttributeTable(table);
+        requestRender();
+    }
+
+    /**
+     * Shows changed attribute values: uploads the attribute table if it changed since it was set
+     * and redraws. Records reassigned with {@link OcctViewer#setSubShapeRecords} are shown with
+     * the next frame anyway; nothing is rebuilt.
+     */
+    public void syncAttributes() {
+        viewer.syncAttributes();
+        requestRender();
+    }
+
+    /** Highlighting by the custom shaders, see {@link OcctViewer#setShaderHighlight}. */
+    public void setShaderHighlight(HighlightStyle selected, HighlightStyle hovered) {
+        viewer.setShaderHighlight(selected, hovered);
+        selectionCheckPending = true; // switching clears the selection
+        requestRender();
+    }
+
+    /**
+     * Called with the entity under the mouse whenever it changes (null when the mouse leaves
+     * it), on the JavaFX thread.
+     */
+    public void setOnHover(Consumer<Pick> onHover) {
+        this.onHover = onHover;
+    }
+
+    /**
+     * Called with the selected entities whenever a click changed the selection (an empty list
+     * when the selection was cleared), on the JavaFX thread.
+     */
+    public void setOnSelect(Consumer<List<Pick>> onSelect) {
+        this.onSelect = onSelect;
+    }
+
+    /**
+     * The 3D point (world coordinates) under the mouse: where the pick ray through the mouse
+     * position first hits the entity under the mouse; null if there is none or the mouse is
+     * outside the view. Updated after each rendered frame.
+     */
+    public ReadOnlyObjectProperty<Point3D> hoveredPointProperty() {
+        return hoveredPoint.getReadOnlyProperty();
+    }
+
+    /** The 3D point under the mouse, or null, see {@link #hoveredPointProperty()}. */
+    public Point3D getHoveredPoint() {
+        return hoveredPoint.get();
+    }
+
+    /** The entity under the mouse, or null. */
+    public Pick getHovered() {
+        return hovered;
+    }
+
+    /** The selected entities (as of the last click). */
+    public List<Pick> getPicked() {
+        return picked;
     }
 
     /** Currently selected (sub-)shapes, updated after mouse clicks. */
@@ -253,6 +351,23 @@ public class OcctView extends Region {
             }
             return null; // whole image changed
         });
+        updateHover();
+    }
+
+    /** Dynamic highlighting is evaluated while rendering: report a changed entity under the mouse. */
+    private void updateHover() {
+        double[] p = mouseInside ? viewer.detectedPoint() : null;
+        Point3D point = p == null ? null : new Point3D(p[0], p[1], p[2]);
+        if (!Objects.equals(point, hoveredPoint.get())) {
+            hoveredPoint.set(point);
+        }
+        Pick now = viewer.detected();
+        if (!Objects.equals(now, hovered)) {
+            hovered = now;
+            if (onHover != null) {
+                onHover.accept(now);
+            }
+        }
     }
 
     private void updateSelection() {
@@ -266,6 +381,19 @@ public class OcctView extends Region {
         }
         if (shapes.size() != selection.size() || !sameShapes(shapes, selection)) {
             selection.setAll(shapes);
+        }
+        List<Pick> picks = new ArrayList<>(n);
+        for (int i = 0; i < n; i++) {
+            Pick p = viewer.selected(i);
+            if (p != null) {
+                picks.add(p);
+            }
+        }
+        if (!picks.equals(picked)) {
+            picked = List.copyOf(picks);
+            if (onSelect != null) {
+                onSelect.accept(picked);
+            }
         }
     }
 
@@ -316,12 +444,19 @@ public class OcctView extends Region {
     }
 
     private void mouseButtons(MouseEvent e) {
+        if (disposed) {
+            return; // events may still arrive while the window closes
+        }
         viewer.mouseButtons(px(e.getX()), px(e.getY()), buttons(e), modifiers(e));
         requestRender();
         e.consume();
     }
 
     private void mouseMove(MouseEvent e) {
+        if (disposed) {
+            return; // events may still arrive while the window closes
+        }
+        mouseInside = true;
         viewer.mouseMove(px(e.getX()), px(e.getY()), buttons(e), modifiers(e));
         requestRender();
         e.consume();

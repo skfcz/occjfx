@@ -1,24 +1,26 @@
-package org.occjfx.fx.demo;
+package de.cadoculus.occjfx.fx.demo;
 
-import org.occjfx.occt.brepalgoapi.BRepAlgoAPI_Cut;
-import org.occjfx.occt.brepalgoapi.BRepAlgoAPI_Fuse;
-import org.occjfx.occt.brepbuilderapi.BRepBuilderAPI_MakeEdge;
-import org.occjfx.occt.brepbuilderapi.BRepBuilderAPI_MakeFace;
-import org.occjfx.occt.brepbuilderapi.BRepBuilderAPI_MakeWire;
-import org.occjfx.occt.brepbuilderapi.BRepBuilderAPI_Transform;
-import org.occjfx.occt.brepfilletapi.BRepFilletAPI_MakeFillet;
-import org.occjfx.occt.brepprimapi.*;
-import org.occjfx.occt.gc.GC_MakeArcOfCircle;
-import org.occjfx.occt.gc.GC_MakeSegment;
-import org.occjfx.occt.geom.Geom_Curve;
-import org.occjfx.occt.gp.*;
-import org.occjfx.occt.topabs.TopAbs_ShapeEnum;
-import org.occjfx.occt.topexp.TopExp_Explorer;
-import org.occjfx.occt.topods.TopoDS;
-import org.occjfx.occt.topods.TopoDS_Edge;
-import org.occjfx.occt.topods.TopoDS_Face;
-import org.occjfx.occt.topods.TopoDS_Shape;
-import org.occjfx.occt.topods.TopoDS_Wire;
+import de.cadoculus.occjfx.occt.brepalgoapi.BRepAlgoAPI_Cut;
+import de.cadoculus.occjfx.occt.brepalgoapi.BRepAlgoAPI_Fuse;
+import de.cadoculus.occjfx.occt.brepbuilderapi.BRepBuilderAPI_MakeEdge;
+import de.cadoculus.occjfx.occt.brepbuilderapi.BRepBuilderAPI_MakeFace;
+import de.cadoculus.occjfx.occt.brepbuilderapi.BRepBuilderAPI_MakeWire;
+import de.cadoculus.occjfx.occt.brepbuilderapi.BRepBuilderAPI_Transform;
+import de.cadoculus.occjfx.occt.brepfilletapi.BRepFilletAPI_MakeFillet;
+import de.cadoculus.occjfx.occt.brepprimapi.*;
+import de.cadoculus.occjfx.occt.gc.GC_MakeArcOfCircle;
+import de.cadoculus.occjfx.occt.gc.GC_MakeSegment;
+import de.cadoculus.occjfx.occt.geom.Geom_Curve;
+import de.cadoculus.occjfx.occt.brep.BRep_Tool;
+import de.cadoculus.occjfx.occt.topexp.TopExp;
+import de.cadoculus.occjfx.occt.gp.*;
+import de.cadoculus.occjfx.occt.topabs.TopAbs_ShapeEnum;
+import de.cadoculus.occjfx.occt.topexp.TopExp_Explorer;
+import de.cadoculus.occjfx.occt.topods.TopoDS;
+import de.cadoculus.occjfx.occt.topods.TopoDS_Edge;
+import de.cadoculus.occjfx.occt.topods.TopoDS_Face;
+import de.cadoculus.occjfx.occt.topods.TopoDS_Shape;
+import de.cadoculus.occjfx.occt.topods.TopoDS_Wire;
 
 /** Demo models, built with the generated Java binding only. */
 public final class DemoShapes {
@@ -31,6 +33,26 @@ public final class DemoShapes {
      * extruded, all edges filleted and fused with a cylindrical neck.
      */
     public static TopoDS_Shape bottle(double width, double height, double thickness) {
+        TopoDS_Face face = new BRepBuilderAPI_MakeFace(bottleProfile(width, thickness)).face();
+
+        TopoDS_Shape body = new BRepPrimAPI_MakePrism(face, new gp_Vec(0, 0, height)).shape();
+
+        BRepFilletAPI_MakeFillet fillet = new BRepFilletAPI_MakeFillet(body);
+        for (TopExp_Explorer ex = new TopExp_Explorer(body, TopAbs_ShapeEnum.TopAbs_EDGE); ex.more(); ex.next()) {
+            fillet.add(thickness / 12, TopoDS.edge(ex.current()));
+        }
+        body = fillet.shape();
+
+        gp_Ax2 neckAxis = new gp_Ax2(new gp_Pnt(0, 0, height), gp.dz());
+        TopoDS_Shape neck = new BRepPrimAPI_MakeCylinder(neckAxis, thickness / 4, height / 10).shape();
+        return new BRepAlgoAPI_Fuse(body, neck).shape();
+    }
+
+    /**
+     * The closed profile of the bottle in the XY plane: two arcs and four segments, i.e. a wire
+     * with six edges.
+     */
+    public static TopoDS_Wire bottleProfile(double width, double thickness) {
         gp_Pnt p1 = new gp_Pnt(-width / 2, 0, 0);
         gp_Pnt p2 = new gp_Pnt(-width / 2, -thickness / 4, 0);
         gp_Pnt p3 = new gp_Pnt(0, -thickness / 2, 0);
@@ -53,19 +75,23 @@ public final class DemoShapes {
         BRepBuilderAPI_MakeWire profile = new BRepBuilderAPI_MakeWire();
         profile.add(halfProfile);
         profile.add(mirrored);
-        TopoDS_Face face = new BRepBuilderAPI_MakeFace(profile.wire()).face();
+        return profile.wire();
+    }
 
-        TopoDS_Shape body = new BRepPrimAPI_MakePrism(face, new gp_Vec(0, 0, height)).shape();
+    /** First and last point of an edge. */
+    public static gp_Pnt[] endPoints(TopoDS_Shape edge) {
+        TopoDS_Edge e = TopoDS.edge(edge);
+        return new gp_Pnt[]{BRep_Tool.pnt(TopExp.firstVertex(e)), BRep_Tool.pnt(TopExp.lastVertex(e))};
+    }
 
-        BRepFilletAPI_MakeFillet fillet = new BRepFilletAPI_MakeFillet(body);
-        for (TopExp_Explorer ex = new TopExp_Explorer(body, TopAbs_ShapeEnum.TopAbs_EDGE); ex.more(); ex.next()) {
-            fillet.add(thickness / 12, TopoDS.edge(ex.current()));
-        }
-        body = fillet.shape();
-
-        gp_Ax2 neckAxis = new gp_Ax2(new gp_Pnt(0, 0, height), gp.dz());
-        TopoDS_Shape neck = new BRepPrimAPI_MakeCylinder(neckAxis, thickness / 4, height / 10).shape();
-        return new BRepAlgoAPI_Fuse(body, neck).shape();
+    /** A copy of a shape scaled about the origin and moved along z. */
+    public static TopoDS_Shape scaledAndLifted(TopoDS_Shape shape, double scale, double dz) {
+        gp_Trsf t = new gp_Trsf();
+        t.setScale(new gp_Pnt(0, 0, 0), scale);
+        TopoDS_Shape scaled = new BRepBuilderAPI_Transform(shape, t).shape();
+        gp_Trsf lift = new gp_Trsf();
+        lift.setTranslation(new gp_Vec(0, 0, dz));
+        return new BRepBuilderAPI_Transform(scaled, lift).shape();
     }
 
     /** A filleted block with a bore and a pocket: primitives, booleans and fillets. */

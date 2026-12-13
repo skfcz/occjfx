@@ -159,6 +159,129 @@ OCCJFX_API occ_TopoDS_Shape* occjfx_viewer_selected_shape(occjfx_viewer* viewer,
 OCCJFX_API int32_t           occjfx_viewer_selected_id(occjfx_viewer* viewer, int32_t index);
 OCCJFX_API void              occjfx_viewer_clear_selection(occjfx_viewer* viewer);
 
+/* ---- user attributes for custom shaders ------------------------------------------------- */
+/*
+ * Attribute values live in one table per viewer: records of k vec4 (4 floats each). Objects
+ * displayed with occjfx_viewer_display_attributed carry a record number per face and per edge
+ * (default: the record of the object); custom GLSL programs read the values of their record
+ * from the table (texture occSampler0, vertex attribute occjfxRecord). See README "User
+ * attributes and custom shaders".
+ */
+
+/** Sub-shape types for records and picking (TopAbs_ShapeEnum codes). */
+#define OCCJFX_SUBSHAPE_NONE -1
+#define OCCJFX_SUBSHAPE_FACE 4
+#define OCCJFX_SUBSHAPE_EDGE 6
+
+/**
+ * Displays a shape whose faces and edges carry attribute records (initially all = record).
+ * Arguments otherwise as occjfx_viewer_display. Returns the object id (> 0) or 0.
+ */
+OCCJFX_API int32_t occjfx_viewer_display_attributed(occjfx_viewer*          viewer,
+                                                    const occ_TopoDS_Shape* shape,
+                                                    double                  r,
+                                                    double                  g,
+                                                    double                  b,
+                                                    double                  transparency,
+                                                    int32_t                 displayMode,
+                                                    int32_t                 record);
+/** Number of faces (OCCJFX_SUBSHAPE_FACE) or edges (OCCJFX_SUBSHAPE_EDGE) of an attributed object. */
+OCCJFX_API int32_t occjfx_viewer_sub_shape_count(occjfx_viewer* viewer, int32_t id, int32_t subShapeType);
+/**
+ * Copy of the index-th face / edge (0-based, TopExp::MapShapes order) of an attributed object,
+ * NULL if out of range (owned by the caller, release with occ_TopoDS_Shape__delete).
+ */
+OCCJFX_API occ_TopoDS_Shape* occjfx_viewer_sub_shape(occjfx_viewer* viewer, int32_t id, int32_t subShapeType, int32_t index);
+/**
+ * Sets the record of each face or edge of an attributed object; records[i] belongs to the i-th
+ * face / edge in TopExp::MapShapes order, -1 = the object's record. Rebuilds the presentation.
+ */
+OCCJFX_API bool    occjfx_viewer_set_sub_shape_records(occjfx_viewer* viewer,
+                                                       int32_t        id,
+                                                       int32_t        subShapeType,
+                                                       const int32_t* records,
+                                                       int32_t        count);
+/** Sets the record of a whole attributed object (faces / edges without own record). */
+OCCJFX_API bool    occjfx_viewer_set_record(occjfx_viewer* viewer, int32_t id, int32_t record);
+/**
+ * Uploads the attribute table: nbRecords records of nbVec4 vec4 each (data: nbRecords * nbVec4 * 4
+ * floats, record-major). Only the texture changes, presentations are not rebuilt.
+ */
+OCCJFX_API bool    occjfx_viewer_set_attribute_table(occjfx_viewer* viewer,
+                                                     const float*   data,
+                                                     int32_t        nbRecords,
+                                                     int32_t        nbVec4);
+/**
+ * Highlighting of attributed objects by the custom shaders instead of OpenCascade's highlight
+ * presentations: selected / hovered faces and edges get state bits that the shader reads
+ * (occjfxIsSelected(), occjfxIsHovered()). The sample shaders blend rgb of the colors into the
+ * entity color by the amount a and make them transparent by the given transparency (0..1).
+ * Switching on or off clears the selection.
+ */
+OCCJFX_API bool    occjfx_viewer_set_shader_highlight(occjfx_viewer* viewer,
+                                                      bool           on,
+                                                      const float*   selectedRgbaMix,
+                                                      float          selectedTransparency,
+                                                      const float*   hoveredRgbaMix,
+                                                      float          hoveredTransparency);
+/**
+ * Sets the GLSL programs of attributed objects: faces (triangles) and lines (edges, wires).
+ * Sources are shader bodies without #version; OCCT adds its declarations (occVertex,
+ * occMaterial_*, occLight_*, ...) in front. NULL or empty sources restore OCCT's own programs.
+ * Compilation errors are reported by OCCT's messenger when the program is first used.
+ */
+OCCJFX_API bool    occjfx_viewer_set_shaders(occjfx_viewer* viewer,
+                                             const char*    faceVertex,
+                                             const char*    faceFragment,
+                                             const char*    lineVertex,
+                                             const char*    lineFragment);
+/** Sets a uniform of the custom programs: nbComp 1..4 floats, 0 = int (value[0]). */
+OCCJFX_API bool    occjfx_viewer_set_shader_uniform(occjfx_viewer* viewer,
+                                                    const char*    name,
+                                                    const float*   value,
+                                                    int32_t        nbComp);
+
+/**
+ * Compiles and links the current custom programs (occjfx_viewer_set_shaders) right away instead
+ * of at the next frame. Returns true if both programs (or none) are usable. The compiler and
+ * linker messages are kept, see occjfx_viewer_shader_log.
+ */
+OCCJFX_API bool        occjfx_viewer_check_shaders(occjfx_viewer* viewer);
+/** Messages of the last occjfx_viewer_check_shaders ("" if there were none). */
+OCCJFX_API const char* occjfx_viewer_shader_log(occjfx_viewer* viewer);
+
+/**
+ * Lighting with shadows: on replaces the default lights (headlight + ambient) by a directional
+ * "sun" light casting shadows (direction dx, dy, dz: where the light shines to, world space), a
+ * dimmed headlight and the ambient light. The sun is the first light (light index 0 and shadow
+ * map 0 in GLSL; the custom programs get the int uniform occjfxShadowLight = 0, -1 when off).
+ * Off restores the default lights.
+ */
+/**
+ * Blending of the attributed objects: on draws them in the transparent pass (blended with the
+ * alpha the custom fragment shaders write, no depth writes, so hidden surfaces shine through),
+ * e.g. for an x-ray look. Only while custom programs are set.
+ */
+OCCJFX_API void        occjfx_viewer_set_shader_blending(occjfx_viewer* viewer, bool on);
+
+OCCJFX_API void        occjfx_viewer_set_shadow_light(occjfx_viewer* viewer, bool on, double dx, double dy, double dz);
+
+/*
+ * Pick information: out4[0] object id (0 = nothing), out4[1] sub-shape type
+ * (OCCJFX_SUBSHAPE_*), out4[2] 0-based face / edge index (-1 = whole object), out4[3] record
+ * (-1 for objects without attributes).
+ */
+/** The entity under the mouse (dynamic highlighting), returns false if there is none. */
+OCCJFX_API bool    occjfx_viewer_detected_info(occjfx_viewer* viewer, int32_t* out4);
+/**
+ * The 3D point (world coordinates) on the entity under the mouse, i.e. where the pick ray
+ * through the last mouse position hits the detected entity first. Returns false if nothing is
+ * under the mouse. Valid after the frame that evaluated the mouse position was rendered.
+ */
+OCCJFX_API bool    occjfx_viewer_detected_point(occjfx_viewer* viewer, double* out3);
+/** The i-th selected entity, returns false if out of range. */
+OCCJFX_API bool    occjfx_viewer_selected_info(occjfx_viewer* viewer, int32_t index, int32_t* out4);
+
 /* ---- rendering -------------------------------------------------------------------------- */
 
 /**

@@ -1,4 +1,4 @@
-package org.occjfx.fx.demo;
+package de.cadoculus.occjfx.fx.demo;
 
 import javafx.application.Application;
 import javafx.collections.ListChangeListener;
@@ -12,19 +12,22 @@ import javafx.scene.layout.Region;
 import javafx.scene.paint.Color;
 import javafx.stage.FileChooser;
 import javafx.stage.Stage;
-import org.occjfx.fx.OcctView;
-import org.occjfx.fx.OcctViewer;
-import org.occjfx.occt.OcctLibrary;
-import org.occjfx.occt.brep.BRep_Builder;
-import org.occjfx.occt.brepgprop.BRepGProp;
-import org.occjfx.occt.breptools.BRepTools;
-import org.occjfx.occt.gprop.GProp_GProps;
-import org.occjfx.occt.ifselect.IFSelect_ReturnStatus;
-import org.occjfx.occt.stepcontrol.STEPControl_Reader;
-import org.occjfx.occt.stepcontrol.STEPControl_StepModelType;
-import org.occjfx.occt.stepcontrol.STEPControl_Writer;
-import org.occjfx.occt.topabs.TopAbs_ShapeEnum;
-import org.occjfx.occt.topods.TopoDS_Shape;
+import de.cadoculus.occjfx.fx.OcctView;
+import de.cadoculus.occjfx.fx.ShaderEditor;
+import de.cadoculus.occjfx.occt.brepprimapi.BRepPrimAPI_MakeBox;
+import de.cadoculus.occjfx.occt.gp.gp_Pnt;
+import de.cadoculus.occjfx.fx.OcctViewer;
+import de.cadoculus.occjfx.occt.OcctLibrary;
+import de.cadoculus.occjfx.occt.brep.BRep_Builder;
+import de.cadoculus.occjfx.occt.brepgprop.BRepGProp;
+import de.cadoculus.occjfx.occt.breptools.BRepTools;
+import de.cadoculus.occjfx.occt.gprop.GProp_GProps;
+import de.cadoculus.occjfx.occt.ifselect.IFSelect_ReturnStatus;
+import de.cadoculus.occjfx.occt.stepcontrol.STEPControl_Reader;
+import de.cadoculus.occjfx.occt.stepcontrol.STEPControl_StepModelType;
+import de.cadoculus.occjfx.occt.stepcontrol.STEPControl_Writer;
+import de.cadoculus.occjfx.occt.topabs.TopAbs_ShapeEnum;
+import de.cadoculus.occjfx.occt.topods.TopoDS_Shape;
 
 import java.io.File;
 import java.util.ArrayList;
@@ -36,9 +39,24 @@ import java.util.List;
  */
 public class OcctDemoApp extends Application {
 
+    private static final String OCCT_LOOK = "OpenCascade look";
+
     private OcctView view;
+    private final ComboBox<String> colorBy = new ComboBox<>();
+    private final CheckBox shaderHighlight = new CheckBox("Highlight in shader");
+    private final ColorPicker selectedColor = new ColorPicker();
+    private final Slider highlightAmount = new Slider(0, 1, 0.7);
+    private final Slider highlightTransparency = new Slider(0, 0.9, 0.3);
     private final Label status = new Label();
+    private final Label hoverLabel = new Label("hover: -");
+    private final Label pointLabel = new Label(formatPoint(null));
+    private AttributedBottle attributed;
     private final List<TopoDS_Shape> shapes = new ArrayList<>();
+    private final ToggleButton shaderEditorButton = new ToggleButton("Shader editor");
+    private ShaderEditor shaderEditor;
+    private BorderPane root;
+    private int floorId = -1;
+    private Color shapesColor = Color.GRAY;
 
     @Override
     public void start(Stage stage) {
@@ -64,6 +82,13 @@ public class OcctDemoApp extends Application {
             view.requestRender();
         });
 
+        // color mode of the sample shaders (objects shown by "Attributes")
+        colorBy.getItems().setAll(OCCT_LOOK);
+        colorBy.getItems().addAll(AttributedBottle.SCHEMA.names());
+        colorBy.setValue(OCCT_LOOK);
+        colorBy.setOnAction(e -> AttributedBottle.colorBy(view,
+                OCCT_LOOK.equals(colorBy.getValue()) ? null : colorBy.getValue()));
+
         ToolBar tools = new ToolBar(
                 button("Bottle", () -> show(Color.web("#4f7fbf"), DemoShapes.bottle(50, 70, 30))),
                 button("Bracket", () -> show(Color.web("#b5651d"), DemoShapes.bracket())),
@@ -76,17 +101,53 @@ public class OcctDemoApp extends Application {
                 button("Fit", view::fitAll),
                 new Separator(), wire, persp, new Label("Select:"), selMode);
 
+        // user attributes: the bottle sample, changing attributes at run time, shader highlighting
+        shaderHighlight.setSelected(true);
+        selectedColor.setValue(Color.web("#ff8c00"));
+        for (Slider sl : new Slider[]{highlightAmount, highlightTransparency}) {
+            sl.setPrefWidth(90);
+            sl.valueProperty().addListener((o, a, b) -> applyHighlight());
+        }
+        shaderHighlight.setOnAction(e -> applyHighlight());
+        selectedColor.setOnAction(e -> applyHighlight());
+        ToolBar attrTools = new ToolBar(new Label("Attributes:"),
+                button("Show", this::showAttributed),
+                button("Change attributes", this::changeAttributes),
+                new Label("Color:"), colorBy,
+                new Separator(), shaderHighlight, new Label("selected:"), selectedColor,
+                new Label("amount"), highlightAmount, new Label("transparency"), highlightTransparency,
+                new Separator(), shaderEditorButton);
+        shaderEditorButton.setTooltip(new Tooltip("Edit the GLSL programs of the attributed objects live"));
+        shaderEditorButton.setOnAction(e -> toggleShaderEditor());
+
         view.getSelection().addListener((ListChangeListener<TopoDS_Shape>) c -> describeSelection());
+        // callbacks: entity under the mouse and selection, with object id, face / edge index and
+        // the attribute record (for objects shown by "Attributes")
+        view.setOnHover(pick -> hoverLabel.setText("hover: " + describe(pick)));
+        view.setOnSelect(picks -> {
+            if (!picks.isEmpty() && picks.getFirst().record() >= 0) {
+                StringBuilder sb = new StringBuilder("selected: ");
+                picks.forEach(p -> sb.append(describe(p)).append("  "));
+                status.setText(sb.toString());
+            }
+            System.out.println("onSelect " + picks);
+        });
         view.errorProperty().addListener((o, a, msg) -> status.setText("Error: " + msg));
+        // 3D point under the mouse: first hit of the pick ray through the mouse position
+        pointLabel.setStyle("-fx-font-family: monospace;");
+        pointLabel.setMinWidth(Region.USE_PREF_SIZE);
+        view.hoveredPointProperty().addListener((o, a, p) -> pointLabel.setText(formatPoint(p)));
 
         Region spacer = new Region();
         HBox.setHgrow(spacer, Priority.ALWAYS);
         Label hint = new Label("left: rotate · middle: pan · right/wheel: zoom · click: select");
-        HBox statusBar = new HBox(10, status, spacer, hint);
+        HBox statusBar = new HBox(10, status, spacer, pointLabel,
+                new Separator(javafx.geometry.Orientation.VERTICAL), hoverLabel,
+                new Separator(javafx.geometry.Orientation.VERTICAL), hint);
         statusBar.setPadding(new Insets(4, 8, 4, 8));
 
-        BorderPane root = new BorderPane(view, tools, null, statusBar, null);
-        stage.setScene(new Scene(root, 1100, 760));
+        root = new BorderPane(view, new javafx.scene.layout.VBox(tools, attrTools), null, statusBar, null);
+        stage.setScene(new Scene(root, 1280, 800));
         stage.setTitle("OpenCascade in JavaFX (occjfx) - " + OcctLibrary.CLASS_COUNT + " bound classes, "
                 + OcctLibrary.FUNCTION_COUNT + " functions");
         stage.show();
@@ -118,7 +179,42 @@ public class OcctDemoApp extends Application {
                     end.setOnFinished(e3 -> {
                         System.out.println("selection after click: " + view.getSelection().size() + " -> " + status.getText());
                         saveSnapshot(stage.getScene().snapshot(null), new File(snapshot.replace(".png", "-interaction.png")));
-                        javafx.application.Platform.exit();
+                        // the attribute sample: colored by material quality, hover and select a face
+                        showAttributed();
+                        colorBy.setValue("materialQuality");
+                        colorBy.getOnAction().handle(null);
+                        javafx.animation.PauseTransition attr = new javafx.animation.PauseTransition(javafx.util.Duration.seconds(0.7));
+                        attr.setOnFinished(e4 -> {
+                            fire(javafx.scene.input.MouseEvent.MOUSE_MOVED, cx, cy, false);
+                            view.requestRender();
+                            javafx.animation.PauseTransition click = new javafx.animation.PauseTransition(javafx.util.Duration.seconds(0.3));
+                            click.setOnFinished(e6 -> {
+                                fire(javafx.scene.input.MouseEvent.MOUSE_PRESSED, cx, cy, true);
+                                fire(javafx.scene.input.MouseEvent.MOUSE_RELEASED, cx, cy, false);
+                            });
+                            click.play();
+                            javafx.animation.PauseTransition fin = new javafx.animation.PauseTransition(javafx.util.Duration.seconds(0.9));
+                            fin.setOnFinished(e5 -> {
+                                System.out.println("attributes: " + status.getText() + " | " + hoverLabel.getText()
+                                        + " | " + pointLabel.getText());
+                                fire(javafx.scene.input.MouseEvent.MOUSE_MOVED, 5, 5, false); // hover off
+                                javafx.animation.PauseTransition shot = new javafx.animation.PauseTransition(javafx.util.Duration.seconds(0.4));
+                                shot.setOnFinished(e7 -> {
+                                    saveSnapshot(stage.getScene().snapshot(null), new File(snapshot.replace(".png", "-attributes.png")));
+                                    changeAttributes();
+                                    javafx.animation.PauseTransition changed = new javafx.animation.PauseTransition(javafx.util.Duration.seconds(0.5));
+                                    changed.setOnFinished(e8 -> {
+                                        System.out.println("changed: " + status.getText());
+                                        saveSnapshot(stage.getScene().snapshot(null), new File(snapshot.replace(".png", "-changed.png")));
+                                        shaderEditorSnapshots(stage, snapshot, cx, cy);
+                                    });
+                                    changed.play();
+                                });
+                                shot.play();
+                            });
+                            fin.play();
+                        });
+                        attr.play();
                     });
                     end.play();
                 });
@@ -126,6 +222,64 @@ public class OcctDemoApp extends Application {
             });
             wait.play();
         }
+    }
+
+    /** Non interactive check of the shader editor: neon preset, toon preset, a compile error. */
+    private void shaderEditorSnapshots(Stage stage, String snapshot, double cx, double cy) {
+        // a clean scene: the bottle without selection, OpenCascade colors, iso view
+        colorBy.setValue(OCCT_LOOK);
+        colorBy.getOnAction().handle(null);
+        showAttributed();
+        view.getViewer().setView(OcctViewer.ViewOrientation.ISO);
+        view.fitAll();
+        shaderEditorButton.setSelected(true);
+        toggleShaderEditor();
+        shaderEditor.load(de.cadoculus.occjfx.fx.ShaderPreset.neon());
+        List<Runnable> steps = List.of(
+                () -> fire(javafx.scene.input.MouseEvent.MOUSE_MOVED, view.getWidth() / 2, view.getHeight() / 2, false),
+                () -> {
+                    saveSnapshot(stage.getScene().snapshot(null), new File(snapshot.replace(".png", "-shader-neon.png")));
+                    shaderEditor.load(de.cadoculus.occjfx.fx.ShaderPreset.toon());
+                },
+                () -> {
+                    saveSnapshot(stage.getScene().snapshot(null), new File(snapshot.replace(".png", "-shader-toon.png")));
+                    String fs = shaderEditor.current().faceFragment().replace("vec3  aColor = aBase.rgb * aBand;",
+                            "vec3  aColor = aBase.rgb * aBand + undefinedThing;");
+                    shaderEditor.setSource(de.cadoculus.occjfx.fx.ShaderCheck.Stage.FACE_FRAGMENT, fs);
+                    shaderEditor.apply();
+                },
+                () -> {
+                    saveSnapshot(stage.getScene().snapshot(null), new File(snapshot.replace(".png", "-shader-error.png")));
+                    // a part instead of the bottle: the edited programs apply to it as well
+                    shaderEditor.load(de.cadoculus.occjfx.fx.ShaderPreset.neon());
+                    show(Color.web("#b5651d"), DemoShapes.bracket());
+                },
+                () -> {
+                    saveSnapshot(stage.getScene().snapshot(null), new File(snapshot.replace(".png", "-shader-bracket.png")));
+                    shaderEditor.load(de.cadoculus.occjfx.fx.ShaderPreset.xray());
+                },
+                () -> {
+                    saveSnapshot(stage.getScene().snapshot(null), new File(snapshot.replace(".png", "-shader-xray.png")));
+                    shaderEditor.load(de.cadoculus.occjfx.fx.ShaderPreset.openCascade());
+                    shaderEditorButton.setSelected(false);
+                    toggleShaderEditor();
+                },
+                () -> {
+                    saveSnapshot(stage.getScene().snapshot(null), new File(snapshot.replace(".png", "-bracket-closed.png")));
+                    javafx.application.Platform.exit();
+                });
+        javafx.animation.SequentialTransition seq = new javafx.animation.SequentialTransition();
+        for (Runnable step : steps) {
+            javafx.animation.PauseTransition p = new javafx.animation.PauseTransition(javafx.util.Duration.seconds(1.0));
+            p.setOnFinished(e -> step.run());
+            seq.getChildren().add(p);
+        }
+        seq.play();
+    }
+
+    private static String formatPoint(javafx.geometry.Point3D p) {
+        return p == null ? "X: -  Y: -  Z: -"
+                : String.format(java.util.Locale.US, "X: %.2f  Y: %.2f  Z: %.2f", p.getX(), p.getY(), p.getZ());
     }
 
     private void fire(javafx.event.EventType<javafx.scene.input.MouseEvent> type, double x, double y, boolean primaryDown) {
@@ -173,15 +327,147 @@ public class OcctDemoApp extends Application {
         });
     }
 
+    private String describe(de.cadoculus.occjfx.fx.Pick pick) {
+        return attributed != null ? attributed.describe(pick) : pick == null ? "-" : pick.toString();
+    }
+
+    /** Changes values and records of the attribute sample and shows them (one sync). */
+    private void changeAttributes() {
+        if (attributed == null) {
+            showAttributed();
+        }
+        status.setText(attributed.changeAttributes(view));
+    }
+
+    /**
+     * Selection / hover of attributed objects drawn by the shader (selected: chosen color, amount
+     * and transparency; hovered: light blue), or by OpenCascade if switched off.
+     */
+    private void applyHighlight() {
+        boolean on = shaderHighlight.isSelected();
+        selectedColor.setDisable(!on);
+        highlightAmount.setDisable(!on);
+        highlightTransparency.setDisable(!on);
+        if (on) {
+            AttributedBottle.highlightInShader(view,
+                    de.cadoculus.occjfx.fx.HighlightStyle.of(selectedColor.getValue(), highlightAmount.getValue(),
+                            highlightTransparency.getValue()),
+                    de.cadoculus.occjfx.fx.HighlightStyle.of(Color.web("#7fd7ff"), 0.5, 0));
+        } else {
+            AttributedBottle.highlightInShader(view, null, null);
+        }
+    }
+
+    /** The bottle with user attributes per face and its profile wire with attributes per edge. */
+    private void showAttributed() {
+        view.clear();
+        shapes.clear();
+        floorId = -1;
+        attributed = new AttributedBottle();
+        attributed.show(view);
+        applyHighlight();
+        if (shaderEditor != null && shaderEditorButton.isSelected()) {
+            shaderEditor.apply(); // the bottle sets the sample programs: use the edited ones again
+            updateFloor();
+        }
+        status.setText("attributes " + AttributedBottle.SCHEMA.names() + ", hover / click faces and edges, "
+                + "color by an attribute");
+    }
+
+    /**
+     * Shows / hides the shader editor next to the view. It edits the programs of the attributed
+     * objects: while it is open, parts (Bottle, Bracket, Primitives, Open…) are displayed as
+     * attributed objects, so the edited programs apply to them; with nothing displayed, the
+     * attributed bottle is shown.
+     */
+    private void toggleShaderEditor() {
+        if (!shaderEditorButton.isSelected()) {
+            root.setRight(null);
+            if (shaderEditor != null) {
+                shaderEditor.dispose();
+            }
+            redisplayParts(); // back to OpenCascade's programs
+            return;
+        }
+        if (attributed == null && shapes.isEmpty()) {
+            showAttributed();
+        } else {
+            redisplayParts();
+        }
+        if (shaderEditor == null) {
+            shaderEditor = new ShaderEditor(view, AttributedBottle.SCHEMA);
+            shaderEditor.shadowsProperty().addListener((o, a, on) -> updateFloor());
+        } else {
+            shaderEditor.apply();
+        }
+        updateFloor();
+        root.setRight(shaderEditor);
+    }
+
+    /** A floor below the scene while the editor's shadows are on, to catch the shadows. */
+    private void updateFloor() {
+        boolean wanted = shaderEditor != null && shaderEditorButton.isSelected() && shaderEditor.shadowsProperty().get();
+        if (!wanted && floorId >= 0) {
+            view.remove(floorId);
+            floorId = -1;
+        } else if (wanted && floorId < 0) {
+            double[] b = view.getViewer().boundingBox();
+            if (b == null) {
+                return;
+            }
+            double size = Math.max(b[3] - b[0], b[4] - b[1]) * 1.2;
+            double cx = (b[0] + b[3]) / 2, cy = (b[1] + b[4]) / 2;
+            TopoDS_Shape floor = new BRepPrimAPI_MakeBox(new gp_Pnt(cx - size, cy - size, b[2] - 2),
+                    new gp_Pnt(cx + size, cy + size, b[2])).shape();
+            floorId = view.display(floor, Color.web("#8a8f99"));
+        }
+    }
+
+    /** Parts are drawn by the edited programs while the shader editor is open. */
+    private boolean partsUseShaders() {
+        return shaderEditor != null && shaderEditorButton.isSelected();
+    }
+
+    /** Displays a part: as attributed object (record 0) while the shader editor is open. */
+    private void displayPart(TopoDS_Shape shape, Color color) {
+        if (partsUseShaders()) {
+            view.displayAttributed(shape, color, 0);
+        } else {
+            view.display(shape, color);
+        }
+    }
+
+    /** Displays the current parts again (switching between OpenCascade's and the edited programs), same camera. */
+    private void redisplayParts() {
+        if (shapes.isEmpty()) {
+            return;
+        }
+        OcctViewer.Camera camera = view.getViewer().getCamera();
+        view.clear();
+        floorId = -1;
+        for (TopoDS_Shape s : shapes) {
+            displayPart(s, shapesColor);
+        }
+        view.getViewer().setCamera(camera.eyeX(), camera.eyeY(), camera.eyeZ(), camera.centerX(), camera.centerY(),
+                camera.centerZ(), camera.upX(), camera.upY(), camera.upZ(),
+                camera.perspective() ? camera.fovy() : camera.orthoHeight(), camera.perspective());
+        updateFloor();
+        view.requestRender();
+    }
+
     private void show(Color color, TopoDS_Shape... newShapes) {
         long t0 = System.nanoTime();
         view.clear();
+        attributed = null;
+        floorId = -1;
         shapes.clear();
+        shapesColor = color;
         for (TopoDS_Shape s : newShapes) {
-            view.display(s, color);
+            displayPart(s, color);
             shapes.add(s);
         }
         view.fitAll();
+        updateFloor();
         status.setText(String.format("%d shape(s), volume %.1f, built and displayed in %d ms", shapes.size(),
                 shapes.stream().mapToDouble(OcctDemoApp::volume).sum(), (System.nanoTime() - t0) / 1_000_000));
     }

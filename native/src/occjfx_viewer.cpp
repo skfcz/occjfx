@@ -16,6 +16,7 @@
 // by another rendering system, but keeps the native OCCT renderer and exchanges pixels instead.
 
 #include "occjfx_viewer.h"
+#include "occjfx_attributed.hxx"
 
 #include <AIS_InteractiveContext.hxx>
 #include <AIS_Shape.hxx>
@@ -31,9 +32,19 @@
 #include <Image_PixMap.hxx>
 #include <Message.hxx>
 #include <Standard_NullObject.hxx>
+#include <StdSelect_BRepOwner.hxx>
+#include <StdSelect_ViewerSelector3d.hxx>
 #include <Standard_OutOfRange.hxx>
 #include <Standard_ProgramError.hxx>
+#include <OpenGl_Context.hxx>
 #include <OpenGl_GraphicDriver.hxx>
+#include <OpenGl_ShaderManager.hxx>
+#include <OpenGl_ShaderProgram.hxx>
+#include <Message.hxx>
+#include <Message_Messenger.hxx>
+#include <Message_Printer.hxx>
+#include <V3d_AmbientLight.hxx>
+#include <V3d_DirectionalLight.hxx>
 #include <Prs3d_Drawer.hxx>
 #include <Prs3d_LineAspect.hxx>
 #include <Quantity_Color.hxx>
@@ -97,6 +108,41 @@ Quantity_Color rgb(double theR, double theG, double theB)
 } // namespace
 
 //! The viewer: OCCT viewer objects plus the AIS_ViewController input handling.
+namespace
+{
+//! Collects the messages sent while shader programs are compiled.
+class occjfx_CollectingPrinter : public Message_Printer
+{
+public:
+  occjfx_CollectingPrinter() { SetTraceLevel(Message_Warning); }
+
+  const std::string& Text() const { return myText; }
+
+  DEFINE_STANDARD_RTTI_INLINE(occjfx_CollectingPrinter, Message_Printer)
+
+protected:
+  void send(const TCollection_AsciiString& theString, const Message_Gravity theGravity) const override
+  {
+    if (theGravity < Message_Warning)
+    {
+      return;
+    }
+    // OpenCascade also sends the whole source with line numbers: keep only the logs
+    const char* aText = theString.ToCString();
+    if (std::strstr(aText, "Failed to") == nullptr && std::strstr(aText, "log") == nullptr
+        && std::strstr(aText, "Error") == nullptr)
+    {
+      return;
+    }
+    myText += aText;
+    myText += "\n";
+  }
+
+private:
+  mutable std::string myText;
+};
+} // namespace
+
 struct occjfx_viewer : public AIS_ViewController
 {
   occ::handle<Aspect_DisplayConnection>             myDisplay;
@@ -109,6 +155,7 @@ struct occjfx_viewer : public AIS_ViewController
   occ::handle<Standard_Transient>                   myFbo;
   Image_PixMap                                      myImage;
   std::map<int32_t, occ::handle<AIS_Shape>>         myObjects;
+  occ::handle<occjfx_ShaderSet>                     myShaders = new occjfx_ShaderSet();
   NCollection_DataMap<unsigned int, AIS_MouseGesture> myDefaultGestures;
   int32_t                                           myNextId        = 1;
   int32_t                                           myWidth         = 0;
@@ -116,6 +163,7 @@ struct occjfx_viewer : public AIS_ViewController
   int32_t                                           mySelectionMode = -1;
   bool                                              myToRender      = true;
   std::string                                       myGlInfo;
+  std::string                                       myShaderLog;
 
   occjfx_viewer(int32_t theWidth, int32_t theHeight)
   {
@@ -212,6 +260,10 @@ struct occjfx_viewer : public AIS_ViewController
   void invalidate()
   {
     myView->Invalidate();
+    // the scene or the view changed: detect again at the next mouse position, even if it is the
+    // same pixel as before (AIS_ViewController skips MoveTo for an unchanged point, which would
+    // keep a stale detection and make a click there select nothing)
+    ResetPreviousMoveTo();
     myToRender = true;
   }
 
@@ -220,6 +272,7 @@ struct occjfx_viewer : public AIS_ViewController
     myToRender = false;
     // apply queued navigation / highlighting; redraws the (FBO bound) view if invalidated
     FlushViewEvents(myContext, myView, true);
+    syncAttributes();
     if (myView->IsInvalidated())
     {
       myView->Redraw();
@@ -268,9 +321,12 @@ struct occjfx_viewer : public AIS_ViewController
   int32_t display(const TopoDS_Shape& theShape,
                   const Quantity_Color& theColor,
                   double                theTransparency,
-                  int32_t               theMode)
+                  int32_t               theMode,
+                  bool                  theIsAttributed = false,
+                  int32_t               theRecord       = 0)
   {
-    occ::handle<AIS_Shape> aPrs = new AIS_Shape(theShape);
+    occ::handle<AIS_Shape> aPrs = theIsAttributed ? new occjfx_AttributedShape(theShape, myShaders, theRecord)
+                                                  : new AIS_Shape(theShape);
     aPrs->SetColor(theColor);
     // face boundaries are drawn per object (the setting is not inherited once SetColor()
     // gave the object its own drawer aspects)
@@ -311,6 +367,172 @@ struct occjfx_viewer : public AIS_ViewController
     myContext->Deactivate(thePrs);
     const int aMode = mySelectionMode < 0 ? 0 : AIS_Shape::SelectionMode((TopAbs_ShapeEnum)mySelectionMode);
     myContext->Activate(thePrs, aMode);
+  }
+
+  occ::handle<occjfx_AttributedShape> attributed(int32_t theId) const
+  {
+    return occ::down_cast<occjfx_AttributedShape>(object(theId));
+  }
+
+  //! Rebuilds the presentations of all attributed objects (new shader programs).
+  //! Uploads changed attribute / entity tables and adapts the alpha mode of attributed objects
+  //! (state changes by selection and hover); the groups are synchronized to see the new
+  //! texture revision.
+  void syncAttributes()
+  {
+    const bool isUploaded = myShaders->Sync();
+    bool       isChanged  = isUploaded;
+    for (const auto& aPair : myObjects)
+    {
+      occjfx_AttributedShape* anObj = dynamic_cast<occjfx_AttributedShape*>(aPair.second.get());
+      if (anObj == nullptr)
+      {
+        continue;
+      }
+      const bool isAlphaChanged = anObj->UpdateAlphaMode();
+      if (isUploaded || isAlphaChanged)
+      {
+        anObj->SynchronizeAspects();
+        isChanged = true;
+      }
+    }
+    if (isChanged)
+    {
+      myView->Invalidate();
+    }
+  }
+
+  //! Compiles the custom programs now; the messages go to myShaderLog.
+  bool checkShaders()
+  {
+    myShaderLog.clear();
+    const occ::handle<OpenGl_Context>& aCtx = myDriver->GetSharedContext();
+    if (aCtx.IsNull() || !aCtx->MakeCurrent())
+    {
+      myShaderLog = "not checked: no OpenGL context yet (the programs are compiled with the first frame)";
+      return true;
+    }
+    // the messages of the check go only to the collector, not to the console: the caller
+    // reports them (e.g. the shader editor's message list)
+    occ::handle<occjfx_CollectingPrinter>              aPrinter   = new occjfx_CollectingPrinter();
+    const occ::handle<Message_Messenger>&             aMessenger = Message::DefaultMessenger();
+    struct PrinterSwap // restores the printers also if compiling throws
+    {
+      occ::handle<Message_Messenger>                     Messenger;
+      NCollection_Sequence<occ::handle<Message_Printer>> Saved;
+      ~PrinterSwap() { Messenger->ChangePrinters() = Saved; }
+    } aSwap{aMessenger, aMessenger->Printers()};
+    aMessenger->ChangePrinters().Clear();
+    aMessenger->AddPrinter(aPrinter);
+    bool isOk = true;
+    for (const occ::handle<Graphic3d_ShaderProgram>& aProxy : {myShaders->FaceProgram(), myShaders->LineProgram()})
+    {
+      if (aProxy.IsNull())
+      {
+        continue;
+      }
+      TCollection_AsciiString           aKey;
+      occ::handle<OpenGl_ShaderProgram> aProgram;
+      if (aCtx->ShaderManager()->Create(aProxy, aKey, aProgram))
+      {
+        // only a check: the presentations create (and share) the program when drawing
+        aCtx->ShaderManager()->Unregister(aKey, aProgram);
+      }
+      else
+      {
+        isOk = false;
+      }
+    }
+    myShaderLog = aPrinter->Text();
+    return isOk;
+  }
+
+  //! Default lights, or a shadow casting sun (first light) + dimmed headlight + ambient light.
+  void setShadowLight(bool theIsOn, const gp_Dir& theDir)
+  {
+    myViewer->SetDefaultLights();
+    if (theIsOn)
+    {
+      // the sun must be the first light: GLSL indexes the shadow maps by light number
+      NCollection_List<occ::handle<V3d_Light>> aDefaults;
+      for (NCollection_List<occ::handle<Graphic3d_CLight>>::Iterator anIt(myViewer->DefinedLights()); anIt.More(); anIt.Next())
+      {
+        aDefaults.Append(anIt.Value());
+      }
+      for (const occ::handle<V3d_Light>& aLight : aDefaults)
+      {
+        myViewer->DelLight(aLight);
+      }
+      occ::handle<V3d_DirectionalLight> aSun = new V3d_DirectionalLight(theDir, Quantity_NOC_WHITE);
+      aSun->SetName("sun");
+      aSun->SetCastShadows(true);
+      aSun->SetIntensity(1.0f);
+      myViewer->AddLight(aSun);
+      myViewer->SetLightOn(aSun);
+      for (const occ::handle<V3d_Light>& aLight : aDefaults)
+      {
+        if (aLight->Type() == Graphic3d_TypeOfLightSource_Directional)
+        {
+          aLight->SetIntensity(0.35f); // headlight: only fills the shadows a little
+        }
+        myViewer->AddLight(aLight);
+        myViewer->SetLightOn(aLight);
+      }
+      myView->ChangeRenderingParams().IsShadowEnabled     = true;
+      myView->ChangeRenderingParams().ShadowMapResolution = 2048;
+    }
+    else
+    {
+      myViewer->SetLightOn();
+    }
+    myShaders->SetUniformInt("occjfxShadowLight", theIsOn ? 0 : -1);
+    redisplayAttributed();
+  }
+
+  void redisplayAttributed()
+  {
+    for (const auto& aPair : myObjects)
+    {
+      if (aPair.second->IsKind(STANDARD_TYPE(occjfx_AttributedShape)))
+      {
+        myContext->Redisplay(aPair.second, false);
+      }
+    }
+    invalidate();
+  }
+
+  //! Fills out4 = {id, sub-shape type, sub-shape index, record} for a picked owner.
+  bool pickInfo(const occ::handle<SelectMgr_EntityOwner>& theOwner, int32_t* theOut) const
+  {
+    theOut[0] = 0;
+    theOut[1] = OCCJFX_SUBSHAPE_NONE;
+    theOut[2] = -1;
+    theOut[3] = -1;
+    if (theOwner.IsNull())
+    {
+      return false;
+    }
+    const occ::handle<AIS_InteractiveObject> anObj = occ::down_cast<AIS_InteractiveObject>(theOwner->Selectable());
+    theOut[0]                                       = idOf(anObj);
+    const occ::handle<occjfx_AttributedShape> anAttr = occ::down_cast<occjfx_AttributedShape>(anObj);
+    const occ::handle<StdSelect_BRepOwner>    aBRep  = occ::down_cast<StdSelect_BRepOwner>(theOwner);
+    if (!aBRep.IsNull() && aBRep->ComesFromDecomposition() && aBRep->HasShape())
+    {
+      const TopAbs_ShapeEnum aType = aBRep->Shape().ShapeType();
+      if (aType == TopAbs_FACE || aType == TopAbs_EDGE)
+      {
+        theOut[1] = (int32_t)aType;
+        if (!anAttr.IsNull())
+        {
+          theOut[2] = anAttr->SubShapeIndex(aBRep->Shape());
+        }
+      }
+    }
+    if (!anAttr.IsNull())
+    {
+      theOut[3] = anAttr->Record((TopAbs_ShapeEnum)(theOut[1] < 0 ? TopAbs_SHAPE : theOut[1]), theOut[2]);
+    }
+    return theOut[0] != 0;
   }
 
   //! Positions the i-th selected entity; returns false if out of range.
@@ -458,6 +680,7 @@ OCCJFX_API void occjfx_viewer_clear(occjfx_viewer* theViewer)
   OCCJFX_GUARD_BEGIN
   theViewer->myContext->RemoveAll(false);
   theViewer->myObjects.clear();
+  theViewer->myShaders->ResetEntities(); // no attributed object is left
   theViewer->invalidate();
   return;
   OCCJFX_GUARD_END()
@@ -772,6 +995,243 @@ OCCJFX_API void occjfx_viewer_clear_selection(occjfx_viewer* theViewer)
   theViewer->invalidate();
   return;
   OCCJFX_GUARD_END()
+}
+
+OCCJFX_API int32_t occjfx_viewer_display_attributed(occjfx_viewer*          theViewer,
+                                                    const occ_TopoDS_Shape* theShape,
+                                                    double                  theR,
+                                                    double                  theG,
+                                                    double                  theB,
+                                                    double                  theTransparency,
+                                                    int32_t                 theMode,
+                                                    int32_t                 theRecord)
+{
+  OCCJFX_GUARD_BEGIN
+  const TopoDS_Shape* aShape = reinterpret_cast<const TopoDS_Shape*>(theShape);
+  if (aShape == nullptr || aShape->IsNull())
+  {
+    throw Standard_NullObject("occjfx_viewer_display_attributed: null shape");
+  }
+  return theViewer->display(*aShape, rgb(theR, theG, theB), theTransparency, theMode, true, theRecord);
+  OCCJFX_GUARD_END(0)
+}
+
+OCCJFX_API int32_t occjfx_viewer_sub_shape_count(occjfx_viewer* theViewer, int32_t theId, int32_t theType)
+{
+  OCCJFX_GUARD_BEGIN
+  const occ::handle<occjfx_AttributedShape> anObj = theViewer->attributed(theId);
+  return anObj.IsNull() ? 0 : anObj->NbSubShapes((TopAbs_ShapeEnum)theType);
+  OCCJFX_GUARD_END(0)
+}
+
+OCCJFX_API occ_TopoDS_Shape* occjfx_viewer_sub_shape(occjfx_viewer* theViewer, int32_t theId, int32_t theType, int32_t theIndex)
+{
+  OCCJFX_GUARD_BEGIN
+  const occ::handle<occjfx_AttributedShape> anObj = theViewer->attributed(theId);
+  if (anObj.IsNull())
+  {
+    return nullptr;
+  }
+  const TopoDS_Shape aSub = anObj->SubShape((TopAbs_ShapeEnum)theType, theIndex);
+  return aSub.IsNull() ? nullptr : reinterpret_cast<occ_TopoDS_Shape*>(new TopoDS_Shape(aSub));
+  OCCJFX_GUARD_END(nullptr)
+}
+
+OCCJFX_API bool occjfx_viewer_set_sub_shape_records(occjfx_viewer* theViewer,
+                                                    int32_t        theId,
+                                                    int32_t        theType,
+                                                    const int32_t* theRecords,
+                                                    int32_t        theCount)
+{
+  OCCJFX_GUARD_BEGIN
+  const occ::handle<occjfx_AttributedShape> anObj = theViewer->attributed(theId);
+  if (anObj.IsNull() || (theType != OCCJFX_SUBSHAPE_FACE && theType != OCCJFX_SUBSHAPE_EDGE))
+  {
+    return false;
+  }
+  // only the entity table changes (uploaded with the next frame), the geometry stays
+  anObj->SetSubShapeRecords((TopAbs_ShapeEnum)theType, theRecords, theRecords != nullptr ? theCount : 0);
+  theViewer->myToRender = true;
+  return true;
+  OCCJFX_GUARD_END(false)
+}
+
+OCCJFX_API bool occjfx_viewer_set_record(occjfx_viewer* theViewer, int32_t theId, int32_t theRecord)
+{
+  OCCJFX_GUARD_BEGIN
+  const occ::handle<occjfx_AttributedShape> anObj = theViewer->attributed(theId);
+  if (anObj.IsNull())
+  {
+    return false;
+  }
+  anObj->SetDefaultRecord(theRecord);
+  theViewer->myToRender = true;
+  return true;
+  OCCJFX_GUARD_END(false)
+}
+
+OCCJFX_API bool occjfx_viewer_set_attribute_table(occjfx_viewer* theViewer,
+                                                  const float*   theData,
+                                                  int32_t        theNbRecords,
+                                                  int32_t        theNbVec4)
+{
+  OCCJFX_GUARD_BEGIN
+  if (theData == nullptr || theNbRecords <= 0 || theNbVec4 <= 0)
+  {
+    throw Standard_OutOfRange("occjfx_viewer_set_attribute_table: empty table");
+  }
+  theViewer->myShaders->SetTable(theData, theNbRecords, theNbVec4); // uploaded with the next frame
+  theViewer->myToRender = true;
+  return true;
+  OCCJFX_GUARD_END(false)
+}
+
+OCCJFX_API bool occjfx_viewer_set_shader_highlight(occjfx_viewer* theViewer,
+                                                  bool           theIsOn,
+                                                  const float*   theSelected,
+                                                  float          theSelectedTransparency,
+                                                  const float*   theHovered,
+                                                  float          theHoveredTransparency)
+{
+  OCCJFX_GUARD_BEGIN
+  if (theSelected == nullptr || theHovered == nullptr)
+  {
+    throw Standard_OutOfRange("occjfx_viewer_set_shader_highlight: colors missing");
+  }
+  const bool wasOn = theViewer->myShaders->IsShaderHighlight();
+  if (theIsOn != wasOn)
+  {
+    // highlights of the old kind are removed by the old kind
+    theViewer->myContext->ClearDetected(false);
+    theViewer->myContext->ClearSelected(false);
+  }
+  theViewer->myShaders->SetShaderHighlight(theIsOn,
+                                           NCollection_Vec4<float>(theSelected[0], theSelected[1], theSelected[2], theSelected[3]),
+                                           theSelectedTransparency,
+                                           NCollection_Vec4<float>(theHovered[0], theHovered[1], theHovered[2], theHovered[3]),
+                                           theHoveredTransparency);
+  theViewer->invalidate();
+  return true;
+  OCCJFX_GUARD_END(false)
+}
+
+OCCJFX_API bool occjfx_viewer_set_shaders(occjfx_viewer* theViewer,
+                                          const char*    theFaceVertex,
+                                          const char*    theFaceFragment,
+                                          const char*    theLineVertex,
+                                          const char*    theLineFragment)
+{
+  OCCJFX_GUARD_BEGIN
+  auto aStr = [](const char* theSrc) { return TCollection_AsciiString(theSrc != nullptr ? theSrc : ""); };
+  theViewer->myShaders->SetFaceProgram(aStr(theFaceVertex), aStr(theFaceFragment));
+  theViewer->myShaders->SetLineProgram(aStr(theLineVertex), aStr(theLineFragment));
+  theViewer->redisplayAttributed();
+  return true;
+  OCCJFX_GUARD_END(false)
+}
+
+OCCJFX_API bool occjfx_viewer_set_shader_uniform(occjfx_viewer* theViewer,
+                                                 const char*    theName,
+                                                 const float*   theValue,
+                                                 int32_t        theNbComp)
+{
+  OCCJFX_GUARD_BEGIN
+  if (theName == nullptr || theValue == nullptr || theNbComp < 0 || theNbComp > 4)
+  {
+    throw Standard_OutOfRange("occjfx_viewer_set_shader_uniform: bad arguments");
+  }
+  NCollection_Vec4<float> aValue(0.0f);
+  for (int32_t aComp = 0; aComp < std::max(1, theNbComp); ++aComp)
+  {
+    aValue[aComp] = theValue[aComp];
+  }
+  theViewer->myShaders->SetUniform(theName, aValue, theNbComp);
+  theViewer->invalidate();
+  return true;
+  OCCJFX_GUARD_END(false)
+}
+
+OCCJFX_API bool occjfx_viewer_detected_info(occjfx_viewer* theViewer, int32_t* theOut)
+{
+  OCCJFX_GUARD_BEGIN
+  return theViewer->pickInfo(theViewer->myContext->DetectedOwner(), theOut);
+  OCCJFX_GUARD_END(false)
+}
+
+OCCJFX_API bool occjfx_viewer_detected_point(occjfx_viewer* theViewer, double* theOut)
+{
+  OCCJFX_GUARD_BEGIN
+  if (theOut == nullptr)
+  {
+    throw Standard_NullObject("occjfx_viewer_detected_point: output is null");
+  }
+  const occ::handle<SelectMgr_EntityOwner>& aDetected = theViewer->myContext->DetectedOwner();
+  const occ::handle<StdSelect_ViewerSelector3d>& aSelector = theViewer->myContext->MainSelector();
+  if (aDetected.IsNull() || aSelector.IsNull() || aSelector->NbPicked() == 0)
+  {
+    return false;
+  }
+  // the picked entities are sorted by depth: use the closest hit of the detected owner
+  int aRank = 1;
+  for (int i = 1; i <= aSelector->NbPicked(); ++i)
+  {
+    if (aSelector->Picked(i) == aDetected)
+    {
+      aRank = i;
+      break;
+    }
+  }
+  const gp_Pnt& aPnt = aSelector->PickedData(aRank).Point;
+  theOut[0] = aPnt.X();
+  theOut[1] = aPnt.Y();
+  theOut[2] = aPnt.Z();
+  return true;
+  OCCJFX_GUARD_END(false)
+}
+
+OCCJFX_API bool occjfx_viewer_check_shaders(occjfx_viewer* theViewer)
+{
+  OCCJFX_GUARD_BEGIN
+  return theViewer->checkShaders();
+  OCCJFX_GUARD_END(false)
+}
+
+OCCJFX_API const char* occjfx_viewer_shader_log(occjfx_viewer* theViewer)
+{
+  return theViewer->myShaderLog.c_str();
+}
+
+OCCJFX_API void occjfx_viewer_set_shader_blending(occjfx_viewer* theViewer, bool theIsOn)
+{
+  OCCJFX_GUARD_BEGIN
+  theViewer->myShaders->SetBlending(theIsOn);
+  theViewer->invalidate(); // the next frame adapts the alpha mode (syncAttributes)
+  return;
+  OCCJFX_GUARD_END()
+}
+
+OCCJFX_API void occjfx_viewer_set_shadow_light(occjfx_viewer* theViewer, bool theIsOn, double theDx, double theDy, double theDz)
+{
+  OCCJFX_GUARD_BEGIN
+  const gp_Vec aDir(theDx, theDy, theDz);
+  if (theIsOn && aDir.Magnitude() < 1.0e-12)
+  {
+    throw Standard_OutOfRange("occjfx_viewer_set_shadow_light: zero direction");
+  }
+  theViewer->setShadowLight(theIsOn, theIsOn ? gp_Dir(aDir) : gp::DZ());
+  return;
+  OCCJFX_GUARD_END()
+}
+
+OCCJFX_API bool occjfx_viewer_selected_info(occjfx_viewer* theViewer, int32_t theIndex, int32_t* theOut)
+{
+  OCCJFX_GUARD_BEGIN
+  if (!theViewer->seekSelected(theIndex))
+  {
+    return theViewer->pickInfo(occ::handle<SelectMgr_EntityOwner>(), theOut);
+  }
+  return theViewer->pickInfo(theViewer->myContext->SelectedOwner(), theOut);
+  OCCJFX_GUARD_END(false)
 }
 
 OCCJFX_API bool occjfx_viewer_render(occjfx_viewer* theViewer, void* theDst, int32_t theStride)

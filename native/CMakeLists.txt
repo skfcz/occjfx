@@ -35,7 +35,9 @@ add_library(occjfx SHARED
   src/occjfx_viewer.cpp
   src/occjfx_viewer.h
   src/occjfx_geom.cpp
-  src/occjfx_geom.h)
+  src/occjfx_geom.h
+  src/occjfx_attributed.cpp
+  src/occjfx_attributed.hxx)
 target_include_directories(occjfx PUBLIC
   "$<BUILD_INTERFACE:${OCCJFX_GENERATED_DIR}>"
   "$<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/src>"
