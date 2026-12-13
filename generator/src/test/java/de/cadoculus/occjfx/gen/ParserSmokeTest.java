@@ -1,14 +1,14 @@
-package org.occjfx.gen;
+package de.cadoculus.occjfx.gen;
 
 import org.junit.jupiter.api.Assumptions;
 import org.junit.jupiter.api.Test;
-import org.occjfx.gen.clang.LibClang;
-import org.occjfx.gen.emit.Binder;
-import org.occjfx.gen.emit.Binding;
-import org.occjfx.gen.emit.BoundClass;
-import org.occjfx.gen.emit.BoundFunction;
-import org.occjfx.gen.model.*;
-import org.occjfx.gen.parse.HeaderParser;
+import de.cadoculus.occjfx.gen.clang.LibClang;
+import de.cadoculus.occjfx.gen.emit.Binder;
+import de.cadoculus.occjfx.gen.emit.Binding;
+import de.cadoculus.occjfx.gen.emit.BoundClass;
+import de.cadoculus.occjfx.gen.emit.BoundFunction;
+import de.cadoculus.occjfx.gen.model.*;
+import de.cadoculus.occjfx.gen.parse.HeaderParser;
 
 import java.nio.file.Files;
 import java.nio.file.Path;

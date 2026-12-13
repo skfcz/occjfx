@@ -1,7 +1,7 @@
-package org.occjfx.gen.parse;
+package de.cadoculus.occjfx.gen.parse;
 
-import org.occjfx.gen.clang.LibClang;
-import org.occjfx.gen.model.*;
+import de.cadoculus.occjfx.gen.clang.LibClang;
+import de.cadoculus.occjfx.gen.model.*;
 
 import java.io.IOException;
 import java.lang.foreign.MemorySegment;
@@ -10,7 +10,7 @@ import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 
-import static org.occjfx.gen.clang.LibClang.*;
+import static de.cadoculus.occjfx.gen.clang.LibClang.*;
 
 /**
  * Parses C++ headers with libclang and builds the language independent {@link ApiModel}.

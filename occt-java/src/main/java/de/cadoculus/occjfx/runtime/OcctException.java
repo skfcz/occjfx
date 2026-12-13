@@ -1,4 +1,4 @@
-package org.occjfx.runtime;
+package de.cadoculus.occjfx.runtime;
 
 /** A C++ exception (usually a {@code Standard_Failure}) raised by an OpenCascade call. */
 public class OcctException extends RuntimeException {

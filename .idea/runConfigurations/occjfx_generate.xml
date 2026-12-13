@@ -1,6 +1,6 @@
 <component name="ProjectRunConfigurationManager">
   <configuration default="false" name="occjfx generate" type="Application" factoryName="Application">
-    <option name="MAIN_CLASS_NAME" value="org.occjfx.gen.Generator" />
+    <option name="MAIN_CLASS_NAME" value="de.cadoculus.occjfx.gen.Generator" />
     <module name="occjfx-generator" />
     <option name="PROGRAM_PARAMETERS" value="--config bindings.conf --native-out native/generated --java-out occt-java/src/generated/java --report native/generated/binding-report.txt --templates generator/src/main/resources/templates --libclang /usr/lib64/libclang.so.23.1.6" />
     <option name="VM_PARAMETERS" value="--enable-native-access=ALL-UNNAMED" />

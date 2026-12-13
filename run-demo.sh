@@ -7,4 +7,4 @@ source ./env.sh
 NATIVE_DIR="${OCCJFX_NATIVE_DIR:-$PWD/native/build}"
 CP="occt-fx/target/classes:$(ls occt-fx/target/lib/*.jar | tr '\n' ':')"
 exec java --enable-native-access=ALL-UNNAMED -Doccjfx.library.path="$NATIVE_DIR" \
-  -cp "$CP" org.occjfx.fx.demo.Launcher "$@"
+  -cp "$CP" de.cadoculus.occjfx.fx.demo.Launcher "$@"

@@ -1,11 +1,11 @@
-package org.occjfx.ext;
+package de.cadoculus.occjfx.ext;
 
-import org.occjfx.occt.geom.Geom_Curve;
-import org.occjfx.occt.geom.Geom_Surface;
-import org.occjfx.occt.topods.TopoDS;
-import org.occjfx.occt.topods.TopoDS_Shape;
-import org.occjfx.occt.topods.TopoDS_Wire;
-import org.occjfx.runtime.Native;
+import de.cadoculus.occjfx.occt.geom.Geom_Curve;
+import de.cadoculus.occjfx.occt.geom.Geom_Surface;
+import de.cadoculus.occjfx.occt.topods.TopoDS;
+import de.cadoculus.occjfx.occt.topods.TopoDS_Shape;
+import de.cadoculus.occjfx.occt.topods.TopoDS_Wire;
+import de.cadoculus.occjfx.runtime.Native;
 
 import java.lang.foreign.Arena;
 import java.lang.foreign.FunctionDescriptor;

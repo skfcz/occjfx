@@ -1,6 +1,6 @@
-package org.occjfx.gen.emit;
+package de.cadoculus.occjfx.gen.emit;
 
-import org.occjfx.gen.model.TypeRef;
+import de.cadoculus.occjfx.gen.model.TypeRef;
 
 /**
  * A type as seen by the binding: how it is declared in the C layer, how it is converted to and

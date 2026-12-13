@@ -1,4 +1,4 @@
-package org.occjfx.gen.model;
+package de.cadoculus.occjfx.gen.model;
 
 import java.util.ArrayList;
 import java.util.List;

@@ -9,7 +9,7 @@ if [ ! -f generator/target/occjfx-generator-0.1.0-SNAPSHOT.jar ] || [ "${REBUILD
   mvn -q -pl generator -am install -DskipTests
 fi
 CP="generator/target/occjfx-generator-0.1.0-SNAPSHOT.jar:$(ls generator/target/lib/*.jar | tr '\n' ':')"
-exec java --enable-native-access=ALL-UNNAMED -cp "$CP" org.occjfx.gen.Generator \
+exec java --enable-native-access=ALL-UNNAMED -cp "$CP" de.cadoculus.occjfx.gen.Generator \
   --config bindings.conf \
   --native-out native/generated \
   --java-out occt-java/src/generated/java \

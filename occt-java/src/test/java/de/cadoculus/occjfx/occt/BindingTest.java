@@ -1,33 +1,33 @@
-package org.occjfx.occt;
+package de.cadoculus.occjfx.occt;
 
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
-import org.occjfx.occt.brepalgoapi.BRepAlgoAPI_Cut;
-import org.occjfx.occt.brepalgoapi.BRepAlgoAPI_Fuse;
-import org.occjfx.occt.brepbuilderapi.BRepBuilderAPI_MakeEdge;
-import org.occjfx.occt.brepbuilderapi.BRepBuilderAPI_MakeWire;
-import org.occjfx.occt.brepfilletapi.BRepFilletAPI_MakeFillet;
-import org.occjfx.occt.brepgprop.BRepGProp;
-import org.occjfx.occt.brepprimapi.BRepPrimAPI_MakeBox;
-import org.occjfx.occt.brepprimapi.BRepPrimAPI_MakeCylinder;
-import org.occjfx.occt.breptools.BRepTools;
-import org.occjfx.occt.gc.GC_MakeSegment;
-import org.occjfx.occt.geom.Geom_Curve;
-import org.occjfx.occt.geom.Geom_TrimmedCurve;
-import org.occjfx.occt.gp.*;
-import org.occjfx.occt.gprop.GProp_GProps;
-import org.occjfx.occt.ifselect.IFSelect_ReturnStatus;
-import org.occjfx.occt.standard.Standard_Transient;
-import org.occjfx.occt.stepcontrol.STEPControl_Reader;
-import org.occjfx.occt.stepcontrol.STEPControl_StepModelType;
-import org.occjfx.occt.stepcontrol.STEPControl_Writer;
-import org.occjfx.occt.topabs.TopAbs_ShapeEnum;
-import org.occjfx.occt.topexp.TopExp_Explorer;
-import org.occjfx.occt.topods.TopoDS;
-import org.occjfx.occt.topods.TopoDS_Edge;
-import org.occjfx.occt.topods.TopoDS_Shape;
-import org.occjfx.runtime.OcctException;
+import de.cadoculus.occjfx.occt.brepalgoapi.BRepAlgoAPI_Cut;
+import de.cadoculus.occjfx.occt.brepalgoapi.BRepAlgoAPI_Fuse;
+import de.cadoculus.occjfx.occt.brepbuilderapi.BRepBuilderAPI_MakeEdge;
+import de.cadoculus.occjfx.occt.brepbuilderapi.BRepBuilderAPI_MakeWire;
+import de.cadoculus.occjfx.occt.brepfilletapi.BRepFilletAPI_MakeFillet;
+import de.cadoculus.occjfx.occt.brepgprop.BRepGProp;
+import de.cadoculus.occjfx.occt.brepprimapi.BRepPrimAPI_MakeBox;
+import de.cadoculus.occjfx.occt.brepprimapi.BRepPrimAPI_MakeCylinder;
+import de.cadoculus.occjfx.occt.breptools.BRepTools;
+import de.cadoculus.occjfx.occt.gc.GC_MakeSegment;
+import de.cadoculus.occjfx.occt.geom.Geom_Curve;
+import de.cadoculus.occjfx.occt.geom.Geom_TrimmedCurve;
+import de.cadoculus.occjfx.occt.gp.*;
+import de.cadoculus.occjfx.occt.gprop.GProp_GProps;
+import de.cadoculus.occjfx.occt.ifselect.IFSelect_ReturnStatus;
+import de.cadoculus.occjfx.occt.standard.Standard_Transient;
+import de.cadoculus.occjfx.occt.stepcontrol.STEPControl_Reader;
+import de.cadoculus.occjfx.occt.stepcontrol.STEPControl_StepModelType;
+import de.cadoculus.occjfx.occt.stepcontrol.STEPControl_Writer;
+import de.cadoculus.occjfx.occt.topabs.TopAbs_ShapeEnum;
+import de.cadoculus.occjfx.occt.topexp.TopExp_Explorer;
+import de.cadoculus.occjfx.occt.topods.TopoDS;
+import de.cadoculus.occjfx.occt.topods.TopoDS_Edge;
+import de.cadoculus.occjfx.occt.topods.TopoDS_Shape;
+import de.cadoculus.occjfx.runtime.OcctException;
 
 import java.nio.file.Path;
 
@@ -112,7 +112,7 @@ class BindingTest {
         // C++ dynamic_cast through the reference counted base class
         Standard_Transient asBase = curve;
         assertNotNull(Geom_TrimmedCurve.downcast(asBase));
-        assertNull(org.occjfx.occt.geom.Geom_Plane.downcast(asBase));
+        assertNull(de.cadoculus.occjfx.occt.geom.Geom_Plane.downcast(asBase));
         assertTrue(curve.isKind("Geom_Curve"));
     }
 

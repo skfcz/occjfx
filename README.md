@@ -28,7 +28,7 @@ __This is currently only tested on Linux/X11, but the binding itself is platform
 | `bindings.conf` | Which OCCT classes/enums are bound, exclusions, naming |
 | `native/` | CMake project (vcpkg manifest mode) building `liboccjfx.so` from the generated sources and the hand written viewer `src/occjfx_viewer.{h,cpp}` |
 | `native/generated/` | Generated C/C++ sources and `binding-report.txt` (what was bound, what was skipped and why) |
-| `occt-java/` | Java runtime (`org.occjfx.runtime`: library loading, ownership, errors) + generated wrappers (`src/generated/java`, package `org.occjfx.occt.<occt package>`) |
+| `occt-java/` | Java runtime (`de.cadoculus.occjfx.runtime`: library loading, ownership, errors) + generated wrappers (`src/generated/java`, package `de.cadoculus.occjfx.occt.<occt package>`) |
 | `occt-fx/` | `OcctViewer` (FFM access to the offscreen renderer), `OcctView` (JavaFX node), demo application |
 
 ## Build and run
@@ -110,7 +110,7 @@ double[] x = {0}, y = {0}, z = {0};
 new gp_Pnt(1, 2, 3).coord(x, y, z);                           // C++ out parameters
 ```
 
-* One class per C++ class, same name, package `org.occjfx.occt.<package>`; the C++ inheritance
+* One class per C++ class, same name, package `de.cadoculus.occjfx.occt.<package>`; the C++ inheritance
   (primary base) is mirrored. Methods are lower camel case, OCCT doc comments become Javadoc.
 * Each class holds lazily created `MethodHandle`s (downcalls); errors are rethrown as
   `OcctException` (with the OCCT exception type).
@@ -167,7 +167,86 @@ For the JavaFX `PerspectiveCamera` (vertical field of view, looking along local 
 up = −column Y. Mouse moves and clicks can still be forwarded with `mouseMove`/`mouseButtons` for
 highlighting and selection. The OCXViewer reference surface page (branch `occjfx`) is an example.
 
-## Geometry helpers (`org.occjfx.ext.Geometry`)
+### User attributes, custom shaders, hover and selection callbacks
+
+Faces and edges can carry user attributes (material quality, assembly level, part number, …)
+that are available to GLSL shaders and returned by picking. Demo: the **Attributes** button of
+`OcctDemoApp`, implemented in `demo/AttributedBottle.java`.
+
+- **Attribute table.** An `AttributeSchema` names the fields. An `AttributeTable` holds records
+  of these fields, and `OcctViewer.setAttributeTable` uploads it as a float texture (4 fields per
+  texel, `texelFetch`). Updating values is cheap: upload the table again, and the geometry stays
+  as it is.
+- **Records.** `displayAttributed(shape, …, record)` displays a shape whose faces and edges all
+  refer to `record`. `setSubShapeRecords(id, FACE|EDGE, int[])` gives single faces or edges their
+  own record (-1 = the object's record). Faces and edges are numbered 0… in `TopExp::MapShapes`
+  order; `subShapeCount` and `subShape(id, type, i)` give their count and the shapes.
+  Internally, every vertex carries the global number of its face / edge ("entity"). A second
+  texture maps each entity to its record and its highlight state.
+- **Changing attributes at run time.** Change values in the `AttributeTable` (`set`, `add`) or
+  reassign records (`setSubShapeRecords`, `setRecord`), then call `view.syncAttributes()`. Only
+  the textures are uploaded, once in the next frame; the geometry is never rebuilt. The
+  **Change attributes** button of the demo does this (`AttributedBottle.changeAttributes`).
+- **Shaders.** `setShaders(OcctShaders.sample(schema))` installs the sample programs:
+  - Color mode `colorByObject`: the same image as OpenCascade's default Phong shading (checked
+    pixel by pixel in `AttributeRenderingTest`).
+  - Color mode `colorByAttribute(viewer, schema, "materialQuality", min, max)`: faces and edges
+    colored blue → red by the attribute.
+
+  Own programs: `OcctShaders.of(schema, faceVs, faceFs, lineVs, lineFs)`, starting from the
+  resources in `de/cadoculus/occjfx/fx/shaders/`. In GLSL, `occjfxAttribute(occjfxCurrentRecord(),
+  ATTR_MATERIAL_QUALITY)` reads a field; the `ATTR_*` constants are generated from the schema.
+  Uniforms are set with `setShaderUniform`.
+- **Highlighting.** By default OpenCascade highlights as usual. `view.setShaderHighlight(selected,
+  hovered)` hands it to the shader instead: selected and hovered faces / edges (whole objects in
+  selection mode `OBJECT`) are blended with a `HighlightStyle(r, g, b, amount, transparency)`.
+  In GLSL use `occjfxIsSelected()`, `occjfxIsHovered()` and `occjfxHighlight(color)`. An object
+  is switched to blending only while one of its entities is drawn transparent. Passing
+  `(null, null)` restores OpenCascade's highlighting. In the demo, use the "Highlight in shader"
+  check box, the colour picker and the amount / transparency sliders.
+- **Picking.** `OcctViewer.detected()` and `selected(i)` return a `Pick` with object id,
+  face/edge index and record; `AttributeTable.describe(record)` gives the values. `OcctView`
+  reports them through callbacks:
+
+```java
+view.setOnHover(pick -> label.setText(pick == null ? "-" : pick + " " + table.describe(pick.record())));
+view.setOnSelect(picks -> picks.forEach(p -> System.out.println("selected " + p)));
+view.getViewer().setSelectionMode(OcctViewer.SelectionMode.FACE);   // or EDGE, OBJECT, ...
+```
+
+- **3D point under the mouse.** `OcctView.hoveredPointProperty()` (or `OcctViewer.detectedPoint()`)
+  is where the pick ray through the mouse first hits the entity under the mouse, in world
+  coordinates. The demo shows it in the status bar.
+
+### Shader editor
+
+`ShaderEditor` (a JavaFX node, "Shader editor" button in the demo) edits the four stage sources
+of the custom programs live, in the spirit of Shadertoy:
+
+- **Presets:** "OpenCascade look (default)" (the sample programs), "Toon" (light bands, hard
+  highlight, ink silhouettes) and "Neon glow + shadows" (dark bodies lit by a sun with shadows,
+  glowing silhouettes, pulsing neon edges, a glow at the 3D point under the mouse) and "X-ray"
+  (as in MeshLab: surfaces seen face-on nearly invisible, silhouettes glowing, hidden surfaces
+  shining through; needs "Transparent", i.e. `OcctViewer.setShaderBlending(true)`). Open… / Save…
+  read and write a set as one `.glsl` file (sections `//// face.vertex`, `//// face.fragment`, …,
+  see `ShaderPreset`).
+- **Compile errors:** Ctrl+Enter, "Apply" or "Auto apply" (after a typing pause) compile at once
+  through `OcctViewer.checkShaders()`. Errors are listed with stage and line (a `#line` directive
+  keeps the numbers relative to the edited source); a click selects the line. Programs that do
+  not compile are not used: the view keeps the last working ones.
+- **Live inputs:** `iTime`, `iResolution`, `iMouse` (pixels, origin bottom left) and `iMouseWorld`
+  (xyz of the 3D point under the mouse, w = 1 if valid), declared in `occjfx_attributes.glsl`.
+  Switched on automatically for presets that use them; every frame is then redrawn.
+- **Shadows:** `OcctViewer.setShadowLight(on, dx, dy, dz)` replaces the default lights by a sun
+  casting shadows (plus a dimmed headlight). OpenCascade's own programs draw its shadows on all
+  objects; custom programs call `occjfxPassShadow(PositionWorld)` in the vertex stage and
+  `occjfxShadow(normal)` in the fragment stage (1 = lit). The demo adds a floor while shadows
+  are on.
+
+The programs only apply to objects shown with `displayAttributed`; in the demo, opening the
+editor shows the attributed bottle.
+
+## Geometry helpers (`de.cadoculus.occjfx.ext.Geometry`)
 
 Hand written C functions (`native/src/occjfx_geom.cpp`) for things that need OCCT collection
 types, which the generator does not bind:

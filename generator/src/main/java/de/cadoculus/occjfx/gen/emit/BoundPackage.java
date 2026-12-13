@@ -1,4 +1,4 @@
-package org.occjfx.gen.emit;
+package de.cadoculus.occjfx.gen.emit;
 
 import java.util.ArrayList;
 import java.util.List;

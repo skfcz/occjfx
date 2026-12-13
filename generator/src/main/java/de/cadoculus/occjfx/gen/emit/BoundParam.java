@@ -1,4 +1,4 @@
-package org.occjfx.gen.emit;
+package de.cadoculus.occjfx.gen.emit;
 
 /** A parameter of a bound function. */
 public final class BoundParam {

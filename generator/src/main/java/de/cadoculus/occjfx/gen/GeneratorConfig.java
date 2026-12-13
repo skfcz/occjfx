@@ -1,4 +1,4 @@
-package org.occjfx.gen;
+package de.cadoculus.occjfx.gen;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -23,7 +23,7 @@ import java.util.regex.Pattern;
  * exclude-class *_Hasher
  * exclude-method gp_Trsf::GetRotation    # Class::Method glob
  * auto-bases    true                     # bind base classes of bound classes too
- * java-package  org.occjfx.occt
+ * java-package  de.cadoculus.occjfx.occt
  * library-name  occjfx
  * </pre>
  */
@@ -37,7 +37,7 @@ public final class GeneratorConfig {
     final List<String> excludeClassPatterns = new ArrayList<>();
     final List<String> excludeMethodPatterns = new ArrayList<>();
     boolean autoBases = true;
-    String javaPackage = "org.occjfx.occt";
+    String javaPackage = "de.cadoculus.occjfx.occt";
     String libraryName = "occjfx";
     String cPrefix = "occ";
 

@@ -1,4 +1,4 @@
-package org.occjfx.gen.model;
+package de.cadoculus.occjfx.gen.model;
 
 /**
  * A C++ type as it appears in a method signature, reduced to what a binding needs to know.

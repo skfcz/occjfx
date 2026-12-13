@@ -1,4 +1,4 @@
-package org.occjfx.gen.model;
+package de.cadoculus.occjfx.gen.model;
 
 /** A parameter of a constructor or method. */
 public final class ParamDecl {

@@ -1,6 +1,6 @@
-package org.occjfx.gen.emit;
+package de.cadoculus.occjfx.gen.emit;
 
-import org.occjfx.gen.model.ClassDecl;
+import de.cadoculus.occjfx.gen.model.ClassDecl;
 
 import java.util.ArrayList;
 import java.util.List;

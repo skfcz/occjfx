@@ -4,7 +4,7 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
   <modelVersion>4.0.0</modelVersion>
   <parent>
-    <groupId>org.occjfx</groupId>
+    <groupId>de.cadoculus.occjfx</groupId>
     <artifactId>occjfx-parent</artifactId>
     <version>0.1.0-SNAPSHOT</version>
   </parent>
@@ -13,12 +13,12 @@
 
   <properties>
     <occjfx.native.dir>${project.basedir}/../native/build</occjfx.native.dir>
-    <demo.main>org.occjfx.fx.demo.Launcher</demo.main>
+    <demo.main>de.cadoculus.occjfx.fx.demo.Launcher</demo.main>
   </properties>
 
   <dependencies>
     <dependency>
-      <groupId>org.occjfx</groupId>
+      <groupId>de.cadoculus.occjfx</groupId>
       <artifactId>occt-java</artifactId>
       <version>${project.version}</version>
     </dependency>

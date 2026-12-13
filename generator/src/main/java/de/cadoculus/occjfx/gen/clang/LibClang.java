@@ -1,4 +1,4 @@
-package org.occjfx.gen.clang;
+package de.cadoculus.occjfx.gen.clang;
 
 import java.lang.foreign.*;
 import java.lang.invoke.MethodHandle;

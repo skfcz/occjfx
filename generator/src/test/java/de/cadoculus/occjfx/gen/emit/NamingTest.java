@@ -1,7 +1,7 @@
-package org.occjfx.gen.emit;
+package de.cadoculus.occjfx.gen.emit;
 
 import org.junit.jupiter.api.Test;
-import org.occjfx.gen.parse.CommentCleaner;
+import de.cadoculus.occjfx.gen.parse.CommentCleaner;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 

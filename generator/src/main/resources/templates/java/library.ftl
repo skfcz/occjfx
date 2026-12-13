@@ -5,7 +5,7 @@ package ${b.javaPackage};
 
 import java.lang.foreign.FunctionDescriptor;
 import java.lang.invoke.MethodHandle;
-import org.occjfx.runtime.Native;
+import de.cadoculus.occjfx.runtime.Native;
 
 import static java.lang.foreign.ValueLayout.*;
 

@@ -1,4 +1,4 @@
-package org.occjfx.gen.emit;
+package de.cadoculus.occjfx.gen.emit;
 
 /** Escaping of documentation text for the generated languages. */
 public final class DocText {

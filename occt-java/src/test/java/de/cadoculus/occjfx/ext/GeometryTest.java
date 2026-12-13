@@ -1,19 +1,19 @@
-package org.occjfx.ext;
+package de.cadoculus.occjfx.ext;
 
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
-import org.occjfx.occt.OcctLibrary;
-import org.occjfx.occt.brepbuilderapi.BRepBuilderAPI_MakeEdge;
-import org.occjfx.occt.brepbuilderapi.BRepBuilderAPI_MakeWire;
-import org.occjfx.occt.brepgprop.BRepGProp;
-import org.occjfx.occt.geom.Geom_Curve;
-import org.occjfx.occt.geom.Geom_Surface;
-import org.occjfx.occt.gp.gp_Pnt;
-import org.occjfx.occt.gprop.GProp_GProps;
-import org.occjfx.occt.topabs.TopAbs_ShapeEnum;
-import org.occjfx.occt.topods.TopoDS_Shape;
-import org.occjfx.occt.topods.TopoDS_Wire;
-import org.occjfx.runtime.OcctException;
+import de.cadoculus.occjfx.occt.OcctLibrary;
+import de.cadoculus.occjfx.occt.brepbuilderapi.BRepBuilderAPI_MakeEdge;
+import de.cadoculus.occjfx.occt.brepbuilderapi.BRepBuilderAPI_MakeWire;
+import de.cadoculus.occjfx.occt.brepgprop.BRepGProp;
+import de.cadoculus.occjfx.occt.geom.Geom_Curve;
+import de.cadoculus.occjfx.occt.geom.Geom_Surface;
+import de.cadoculus.occjfx.occt.gp.gp_Pnt;
+import de.cadoculus.occjfx.occt.gprop.GProp_GProps;
+import de.cadoculus.occjfx.occt.topabs.TopAbs_ShapeEnum;
+import de.cadoculus.occjfx.occt.topods.TopoDS_Shape;
+import de.cadoculus.occjfx.occt.topods.TopoDS_Wire;
+import de.cadoculus.occjfx.runtime.OcctException;
 
 import java.util.List;
 

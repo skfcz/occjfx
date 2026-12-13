@@ -1,13 +1,13 @@
-package org.occjfx.gen;
+package de.cadoculus.occjfx.gen;
 
 import freemarker.template.Configuration;
 import freemarker.template.DefaultObjectWrapperBuilder;
 import freemarker.template.Template;
 import freemarker.template.TemplateExceptionHandler;
-import org.occjfx.gen.clang.LibClang;
-import org.occjfx.gen.emit.*;
-import org.occjfx.gen.model.ApiModel;
-import org.occjfx.gen.parse.HeaderParser;
+import de.cadoculus.occjfx.gen.clang.LibClang;
+import de.cadoculus.occjfx.gen.emit.*;
+import de.cadoculus.occjfx.gen.model.ApiModel;
+import de.cadoculus.occjfx.gen.parse.HeaderParser;
 
 import java.io.IOException;
 import java.io.StringWriter;

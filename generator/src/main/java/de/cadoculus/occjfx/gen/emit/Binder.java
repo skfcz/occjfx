@@ -1,6 +1,6 @@
-package org.occjfx.gen.emit;
+package de.cadoculus.occjfx.gen.emit;
 
-import org.occjfx.gen.model.*;
+import de.cadoculus.occjfx.gen.model.*;
 
 import java.util.*;
 import java.util.function.Predicate;

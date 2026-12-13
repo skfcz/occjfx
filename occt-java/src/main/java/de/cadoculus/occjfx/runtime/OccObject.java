@@ -1,4 +1,4 @@
-package org.occjfx.runtime;
+package de.cadoculus.occjfx.runtime;
 
 import java.lang.foreign.MemorySegment;
 import java.lang.invoke.MethodHandle;

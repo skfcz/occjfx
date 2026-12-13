@@ -10,8 +10,8 @@ import java.lang.foreign.Arena;
 import java.lang.foreign.FunctionDescriptor;
 import java.lang.foreign.MemorySegment;
 import java.lang.invoke.MethodHandle;
-import org.occjfx.runtime.Native;
-import org.occjfx.runtime.OccObject;
+import de.cadoculus.occjfx.runtime.Native;
+import de.cadoculus.occjfx.runtime.OccObject;
 <#list cls.javaImports as i>
 import ${i};
 </#list>

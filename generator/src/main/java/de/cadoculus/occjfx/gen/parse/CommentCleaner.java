@@ -1,4 +1,4 @@
-package org.occjfx.gen.parse;
+package de.cadoculus.occjfx.gen.parse;
 
 /** Strips C++ comment markers (//!, ///, /** ... *&#47;) from raw doxygen comment text. */
 public final class CommentCleaner {
