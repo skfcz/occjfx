@@ -119,6 +119,7 @@ typedef struct occ_BRepMesh_IncrementalMesh occ_BRepMesh_IncrementalMesh; /* BRe
 typedef struct occ_TopoDS_Wire occ_TopoDS_Wire; /* TopoDS_Wire */
 typedef struct occ_BRepPrimAPI_MakeSweep occ_BRepPrimAPI_MakeSweep; /* BRepPrimAPI_MakeSweep */
 typedef struct occ_BRepOffsetAPI_MakePipe occ_BRepOffsetAPI_MakePipe; /* BRepOffsetAPI_MakePipe */
+typedef struct occ_BRepOffsetAPI_MakePipeShell occ_BRepOffsetAPI_MakePipeShell; /* BRepOffsetAPI_MakePipeShell */
 typedef struct occ_BRepOffsetAPI_MakeOffsetShape occ_BRepOffsetAPI_MakeOffsetShape; /* BRepOffsetAPI_MakeOffsetShape */
 typedef struct occ_BRepOffsetAPI_MakeThickSolid occ_BRepOffsetAPI_MakeThickSolid; /* BRepOffsetAPI_MakeThickSolid */
 typedef struct occ_BRepOffsetAPI_ThruSections occ_BRepOffsetAPI_ThruSections; /* BRepOffsetAPI_ThruSections */
@@ -164,6 +165,7 @@ typedef struct occ_Geom_SphericalSurface occ_Geom_SphericalSurface; /* Geom_Sphe
 typedef struct occ_XSControl_Reader occ_XSControl_Reader; /* XSControl_Reader */
 typedef struct occ_IGESControl_Reader occ_IGESControl_Reader; /* IGESControl_Reader */
 typedef struct occ_Prs3d_DimensionAspect occ_Prs3d_DimensionAspect; /* Prs3d_DimensionAspect (Standard_Transient, reference counted) */
+typedef struct occ_Prs3d_IsoAspect occ_Prs3d_IsoAspect; /* Prs3d_IsoAspect (Standard_Transient, reference counted) */
 typedef struct occ_PrsDim_Dimension occ_PrsDim_Dimension; /* PrsDim_Dimension (Standard_Transient, reference counted) */
 typedef struct occ_TopoDS occ_TopoDS; /* TopoDS */
 typedef struct occ_PrsDim_AngleDimension occ_PrsDim_AngleDimension; /* PrsDim_AngleDimension (Standard_Transient, reference counted) */
@@ -859,6 +861,30 @@ typedef int32_t occ_Prs3d_DatumParts;
 #define occ_Prs3d_DP_YOZAxis ((int32_t)(8))
 #define occ_Prs3d_DP_XOZAxis ((int32_t)(9))
 #define occ_Prs3d_DP_None ((int32_t)(10))
+typedef int32_t occ_BRepBuilderAPI_PipeError;
+#define occ_BRepBuilderAPI_PipeDone ((int32_t)(0))
+#define occ_BRepBuilderAPI_PipeNotDone ((int32_t)(1))
+#define occ_BRepBuilderAPI_PlaneNotIntersectGuide ((int32_t)(2))
+#define occ_BRepBuilderAPI_ImpossibleContact ((int32_t)(3))
+typedef int32_t occ_BRepBuilderAPI_TransitionMode;
+#define occ_BRepBuilderAPI_Transformed ((int32_t)(0))
+#define occ_BRepBuilderAPI_RightCorner ((int32_t)(1))
+#define occ_BRepBuilderAPI_RoundCorner ((int32_t)(2))
+typedef int32_t occ_BRepFill_TypeOfContact;
+#define occ_BRepFill_NoContact ((int32_t)(0))
+#define occ_BRepFill_Contact ((int32_t)(1))
+#define occ_BRepFill_ContactOnBorder ((int32_t)(2))
+typedef int32_t occ_GeomFill_Trihedron;
+#define occ_GeomFill_IsCorrectedFrenet ((int32_t)(0))
+#define occ_GeomFill_IsFixed ((int32_t)(1))
+#define occ_GeomFill_IsFrenet ((int32_t)(2))
+#define occ_GeomFill_IsConstantNormal ((int32_t)(3))
+#define occ_GeomFill_IsDarboux ((int32_t)(4))
+#define occ_GeomFill_IsGuideAC ((int32_t)(5))
+#define occ_GeomFill_IsGuidePlan ((int32_t)(6))
+#define occ_GeomFill_IsGuideACWithContact ((int32_t)(7))
+#define occ_GeomFill_IsGuidePlanWithContact ((int32_t)(8))
+#define occ_GeomFill_IsDiscreteTrihedron ((int32_t)(9))
 typedef int32_t occ_GeomAbs_JoinType;
 #define occ_GeomAbs_Arc ((int32_t)(0))
 #define occ_GeomAbs_Tangent ((int32_t)(1))
@@ -1068,17 +1094,6 @@ typedef int32_t occ_ChFiDS_ErrorStatus;
 #define occ_ChFiDS_WalkingFailure ((int32_t)(2))
 #define occ_ChFiDS_StartsolFailure ((int32_t)(3))
 #define occ_ChFiDS_TwistedSurface ((int32_t)(4))
-typedef int32_t occ_GeomFill_Trihedron;
-#define occ_GeomFill_IsCorrectedFrenet ((int32_t)(0))
-#define occ_GeomFill_IsFixed ((int32_t)(1))
-#define occ_GeomFill_IsFrenet ((int32_t)(2))
-#define occ_GeomFill_IsConstantNormal ((int32_t)(3))
-#define occ_GeomFill_IsDarboux ((int32_t)(4))
-#define occ_GeomFill_IsGuideAC ((int32_t)(5))
-#define occ_GeomFill_IsGuidePlan ((int32_t)(6))
-#define occ_GeomFill_IsGuideACWithContact ((int32_t)(7))
-#define occ_GeomFill_IsGuidePlanWithContact ((int32_t)(8))
-#define occ_GeomFill_IsDiscreteTrihedron ((int32_t)(9))
 typedef int32_t occ_BRepOffset_Mode;
 #define occ_BRepOffset_Skin ((int32_t)(0))
 #define occ_BRepOffset_Pipe ((int32_t)(1))

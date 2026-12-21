@@ -69,6 +69,7 @@
 #include <TopoDS_Wire.hxx>
 #include <BRepPrimAPI_MakeSweep.hxx>
 #include <BRepOffsetAPI_MakePipe.hxx>
+#include <BRepOffsetAPI_MakePipeShell.hxx>
 #include <BRepOffsetAPI_MakeOffsetShape.hxx>
 #include <BRepOffsetAPI_MakeThickSolid.hxx>
 #include <BRepOffsetAPI_ThruSections.hxx>
@@ -108,6 +109,7 @@
 #include <Geom_SphericalSurface.hxx>
 #include <IGESControl_Reader.hxx>
 #include <Prs3d_DimensionAspect.hxx>
+#include <Prs3d_IsoAspect.hxx>
 #include <PrsDim_Dimension.hxx>
 #include <PrsDim_AngleDimension.hxx>
 #include <PrsDim_DiameterDimension.hxx>
@@ -464,6 +466,11 @@ OCCJFX_API int32_t occjfx_layout_check(void)
     ++aViolations;
     aNames += " BRepOffsetAPI_MakePipe->BRepPrimAPI_MakeSweep";
   }
+  if (reinterpret_cast<uintptr_t>(static_cast<BRepPrimAPI_MakeSweep*>(reinterpret_cast<BRepOffsetAPI_MakePipeShell*>(anAddr))) != anAddr)
+  {
+    ++aViolations;
+    aNames += " BRepOffsetAPI_MakePipeShell->BRepPrimAPI_MakeSweep";
+  }
   if (reinterpret_cast<uintptr_t>(static_cast<BRepBuilderAPI_MakeShape*>(reinterpret_cast<BRepOffsetAPI_MakeOffsetShape*>(anAddr))) != anAddr)
   {
     ++aViolations;
@@ -659,6 +666,11 @@ OCCJFX_API int32_t occjfx_layout_check(void)
     ++aViolations;
     aNames += " Prs3d_DimensionAspect->Prs3d_BasicAspect";
   }
+  if (reinterpret_cast<uintptr_t>(static_cast<Prs3d_LineAspect*>(reinterpret_cast<Prs3d_IsoAspect*>(anAddr))) != anAddr)
+  {
+    ++aViolations;
+    aNames += " Prs3d_IsoAspect->Prs3d_LineAspect";
+  }
   if (reinterpret_cast<uintptr_t>(static_cast<AIS_InteractiveObject*>(reinterpret_cast<PrsDim_Dimension*>(anAddr))) != anAddr)
   {
     ++aViolations;
@@ -698,12 +710,12 @@ OCCJFX_API int32_t occjfx_layout_check(void)
 
 OCCJFX_API int32_t occjfx_class_count(void)
 {
-  return 137;
+  return 139;
 }
 
 OCCJFX_API int32_t occjfx_function_count(void)
 {
-  return 2664;
+  return 2706;
 }
 
 } // extern "C"

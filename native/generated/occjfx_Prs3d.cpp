@@ -44,6 +44,7 @@
 #include <Prs3d_DimensionTextHorizontalPosition.hxx>
 #include <Prs3d_DimensionTextVerticalPosition.hxx>
 #include <Prs3d_Drawer.hxx>
+#include <Prs3d_IsoAspect.hxx>
 #include <Prs3d_LineAspect.hxx>
 #include <Prs3d_PointAspect.hxx>
 #include <Prs3d_ShadingAspect.hxx>
@@ -665,6 +666,37 @@ OCCJFX_API void occ_Prs3d_Drawer__UnsetOwnIsAutoTriangulation(occ_Prs3d_Drawer* 
   }
 }
 
+OCCJFX_API occ_Prs3d_IsoAspect* occ_Prs3d_Drawer__UIsoAspect(const occ_Prs3d_Drawer* self)
+{
+  try
+  {
+    const occ::handle<Prs3d_IsoAspect>& occjfx_h = reinterpret_cast<const Prs3d_Drawer*>(self)->UIsoAspect();
+    Prs3d_IsoAspect* occjfx_p = occjfx_h.get();
+    if (occjfx_p != nullptr)
+    {
+      occjfx_p->IncrementRefCounter();
+    }
+    return reinterpret_cast<occ_Prs3d_IsoAspect*>(occjfx_p);
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return {};
+}
+
+OCCJFX_API void occ_Prs3d_Drawer__SetUIsoAspect(occ_Prs3d_Drawer* self, occ_Prs3d_IsoAspect* theAspect)
+{
+  try
+  {
+    reinterpret_cast<Prs3d_Drawer*>(self)->SetUIsoAspect(occ::handle<Prs3d_IsoAspect>(reinterpret_cast<Prs3d_IsoAspect*>(theAspect)));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+}
+
 OCCJFX_API bool occ_Prs3d_Drawer__HasOwnUIsoAspect(const occ_Prs3d_Drawer* self)
 {
   try
@@ -676,6 +708,37 @@ OCCJFX_API bool occ_Prs3d_Drawer__HasOwnUIsoAspect(const occ_Prs3d_Drawer* self)
     occjfx::handle_exception();
   }
   return {};
+}
+
+OCCJFX_API occ_Prs3d_IsoAspect* occ_Prs3d_Drawer__VIsoAspect(const occ_Prs3d_Drawer* self)
+{
+  try
+  {
+    const occ::handle<Prs3d_IsoAspect>& occjfx_h = reinterpret_cast<const Prs3d_Drawer*>(self)->VIsoAspect();
+    Prs3d_IsoAspect* occjfx_p = occjfx_h.get();
+    if (occjfx_p != nullptr)
+    {
+      occjfx_p->IncrementRefCounter();
+    }
+    return reinterpret_cast<occ_Prs3d_IsoAspect*>(occjfx_p);
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return {};
+}
+
+OCCJFX_API void occ_Prs3d_Drawer__SetVIsoAspect(occ_Prs3d_Drawer* self, occ_Prs3d_IsoAspect* theAspect)
+{
+  try
+  {
+    reinterpret_cast<Prs3d_Drawer*>(self)->SetVIsoAspect(occ::handle<Prs3d_IsoAspect>(reinterpret_cast<Prs3d_IsoAspect*>(theAspect)));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
 }
 
 OCCJFX_API bool occ_Prs3d_Drawer__HasOwnVIsoAspect(const occ_Prs3d_Drawer* self)
@@ -3910,6 +3973,92 @@ OCCJFX_API char* occ_Prs3d_DimensionAspect__ValueStringFormat(const occ_Prs3d_Di
   try
   {
     return occjfx::dup_string((reinterpret_cast<const Prs3d_DimensionAspect*>(self)->ValueStringFormat()).ToCString());
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return {};
+}
+
+// ==== Prs3d_IsoAspect ==========================================================================
+
+OCCJFX_API occ_Prs3d_IsoAspect* occ_Prs3d_IsoAspect__new(const occ_Quantity_Color* theColor, int32_t theType, double theWidth, int32_t theNumber)
+{
+  try
+  {
+    Prs3d_IsoAspect* occjfx_obj = new Prs3d_IsoAspect(*reinterpret_cast<const Quantity_Color*>(theColor), static_cast<Aspect_TypeOfLine>(theType), static_cast<double>(theWidth), static_cast<int>(theNumber));
+    occjfx_obj->IncrementRefCounter();
+    return reinterpret_cast<occ_Prs3d_IsoAspect*>(occjfx_obj);
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return nullptr;
+}
+
+OCCJFX_API void occ_Prs3d_IsoAspect__delete(occ_Prs3d_IsoAspect* self)
+{
+  if (self == nullptr)
+  {
+    return;
+  }
+  try
+  {
+    Prs3d_IsoAspect* occjfx_obj = reinterpret_cast<Prs3d_IsoAspect*>(self);
+    if (occjfx_obj->DecrementRefCounter() == 0)
+    {
+      occjfx_obj->Delete();
+    }
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+}
+
+OCCJFX_API occ_Prs3d_IsoAspect* occ_Prs3d_IsoAspect__downcast(const occ_Standard_Transient* obj)
+{
+  Standard_Transient* occjfx_t = const_cast<Standard_Transient*>(reinterpret_cast<const Standard_Transient*>(obj));
+  Prs3d_IsoAspect* occjfx_p = dynamic_cast<Prs3d_IsoAspect*>(occjfx_t);
+  if (occjfx_p != nullptr)
+  {
+    occjfx_p->IncrementRefCounter();
+  }
+  return reinterpret_cast<occ_Prs3d_IsoAspect*>(occjfx_p);
+}
+
+OCCJFX_API const char* occ_Prs3d_IsoAspect__get_type_name(void)
+{
+  try
+  {
+    return Prs3d_IsoAspect::get_type_name();
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return {};
+}
+
+OCCJFX_API void occ_Prs3d_IsoAspect__SetNumber(occ_Prs3d_IsoAspect* self, int32_t theNumber)
+{
+  try
+  {
+    reinterpret_cast<Prs3d_IsoAspect*>(self)->SetNumber(static_cast<int>(theNumber));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+}
+
+OCCJFX_API int32_t occ_Prs3d_IsoAspect__Number(const occ_Prs3d_IsoAspect* self)
+{
+  try
+  {
+    return static_cast<int32_t>(reinterpret_cast<const Prs3d_IsoAspect*>(self)->Number());
   }
   catch (...)
   {

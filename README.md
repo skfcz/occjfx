@@ -237,6 +237,8 @@ and styles are created in Java and handed to the viewer:
 | `AIS_TextLabel`, `AIS_Point`, `AIS_Line`, `AIS_Axis`, `AIS_Plane`, `AIS_Trihedron`, `AIS_Shape`, `AIS_ColoredShape` | annotations, helpers, per sub-shape colors |
 | `PrsDim_LengthDimension`, `PrsDim_AngleDimension`, `PrsDim_RadiusDimension`, `PrsDim_DiameterDimension` | dimensions with arrows and values |
 | `Prs3d_Drawer`, `Prs3d_LineAspect`, `Prs3d_TextAspect`, `Prs3d_PointAspect`, `Prs3d_ArrowAspect`, `Prs3d_ShadingAspect`, `Prs3d_DimensionAspect`, `Prs3d_DatumAspect` | colors, line types and widths, fonts |
+| `Prs3d_IsoAspect` | isolines in wireframe (e.g. none: `setUIsoAspect(new Prs3d_IsoAspect(..., 0))`) |
+| `BRepOffsetAPI_MakePipeShell` and the enums it uses | sweeps with orientation control (auxiliary spine, binormal, ...) |
 | `gp_Elips`, `Geom_Ellipse`, `GC_MakeEllipse`, `GC_MakeArcOfEllipse` | ellipses and elliptic arcs |
 | `Graphic3d_MaterialAspect` | materials (e.g. no specular reflection: `AIS_Shape.setMaterial`) |
 | `Geom_CartesianPoint`, `Geom_Axis1Placement`, `Geom_Axis2Placement` and the enums they use | arguments of the above |
@@ -271,8 +273,12 @@ view.redisplay(shapeId);                              // after every change of a
   across the X axis with their own material and hover highlight, reported to Java through
   `OcctView.setOnHover` / `hoveredPointProperty`).
 * Demo: `GeometryLauncher` — curves (line, 60° arc, ellipse, NURBS, a closed wire combining
-  them) and surfaces (plane, part of a sphere, cylinder, NURBS) built from Java in
-  `CurveExamples` / `SurfaceExamples`; the driving points (`AIS_Point`, `AIS_TextLabel`) and
+  them), surfaces (plane, part of a sphere, cylinder, NURBS) and extrusions of a closed or an
+  L-shaped section (straight `BRepPrimAPI_MakePrism`, along a NURBS curve `BRepOffsetAPI_MakePipe`,
+  twisted by 10° through orientation vectors `BRepOffsetAPI_MakePipeShell` with an auxiliary
+  spine) and boolean cuts on a surface (hole inside, notch at the border, no overlap logged as a
+  warning; `BRepAlgoAPI_Cut` / `BRepAlgoAPI_Section`, base and hole contours drawn thick) built
+  from Java in `CurveExamples` / `SurfaceExamples` / `ExtrusionExamples` / `BooleanExamples`; the driving points (`AIS_Point`, `AIS_TextLabel`) and
   construction lines can be switched on and off and are drawn in the topmost Z layer.
 * Selectable objects are picked as a whole (picks report their id). For sub-shape picking,
   attributes and shader highlighting, show shapes with `display(shape, color)` /

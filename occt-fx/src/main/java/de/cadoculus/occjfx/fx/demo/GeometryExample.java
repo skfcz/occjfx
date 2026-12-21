@@ -21,12 +21,19 @@ final class GeometryExample {
     record DrivingPoint(gp_Pnt point, String label) {
     }
 
+    /** A contour (edges or wires) drawn as a thick line in its own color. */
+    record Contour(TopoDS_Shape shape, Color color) {
+    }
+
     final String name;
     final Color color;
     final gp_Pnt labelAt;
     final List<TopoDS_Shape> shapes = new ArrayList<>();
     final List<DrivingPoint> points = new ArrayList<>();
     final List<TopoDS_Shape> construction = new ArrayList<>();
+    final List<Contour> contours = new ArrayList<>();
+    /** A problem found while building the example (null: none), shown below the view. */
+    String warning;
 
     GeometryExample(String name, Color color, gp_Pnt labelAt) {
         this.name = name;
@@ -36,6 +43,11 @@ final class GeometryExample {
 
     GeometryExample shape(TopoDS_Shape shape) {
         shapes.add(shape);
+        return this;
+    }
+
+    GeometryExample contour(TopoDS_Shape shape, Color color) {
+        contours.add(new Contour(shape, color));
         return this;
     }
 

@@ -24,9 +24,13 @@
 #include <TCollection_AsciiString.hxx>
 #include <TCollection_ExtendedString.hxx>
 #include <Approx_ParametrizationType.hxx>
+#include <BRepBuilderAPI_PipeError.hxx>
+#include <BRepBuilderAPI_TransitionMode.hxx>
 #include <BRepFill_ThruSectionErrorStatus.hxx>
+#include <BRepFill_TypeOfContact.hxx>
 #include <BRepOffsetAPI_MakeOffsetShape.hxx>
 #include <BRepOffsetAPI_MakePipe.hxx>
+#include <BRepOffsetAPI_MakePipeShell.hxx>
 #include <BRepOffsetAPI_MakeThickSolid.hxx>
 #include <BRepOffsetAPI_ThruSections.hxx>
 #include <BRepOffset_Mode.hxx>
@@ -36,6 +40,8 @@
 #include <TopoDS_Shape.hxx>
 #include <TopoDS_Vertex.hxx>
 #include <TopoDS_Wire.hxx>
+#include <gp_Ax2.hxx>
+#include <gp_Dir.hxx>
 
 extern "C" {
 
@@ -169,6 +175,443 @@ OCCJFX_API double occ_BRepOffsetAPI_MakePipe__ErrorOnSurface(const occ_BRepOffse
   try
   {
     return static_cast<double>(reinterpret_cast<const BRepOffsetAPI_MakePipe*>(self)->ErrorOnSurface());
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return {};
+}
+
+// ==== BRepOffsetAPI_MakePipeShell ==========================================================================
+
+OCCJFX_API occ_BRepOffsetAPI_MakePipeShell* occ_BRepOffsetAPI_MakePipeShell__new(const occ_TopoDS_Wire* Spine)
+{
+  try
+  {
+    BRepOffsetAPI_MakePipeShell* occjfx_obj = new BRepOffsetAPI_MakePipeShell(*reinterpret_cast<const TopoDS_Wire*>(Spine));
+    return reinterpret_cast<occ_BRepOffsetAPI_MakePipeShell*>(occjfx_obj);
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return nullptr;
+}
+
+OCCJFX_API void occ_BRepOffsetAPI_MakePipeShell__delete(occ_BRepOffsetAPI_MakePipeShell* self)
+{
+  if (self == nullptr)
+  {
+    return;
+  }
+  try
+  {
+    delete reinterpret_cast<BRepOffsetAPI_MakePipeShell*>(self);
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+}
+
+OCCJFX_API void occ_BRepOffsetAPI_MakePipeShell__SetMode(occ_BRepOffsetAPI_MakePipeShell* self)
+{
+  try
+  {
+    reinterpret_cast<BRepOffsetAPI_MakePipeShell*>(self)->SetMode();
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+}
+
+OCCJFX_API void occ_BRepOffsetAPI_MakePipeShell__SetMode_1(occ_BRepOffsetAPI_MakePipeShell* self, bool IsFrenet)
+{
+  try
+  {
+    reinterpret_cast<BRepOffsetAPI_MakePipeShell*>(self)->SetMode(static_cast<bool>(IsFrenet));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+}
+
+OCCJFX_API void occ_BRepOffsetAPI_MakePipeShell__SetDiscreteMode(occ_BRepOffsetAPI_MakePipeShell* self)
+{
+  try
+  {
+    reinterpret_cast<BRepOffsetAPI_MakePipeShell*>(self)->SetDiscreteMode();
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+}
+
+OCCJFX_API void occ_BRepOffsetAPI_MakePipeShell__SetMode_2(occ_BRepOffsetAPI_MakePipeShell* self, const occ_gp_Ax2* Axe)
+{
+  try
+  {
+    reinterpret_cast<BRepOffsetAPI_MakePipeShell*>(self)->SetMode(*reinterpret_cast<const gp_Ax2*>(Axe));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+}
+
+OCCJFX_API void occ_BRepOffsetAPI_MakePipeShell__SetMode_3(occ_BRepOffsetAPI_MakePipeShell* self, const occ_gp_Dir* BiNormal)
+{
+  try
+  {
+    reinterpret_cast<BRepOffsetAPI_MakePipeShell*>(self)->SetMode(*reinterpret_cast<const gp_Dir*>(BiNormal));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+}
+
+OCCJFX_API bool occ_BRepOffsetAPI_MakePipeShell__SetMode_4(occ_BRepOffsetAPI_MakePipeShell* self, const occ_TopoDS_Shape* SpineSupport)
+{
+  try
+  {
+    return static_cast<bool>(reinterpret_cast<BRepOffsetAPI_MakePipeShell*>(self)->SetMode(*reinterpret_cast<const TopoDS_Shape*>(SpineSupport)));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return {};
+}
+
+OCCJFX_API void occ_BRepOffsetAPI_MakePipeShell__SetMode_5(occ_BRepOffsetAPI_MakePipeShell* self, const occ_TopoDS_Wire* AuxiliarySpine, bool CurvilinearEquivalence)
+{
+  try
+  {
+    reinterpret_cast<BRepOffsetAPI_MakePipeShell*>(self)->SetMode(*reinterpret_cast<const TopoDS_Wire*>(AuxiliarySpine), static_cast<bool>(CurvilinearEquivalence));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+}
+
+OCCJFX_API void occ_BRepOffsetAPI_MakePipeShell__SetMode_6(occ_BRepOffsetAPI_MakePipeShell* self, const occ_TopoDS_Wire* AuxiliarySpine, bool CurvilinearEquivalence, int32_t KeepContact)
+{
+  try
+  {
+    reinterpret_cast<BRepOffsetAPI_MakePipeShell*>(self)->SetMode(*reinterpret_cast<const TopoDS_Wire*>(AuxiliarySpine), static_cast<bool>(CurvilinearEquivalence), static_cast<BRepFill_TypeOfContact>(KeepContact));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+}
+
+OCCJFX_API void occ_BRepOffsetAPI_MakePipeShell__Add(occ_BRepOffsetAPI_MakePipeShell* self, const occ_TopoDS_Shape* Profile)
+{
+  try
+  {
+    reinterpret_cast<BRepOffsetAPI_MakePipeShell*>(self)->Add(*reinterpret_cast<const TopoDS_Shape*>(Profile));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+}
+
+OCCJFX_API void occ_BRepOffsetAPI_MakePipeShell__Add_1(occ_BRepOffsetAPI_MakePipeShell* self, const occ_TopoDS_Shape* Profile, bool WithContact)
+{
+  try
+  {
+    reinterpret_cast<BRepOffsetAPI_MakePipeShell*>(self)->Add(*reinterpret_cast<const TopoDS_Shape*>(Profile), static_cast<bool>(WithContact));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+}
+
+OCCJFX_API void occ_BRepOffsetAPI_MakePipeShell__Add_2(occ_BRepOffsetAPI_MakePipeShell* self, const occ_TopoDS_Shape* Profile, bool WithContact, bool WithCorrection)
+{
+  try
+  {
+    reinterpret_cast<BRepOffsetAPI_MakePipeShell*>(self)->Add(*reinterpret_cast<const TopoDS_Shape*>(Profile), static_cast<bool>(WithContact), static_cast<bool>(WithCorrection));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+}
+
+OCCJFX_API void occ_BRepOffsetAPI_MakePipeShell__Add_3(occ_BRepOffsetAPI_MakePipeShell* self, const occ_TopoDS_Shape* Profile, const occ_TopoDS_Vertex* Location)
+{
+  try
+  {
+    reinterpret_cast<BRepOffsetAPI_MakePipeShell*>(self)->Add(*reinterpret_cast<const TopoDS_Shape*>(Profile), *reinterpret_cast<const TopoDS_Vertex*>(Location));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+}
+
+OCCJFX_API void occ_BRepOffsetAPI_MakePipeShell__Add_4(occ_BRepOffsetAPI_MakePipeShell* self, const occ_TopoDS_Shape* Profile, const occ_TopoDS_Vertex* Location, bool WithContact)
+{
+  try
+  {
+    reinterpret_cast<BRepOffsetAPI_MakePipeShell*>(self)->Add(*reinterpret_cast<const TopoDS_Shape*>(Profile), *reinterpret_cast<const TopoDS_Vertex*>(Location), static_cast<bool>(WithContact));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+}
+
+OCCJFX_API void occ_BRepOffsetAPI_MakePipeShell__Add_5(occ_BRepOffsetAPI_MakePipeShell* self, const occ_TopoDS_Shape* Profile, const occ_TopoDS_Vertex* Location, bool WithContact, bool WithCorrection)
+{
+  try
+  {
+    reinterpret_cast<BRepOffsetAPI_MakePipeShell*>(self)->Add(*reinterpret_cast<const TopoDS_Shape*>(Profile), *reinterpret_cast<const TopoDS_Vertex*>(Location), static_cast<bool>(WithContact), static_cast<bool>(WithCorrection));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+}
+
+OCCJFX_API bool occ_BRepOffsetAPI_MakePipeShell__IsReady(const occ_BRepOffsetAPI_MakePipeShell* self)
+{
+  try
+  {
+    return static_cast<bool>(reinterpret_cast<const BRepOffsetAPI_MakePipeShell*>(self)->IsReady());
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return {};
+}
+
+OCCJFX_API int32_t occ_BRepOffsetAPI_MakePipeShell__GetStatus(const occ_BRepOffsetAPI_MakePipeShell* self)
+{
+  try
+  {
+    return static_cast<int32_t>(reinterpret_cast<const BRepOffsetAPI_MakePipeShell*>(self)->GetStatus());
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return {};
+}
+
+OCCJFX_API void occ_BRepOffsetAPI_MakePipeShell__SetTolerance(occ_BRepOffsetAPI_MakePipeShell* self)
+{
+  try
+  {
+    reinterpret_cast<BRepOffsetAPI_MakePipeShell*>(self)->SetTolerance();
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+}
+
+OCCJFX_API void occ_BRepOffsetAPI_MakePipeShell__SetTolerance_1(occ_BRepOffsetAPI_MakePipeShell* self, double Tol3d)
+{
+  try
+  {
+    reinterpret_cast<BRepOffsetAPI_MakePipeShell*>(self)->SetTolerance(static_cast<double>(Tol3d));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+}
+
+OCCJFX_API void occ_BRepOffsetAPI_MakePipeShell__SetTolerance_2(occ_BRepOffsetAPI_MakePipeShell* self, double Tol3d, double BoundTol)
+{
+  try
+  {
+    reinterpret_cast<BRepOffsetAPI_MakePipeShell*>(self)->SetTolerance(static_cast<double>(Tol3d), static_cast<double>(BoundTol));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+}
+
+OCCJFX_API void occ_BRepOffsetAPI_MakePipeShell__SetTolerance_3(occ_BRepOffsetAPI_MakePipeShell* self, double Tol3d, double BoundTol, double TolAngular)
+{
+  try
+  {
+    reinterpret_cast<BRepOffsetAPI_MakePipeShell*>(self)->SetTolerance(static_cast<double>(Tol3d), static_cast<double>(BoundTol), static_cast<double>(TolAngular));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+}
+
+OCCJFX_API void occ_BRepOffsetAPI_MakePipeShell__SetMaxDegree(occ_BRepOffsetAPI_MakePipeShell* self, int32_t NewMaxDegree)
+{
+  try
+  {
+    reinterpret_cast<BRepOffsetAPI_MakePipeShell*>(self)->SetMaxDegree(static_cast<int>(NewMaxDegree));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+}
+
+OCCJFX_API void occ_BRepOffsetAPI_MakePipeShell__SetMaxSegments(occ_BRepOffsetAPI_MakePipeShell* self, int32_t NewMaxSegments)
+{
+  try
+  {
+    reinterpret_cast<BRepOffsetAPI_MakePipeShell*>(self)->SetMaxSegments(static_cast<int>(NewMaxSegments));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+}
+
+OCCJFX_API void occ_BRepOffsetAPI_MakePipeShell__SetForceApproxC1(occ_BRepOffsetAPI_MakePipeShell* self, bool ForceApproxC1)
+{
+  try
+  {
+    reinterpret_cast<BRepOffsetAPI_MakePipeShell*>(self)->SetForceApproxC1(static_cast<bool>(ForceApproxC1));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+}
+
+OCCJFX_API void occ_BRepOffsetAPI_MakePipeShell__SetTransitionMode(occ_BRepOffsetAPI_MakePipeShell* self)
+{
+  try
+  {
+    reinterpret_cast<BRepOffsetAPI_MakePipeShell*>(self)->SetTransitionMode();
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+}
+
+OCCJFX_API void occ_BRepOffsetAPI_MakePipeShell__SetTransitionMode_1(occ_BRepOffsetAPI_MakePipeShell* self, int32_t Mode)
+{
+  try
+  {
+    reinterpret_cast<BRepOffsetAPI_MakePipeShell*>(self)->SetTransitionMode(static_cast<BRepBuilderAPI_TransitionMode>(Mode));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+}
+
+OCCJFX_API void occ_BRepOffsetAPI_MakePipeShell__Build(occ_BRepOffsetAPI_MakePipeShell* self)
+{
+  try
+  {
+    reinterpret_cast<BRepOffsetAPI_MakePipeShell*>(self)->Build();
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+}
+
+OCCJFX_API bool occ_BRepOffsetAPI_MakePipeShell__MakeSolid(occ_BRepOffsetAPI_MakePipeShell* self)
+{
+  try
+  {
+    return static_cast<bool>(reinterpret_cast<BRepOffsetAPI_MakePipeShell*>(self)->MakeSolid());
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return {};
+}
+
+OCCJFX_API occ_TopoDS_Shape* occ_BRepOffsetAPI_MakePipeShell__FirstShape(occ_BRepOffsetAPI_MakePipeShell* self)
+{
+  try
+  {
+    return reinterpret_cast<occ_TopoDS_Shape*>(new TopoDS_Shape(reinterpret_cast<BRepOffsetAPI_MakePipeShell*>(self)->FirstShape()));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return {};
+}
+
+OCCJFX_API occ_TopoDS_Shape* occ_BRepOffsetAPI_MakePipeShell__LastShape(occ_BRepOffsetAPI_MakePipeShell* self)
+{
+  try
+  {
+    return reinterpret_cast<occ_TopoDS_Shape*>(new TopoDS_Shape(reinterpret_cast<BRepOffsetAPI_MakePipeShell*>(self)->LastShape()));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return {};
+}
+
+OCCJFX_API double occ_BRepOffsetAPI_MakePipeShell__ErrorOnSurface(const occ_BRepOffsetAPI_MakePipeShell* self)
+{
+  try
+  {
+    return static_cast<double>(reinterpret_cast<const BRepOffsetAPI_MakePipeShell*>(self)->ErrorOnSurface());
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return {};
+}
+
+OCCJFX_API void occ_BRepOffsetAPI_MakePipeShell__SetIsBuildHistory(occ_BRepOffsetAPI_MakePipeShell* self, bool theIsBuildHistory)
+{
+  try
+  {
+    reinterpret_cast<BRepOffsetAPI_MakePipeShell*>(self)->SetIsBuildHistory(static_cast<bool>(theIsBuildHistory));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+}
+
+OCCJFX_API bool occ_BRepOffsetAPI_MakePipeShell__IsBuildHistory(const occ_BRepOffsetAPI_MakePipeShell* self)
+{
+  try
+  {
+    return static_cast<bool>(reinterpret_cast<const BRepOffsetAPI_MakePipeShell*>(self)->IsBuildHistory());
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return {};
+}
+
+OCCJFX_API occ_TopoDS_Wire* occ_BRepOffsetAPI_MakePipeShell__Spine(occ_BRepOffsetAPI_MakePipeShell* self)
+{
+  try
+  {
+    return reinterpret_cast<occ_TopoDS_Wire*>(new TopoDS_Wire(reinterpret_cast<BRepOffsetAPI_MakePipeShell*>(self)->Spine()));
   }
   catch (...)
   {

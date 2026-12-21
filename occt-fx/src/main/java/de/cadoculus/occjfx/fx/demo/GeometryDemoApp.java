@@ -12,6 +12,7 @@ import de.cadoculus.occjfx.occt.geom.Geom_CartesianPoint;
 import de.cadoculus.occjfx.occt.gp.gp_Pnt;
 import de.cadoculus.occjfx.occt.graphic3d.Graphic3d_HorizontalTextAlignment;
 import de.cadoculus.occjfx.occt.graphic3d.Graphic3d_VerticalTextAlignment;
+import de.cadoculus.occjfx.occt.prs3d.Prs3d_IsoAspect;
 import de.cadoculus.occjfx.occt.prs3d.Prs3d_LineAspect;
 import de.cadoculus.occjfx.occt.prs3d.Prs3d_PointAspect;
 import de.cadoculus.occjfx.occt.topods.TopoDS_Shape;
@@ -20,7 +21,9 @@ import javafx.application.Application;
 import javafx.application.Platform;
 import javafx.geometry.Point3D;
 import javafx.scene.Scene;
+import javafx.collections.FXCollections;
 import javafx.scene.control.CheckBox;
+import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.Separator;
 import javafx.scene.control.ToggleButton;
@@ -36,12 +39,14 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Demo: curves ({@link CurveExamples}) and surfaces ({@link SurfaceExamples}) created from Java.
+ * Demo: curves ({@link CurveExamples}), surfaces ({@link SurfaceExamples}), extrusions
+ * ({@link ExtrusionExamples}) and boolean operations on surfaces ({@link BooleanExamples})
+ * created from Java.
  * The tool bar switches between the two sets and shows or hides the driving points (start / end
  * points, centres, NURBS control points) and the construction lines (radii, axes, control
  * polygons and nets). Start with {@link GeometryLauncher}; {@code --snapshot=file.png} saves
- * screenshots of both sets with the driving points ({@code file-curves.png},
- * {@code file-surfaces.png}) and exits.
+ * screenshots of every set ({@code file-curves.png}, {@code file-surfaces.png},
+ * {@code file-extrusions.png}, {@code file-extrusions-l.png}, {@code file-booleans.png}) and exits.
  */
 public class GeometryDemoApp extends Application {
 
@@ -58,6 +63,10 @@ public class GeometryDemoApp extends Application {
     private OcctView view;
     private final ToggleButton curves = new ToggleButton("Curves");
     private final ToggleButton surfaces = new ToggleButton("Surfaces");
+    private final ToggleButton extrusions = new ToggleButton("Extrusions");
+    private final ToggleButton booleans = new ToggleButton("Booleans");
+    private final ComboBox<ExtrusionExamples.Profile> profile =
+            new ComboBox<>(FXCollections.observableArrayList(ExtrusionExamples.Profile.values()));
     private final CheckBox drivingPoints = new CheckBox("Driving points");
     private final CheckBox construction = new CheckBox("Construction lines");
     private final Label info = new Label();
@@ -74,8 +83,13 @@ public class GeometryDemoApp extends Application {
         ToggleGroup set = new ToggleGroup();
         curves.setToggleGroup(set);
         surfaces.setToggleGroup(set);
+        extrusions.setToggleGroup(set);
+        booleans.setToggleGroup(set);
+        profile.getSelectionModel().select(ExtrusionExamples.Profile.CLOSED);
+        profile.setOnAction(e -> showSet());
+        profile.disableProperty().bind(extrusions.selectedProperty().not());
         curves.setSelected(true);
-        // keep one of the two selected
+        // keep one of the sets selected
         set.selectedToggleProperty().addListener((o, old, now) -> {
             if (now == null) {
                 old.setSelected(true);
@@ -89,9 +103,10 @@ public class GeometryDemoApp extends Application {
         construction.setOnAction(e -> updateConstruction());
         info.setStyle("-fx-padding: 4 8 4 8;");
 
-        ToolBar tools = new ToolBar(curves, surfaces, new Separator(), drivingPoints, construction);
+        ToolBar tools = new ToolBar(curves, surfaces, extrusions, new Label("section"), profile, booleans,
+                new Separator(), drivingPoints, construction);
         stage.setScene(new Scene(new BorderPane(view, tools, null, info, null), 1100, 700));
-        stage.setTitle("occjfx - curves and surfaces from Java");
+        stage.setTitle("occjfx - curves, surfaces, extrusions and booleans from Java");
         stage.show();
 
         view.getViewer().setBackground(BACKGROUND, BACKGROUND, BACKGROUND, BACKGROUND, BACKGROUND, BACKGROUND);
@@ -103,13 +118,16 @@ public class GeometryDemoApp extends Application {
         }
     }
 
-    /** Shows the curve or the surface examples. */
+    /** Shows the curve, surface or extrusion examples. */
     private void showSet() {
         boolean showCurves = curves.isSelected();
         view.clear();
         pointIds.clear();
         constructionIds.clear();
-        examples = showCurves ? CurveExamples.all() : SurfaceExamples.all();
+        examples = showCurves ? CurveExamples.all()
+                : surfaces.isSelected() ? SurfaceExamples.all()
+                : booleans.isSelected() ? BooleanExamples.all()
+                : ExtrusionExamples.all(profile.getValue());
         for (GeometryExample ex : examples) {
             for (TopoDS_Shape shape : ex.shapes) {
                 if (showCurves) {
@@ -122,6 +140,15 @@ public class GeometryDemoApp extends Application {
                     view.display(shape, ex.color);
                 }
             }
+            for (GeometryExample.Contour contour : ex.contours) {
+                // contours: 3 pixels wide, on top of the surface they lie on
+                int id = view.getViewer().display(contour.shape(), contour.color().getRed(),
+                        contour.color().getGreen(), contour.color().getBlue(), 0, OcctViewer.DisplayMode.WIREFRAME);
+                AIS_Shape shape = AIS_Shape.downcast(view.object(id));
+                shape.setWidth(3);
+                shape.setZLayer(TOPMOST_LAYER);
+                view.redisplay(id);
+            }
             view.displayText(new Point3D(ex.labelAt.x(), ex.labelAt.y(), ex.labelAt.z()), ex.name, LABEL_COLOR, 14,
                     OcctViewer.HAlign.CENTER, OcctViewer.VAlign.TOP);
         }
@@ -129,9 +156,18 @@ public class GeometryDemoApp extends Application {
         updatePoints();
         updateConstruction();
         view.fitAll();
+        List<String> warnings = examples.stream().map(ex -> ex.warning).filter(w -> w != null).toList();
+        info.setTextFill(warnings.isEmpty() ? Color.BLACK : Color.web("#b02020"));
+        if (!warnings.isEmpty()) {
+            info.setText("Warning: " + String.join("; ", warnings));
+            return;
+        }
         info.setText(showCurves
                 ? "Curves: line, 60° circular arc, ellipse, NURBS (degree 3, rational) and a closed wire combining them"
-                : "Surfaces: plane, part of a sphere, cylinder, NURBS (4 x 4 control points, degree 3 x 3)");
+                : surfaces.isSelected()
+                ? "Surfaces: plane, part of a sphere, cylinder, NURBS (4 x 4 control points, degree 3 x 3)"
+                : "Extrusions of the " + profile.getValue() + ": along a straight line, along a NURBS curve, and along"
+                + " the NURBS curve oriented by one vector per control point (twisted by 10°)");
     }
 
     /** Driving points as AIS_Point markers and AIS_TextLabel labels (objects of the binding), always on top. */
@@ -181,24 +217,46 @@ public class GeometryDemoApp extends Application {
             view.attach(shape);
             shape.setDisplayMode(0); // wireframe
             shape.setZLayer(TOPMOST_LAYER);
-            shape.attributes().setWireAspect(new Prs3d_LineAspect(AxesAnnotations.qcolor(CONSTRUCTION_COLOR),
-                    Aspect_TypeOfLine.Aspect_TOL_DASH, 1));
+            // loose edges use the wire aspect, edges of faces (e.g. a boolean tool) the boundary aspects
+            Prs3d_LineAspect dashed = new Prs3d_LineAspect(AxesAnnotations.qcolor(CONSTRUCTION_COLOR),
+                    Aspect_TypeOfLine.Aspect_TOL_DASH, 1);
+            shape.attributes().setWireAspect(dashed);
+            shape.attributes().setFreeBoundaryAspect(dashed);
+            shape.attributes().setUnFreeBoundaryAspect(dashed);
+            // no isolines (by default one u and one v line on curved faces in wireframe)
+            Prs3d_IsoAspect noIsolines = new Prs3d_IsoAspect(AxesAnnotations.qcolor(CONSTRUCTION_COLOR),
+                    Aspect_TypeOfLine.Aspect_TOL_DASH, 1, 0);
+            shape.attributes().setUIsoAspect(noIsolines);
+            shape.attributes().setVIsoAspect(noIsolines);
             constructionIds.add(view.display(shape, false));
         }
     }
 
+    /** Screenshots of every set (extrusions with both sections), then exit. */
     private void snapshots(Stage stage, String file) {
-        PauseTransition first = new PauseTransition(Duration.seconds(1.5));
-        first.setOnFinished(e -> {
-            OcctDemoApp.saveSnapshot(stage.getScene().snapshot(null), new File(file.replace(".png", "-curves.png")));
-            surfaces.setSelected(true);
-            PauseTransition second = new PauseTransition(Duration.seconds(1));
-            second.setOnFinished(e2 -> {
-                OcctDemoApp.saveSnapshot(stage.getScene().snapshot(null), new File(file.replace(".png", "-surfaces.png")));
-                Platform.exit();
-            });
-            second.play();
+        List<Runnable> steps = List.of(
+                () -> {
+                },
+                () -> surfaces.setSelected(true),
+                () -> extrusions.setSelected(true),
+                () -> profile.getSelectionModel().select(ExtrusionExamples.Profile.L_SHAPE),
+                () -> booleans.setSelected(true));
+        List<String> names = List.of("curves", "surfaces", "extrusions", "extrusions-l", "booleans");
+        snapshotStep(stage, file, steps, names, 0);
+    }
+
+    private void snapshotStep(Stage stage, String file, List<Runnable> steps, List<String> names, int i) {
+        if (i == steps.size()) {
+            Platform.exit();
+            return;
+        }
+        steps.get(i).run();
+        PauseTransition pause = new PauseTransition(Duration.seconds(i == 0 ? 1.5 : 1));
+        pause.setOnFinished(e -> {
+            OcctDemoApp.saveSnapshot(stage.getScene().snapshot(null),
+                    new File(file.replace(".png", "-" + names.get(i) + ".png")));
+            snapshotStep(stage, file, steps, names, i + 1);
         });
-        first.play();
+        pause.play();
     }
 }

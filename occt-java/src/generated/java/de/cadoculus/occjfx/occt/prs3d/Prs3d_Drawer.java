@@ -91,7 +91,11 @@ public class Prs3d_Drawer extends Graphic3d_PresentationAttributes {
         static final MethodHandle m_IsAutoTriangulation = Native.fn("occ_Prs3d_Drawer__IsAutoTriangulation", FunctionDescriptor.of(JAVA_BOOLEAN, ADDRESS));
         static final MethodHandle m_HasOwnIsAutoTriangulation = Native.fn("occ_Prs3d_Drawer__HasOwnIsAutoTriangulation", FunctionDescriptor.of(JAVA_BOOLEAN, ADDRESS));
         static final MethodHandle m_UnsetOwnIsAutoTriangulation = Native.fn("occ_Prs3d_Drawer__UnsetOwnIsAutoTriangulation", FunctionDescriptor.ofVoid(ADDRESS));
+        static final MethodHandle m_UIsoAspect = Native.fn("occ_Prs3d_Drawer__UIsoAspect", FunctionDescriptor.of(ADDRESS, ADDRESS));
+        static final MethodHandle m_SetUIsoAspect = Native.fn("occ_Prs3d_Drawer__SetUIsoAspect", FunctionDescriptor.ofVoid(ADDRESS, ADDRESS));
         static final MethodHandle m_HasOwnUIsoAspect = Native.fn("occ_Prs3d_Drawer__HasOwnUIsoAspect", FunctionDescriptor.of(JAVA_BOOLEAN, ADDRESS));
+        static final MethodHandle m_VIsoAspect = Native.fn("occ_Prs3d_Drawer__VIsoAspect", FunctionDescriptor.of(ADDRESS, ADDRESS));
+        static final MethodHandle m_SetVIsoAspect = Native.fn("occ_Prs3d_Drawer__SetVIsoAspect", FunctionDescriptor.ofVoid(ADDRESS, ADDRESS));
         static final MethodHandle m_HasOwnVIsoAspect = Native.fn("occ_Prs3d_Drawer__HasOwnVIsoAspect", FunctionDescriptor.of(JAVA_BOOLEAN, ADDRESS));
         static final MethodHandle m_WireAspect = Native.fn("occ_Prs3d_Drawer__WireAspect", FunctionDescriptor.of(ADDRESS, ADDRESS));
         static final MethodHandle m_SetWireAspect = Native.fn("occ_Prs3d_Drawer__SetWireAspect", FunctionDescriptor.ofVoid(ADDRESS, ADDRESS));
@@ -955,6 +959,38 @@ public class Prs3d_Drawer extends Graphic3d_PresentationAttributes {
     }
 
     /**
+     * Defines own attributes for drawing an U isoparametric curve of a face,
+     * settings from linked Drawer or NULL if neither was set.
+     * These attributes are used by the following algorithms:
+     * Prs3d_WFDeflectionSurface
+     * Prs3d_WFDeflectionRestrictedFace
+     * <p>
+     * C++: {@code const occ::handle<Prs3d_IsoAspect> &amp; UIsoAspect() const}
+     */
+    public Prs3d_IsoAspect uIsoAspect() {
+        try {
+            MemorySegment r$ = (MemorySegment) Fn.m_UIsoAspect.invokeExact(address());
+            Native.check();
+            return Prs3d_IsoAspect.fromOwned(r$);
+        } catch (Throwable t$) {
+            throw Native.rethrow(t$);
+        }
+    }
+
+    /**
+     * <p>
+     * C++: {@code void SetUIsoAspect(const occ::handle<Prs3d_IsoAspect> &amp; theAspect)}
+     */
+    public void setUIsoAspect(Prs3d_IsoAspect theAspect) {
+        try {
+            Fn.m_SetUIsoAspect.invokeExact(address(), Native.ptr(theAspect));
+            Native.check();
+        } catch (Throwable t$) {
+            throw Native.rethrow(t$);
+        }
+    }
+
+    /**
      * Returns true if the drawer has its own attribute for
      * UIso aspect that overrides the one in the link.
      * <p>
@@ -965,6 +1001,39 @@ public class Prs3d_Drawer extends Graphic3d_PresentationAttributes {
             boolean r$ = (boolean) Fn.m_HasOwnUIsoAspect.invokeExact(address());
             Native.check();
             return r$;
+        } catch (Throwable t$) {
+            throw Native.rethrow(t$);
+        }
+    }
+
+    /**
+     * Defines own attributes for drawing an V isoparametric curve of a face,
+     * settings from linked Drawer or NULL if neither was set.
+     * These attributes are used by the following algorithms:
+     * Prs3d_WFDeflectionSurface
+     * Prs3d_WFDeflectionRestrictedFace
+     * <p>
+     * C++: {@code const occ::handle<Prs3d_IsoAspect> &amp; VIsoAspect() const}
+     */
+    public Prs3d_IsoAspect vIsoAspect() {
+        try {
+            MemorySegment r$ = (MemorySegment) Fn.m_VIsoAspect.invokeExact(address());
+            Native.check();
+            return Prs3d_IsoAspect.fromOwned(r$);
+        } catch (Throwable t$) {
+            throw Native.rethrow(t$);
+        }
+    }
+
+    /**
+     * Sets the appearance of V isoparameters - theAspect.
+     * <p>
+     * C++: {@code void SetVIsoAspect(const occ::handle<Prs3d_IsoAspect> &amp; theAspect)}
+     */
+    public void setVIsoAspect(Prs3d_IsoAspect theAspect) {
+        try {
+            Fn.m_SetVIsoAspect.invokeExact(address(), Native.ptr(theAspect));
+            Native.check();
         } catch (Throwable t$) {
             throw Native.rethrow(t$);
         }

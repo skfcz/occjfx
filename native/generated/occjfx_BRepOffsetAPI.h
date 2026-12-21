@@ -98,6 +98,380 @@ OCCJFX_API occ_TopoDS_Shape* occ_BRepOffsetAPI_MakePipe__Generated(occ_BRepOffse
 OCCJFX_API double occ_BRepOffsetAPI_MakePipe__ErrorOnSurface(const occ_BRepOffsetAPI_MakePipe* self);
 
 /* ======================================================================================== */
+/* BRepOffsetAPI_MakePipeShell : BRepPrimAPI_MakeSweep */
+/* ======================================================================================== */
+/**
+ * Constructs the shell-generating framework defined by the wire Spine.
+ * Sets an sweep's mode
+ * If no mode are set, the mode use in MakePipe is used
+ * C++: BRepOffsetAPI_MakePipeShell(const TopoDS_Wire & Spine)
+ */
+OCCJFX_API occ_BRepOffsetAPI_MakePipeShell* occ_BRepOffsetAPI_MakePipeShell__new(const occ_TopoDS_Wire* Spine);
+/** Deletes a BRepOffsetAPI_MakePipeShell (NULL is ignored). */
+OCCJFX_API void occ_BRepOffsetAPI_MakePipeShell__delete(occ_BRepOffsetAPI_MakePipeShell* self);
+/**
+ * Sets a Frenet or a CorrectedFrenet trihedron
+ * to perform the sweeping
+ * If IsFrenet is false, a corrected Frenet trihedron is used.
+ * C++: void SetMode(const bool IsFrenet = ...)
+ */
+OCCJFX_API void occ_BRepOffsetAPI_MakePipeShell__SetMode(occ_BRepOffsetAPI_MakePipeShell* self);
+/**
+ * Sets a Frenet or a CorrectedFrenet trihedron
+ * to perform the sweeping
+ * If IsFrenet is false, a corrected Frenet trihedron is used.
+ * C++: void SetMode(const bool IsFrenet = ...)
+ */
+OCCJFX_API void occ_BRepOffsetAPI_MakePipeShell__SetMode_1(occ_BRepOffsetAPI_MakePipeShell* self, bool IsFrenet);
+/**
+ * Sets a Discrete trihedron
+ * to perform the sweeping
+ * C++: void SetDiscreteMode()
+ */
+OCCJFX_API void occ_BRepOffsetAPI_MakePipeShell__SetDiscreteMode(occ_BRepOffsetAPI_MakePipeShell* self);
+/**
+ * Sets a fixed trihedron to perform the sweeping
+ * all sections will be parallel.
+ * C++: void SetMode(const gp_Ax2 & Axe)
+ */
+OCCJFX_API void occ_BRepOffsetAPI_MakePipeShell__SetMode_2(occ_BRepOffsetAPI_MakePipeShell* self, const occ_gp_Ax2* Axe);
+/**
+ * Sets a fixed BiNormal direction to perform the
+ * sweeping. Angular relations between the
+ * section(s) and <BiNormal> will be constant
+ * C++: void SetMode(const gp_Dir & BiNormal)
+ */
+OCCJFX_API void occ_BRepOffsetAPI_MakePipeShell__SetMode_3(occ_BRepOffsetAPI_MakePipeShell* self, const occ_gp_Dir* BiNormal);
+/**
+ * Sets support to the spine to define the BiNormal of
+ * the trihedron, like the normal to the surfaces.
+ * Warning: To be effective, Each edge of the <spine> must
+ * have a representation on one face of<SpineSupport>
+ * C++: bool SetMode(const TopoDS_Shape & SpineSupport)
+ */
+OCCJFX_API bool occ_BRepOffsetAPI_MakePipeShell__SetMode_4(occ_BRepOffsetAPI_MakePipeShell* self, const occ_TopoDS_Shape* SpineSupport);
+/**
+ * Sets an auxiliary spine to define the Normal
+ * For each Point of the Spine P, an Point Q is evaluated
+ * on <AuxiliarySpine>
+ * If <CurvilinearEquivalence>
+ * Q split <AuxiliarySpine> with the same length ratio
+ * than P split <Spline>.
+ * Else the plan define by P and the tangent to the <Spine>
+ * intersect <AuxiliarySpine> in Q.
+ * If <KeepContact> equals BRepFill_NoContact: The Normal is defined
+ * by the vector PQ.
+ * If <KeepContact> equals BRepFill_Contact: The Normal is defined to
+ * achieve that the sweeped section is in contact to the
+ * auxiliarySpine. The width of section is constant all along the path.
+ * In other words, the auxiliary spine lies on the swept surface,
+ * but not necessarily is a boundary of this surface. However,
+ * the auxiliary spine has to be close enough to the main spine
+ * to provide intersection with any section all along the path.
+ * If <KeepContact> equals BRepFill_ContactOnBorder: The auxiliary spine
+ * becomes a boundary of the swept surface and the width of section varies
+ * along the path.
+ * Give section to sweep.
+ * Possibilities are:
+ * - Give one or several section
+ * - Give one profile and an homotetic law.
+ * - Automatic compute of correspondence between spine, and section
+ * on the sweeped shape
+ * - correspondence between spine, and section on the sweeped shape
+ * defined by a vertex of the spine
+ * C++: void SetMode(const TopoDS_Wire & AuxiliarySpine, const bool CurvilinearEquivalence, const BRepFill_TypeOfContact KeepContact = ...)
+ */
+OCCJFX_API void occ_BRepOffsetAPI_MakePipeShell__SetMode_5(occ_BRepOffsetAPI_MakePipeShell* self, const occ_TopoDS_Wire* AuxiliarySpine, bool CurvilinearEquivalence);
+/**
+ * Sets an auxiliary spine to define the Normal
+ * For each Point of the Spine P, an Point Q is evaluated
+ * on <AuxiliarySpine>
+ * If <CurvilinearEquivalence>
+ * Q split <AuxiliarySpine> with the same length ratio
+ * than P split <Spline>.
+ * Else the plan define by P and the tangent to the <Spine>
+ * intersect <AuxiliarySpine> in Q.
+ * If <KeepContact> equals BRepFill_NoContact: The Normal is defined
+ * by the vector PQ.
+ * If <KeepContact> equals BRepFill_Contact: The Normal is defined to
+ * achieve that the sweeped section is in contact to the
+ * auxiliarySpine. The width of section is constant all along the path.
+ * In other words, the auxiliary spine lies on the swept surface,
+ * but not necessarily is a boundary of this surface. However,
+ * the auxiliary spine has to be close enough to the main spine
+ * to provide intersection with any section all along the path.
+ * If <KeepContact> equals BRepFill_ContactOnBorder: The auxiliary spine
+ * becomes a boundary of the swept surface and the width of section varies
+ * along the path.
+ * Give section to sweep.
+ * Possibilities are:
+ * - Give one or several section
+ * - Give one profile and an homotetic law.
+ * - Automatic compute of correspondence between spine, and section
+ * on the sweeped shape
+ * - correspondence between spine, and section on the sweeped shape
+ * defined by a vertex of the spine
+ * C++: void SetMode(const TopoDS_Wire & AuxiliarySpine, const bool CurvilinearEquivalence, const BRepFill_TypeOfContact KeepContact = ...)
+ */
+OCCJFX_API void occ_BRepOffsetAPI_MakePipeShell__SetMode_6(occ_BRepOffsetAPI_MakePipeShell* self, const occ_TopoDS_Wire* AuxiliarySpine, bool CurvilinearEquivalence, int32_t KeepContact);
+/**
+ * Adds the section Profile to this framework. First and last
+ * sections may be punctual, so the shape Profile may be
+ * both wire and vertex. Correspondent point on spine is
+ * computed automatically.
+ * If WithContact is true, the section is translated to be in
+ * contact with the spine.
+ * If WithCorrection is true, the section is rotated to be
+ * orthogonal to the spine?s tangent in the correspondent
+ * point. This option has no sense if the section is punctual
+ * (Profile is of type TopoDS_Vertex).
+ * C++: void Add(const TopoDS_Shape & Profile, const bool WithContact = ..., const bool WithCorrection = ...)
+ */
+OCCJFX_API void occ_BRepOffsetAPI_MakePipeShell__Add(occ_BRepOffsetAPI_MakePipeShell* self, const occ_TopoDS_Shape* Profile);
+/**
+ * Adds the section Profile to this framework. First and last
+ * sections may be punctual, so the shape Profile may be
+ * both wire and vertex. Correspondent point on spine is
+ * computed automatically.
+ * If WithContact is true, the section is translated to be in
+ * contact with the spine.
+ * If WithCorrection is true, the section is rotated to be
+ * orthogonal to the spine?s tangent in the correspondent
+ * point. This option has no sense if the section is punctual
+ * (Profile is of type TopoDS_Vertex).
+ * C++: void Add(const TopoDS_Shape & Profile, const bool WithContact = ..., const bool WithCorrection = ...)
+ */
+OCCJFX_API void occ_BRepOffsetAPI_MakePipeShell__Add_1(occ_BRepOffsetAPI_MakePipeShell* self, const occ_TopoDS_Shape* Profile, bool WithContact);
+/**
+ * Adds the section Profile to this framework. First and last
+ * sections may be punctual, so the shape Profile may be
+ * both wire and vertex. Correspondent point on spine is
+ * computed automatically.
+ * If WithContact is true, the section is translated to be in
+ * contact with the spine.
+ * If WithCorrection is true, the section is rotated to be
+ * orthogonal to the spine?s tangent in the correspondent
+ * point. This option has no sense if the section is punctual
+ * (Profile is of type TopoDS_Vertex).
+ * C++: void Add(const TopoDS_Shape & Profile, const bool WithContact = ..., const bool WithCorrection = ...)
+ */
+OCCJFX_API void occ_BRepOffsetAPI_MakePipeShell__Add_2(occ_BRepOffsetAPI_MakePipeShell* self, const occ_TopoDS_Shape* Profile, bool WithContact, bool WithCorrection);
+/**
+ * Adds the section Profile to this framework.
+ * Correspondent point on the spine is given by Location.
+ * Warning:
+ * To be effective, it is not recommended to combine methods Add and SetLaw.
+ * C++: void Add(const TopoDS_Shape & Profile, const TopoDS_Vertex & Location, const bool WithContact = ..., const bool WithCorrection = ...)
+ */
+OCCJFX_API void occ_BRepOffsetAPI_MakePipeShell__Add_3(occ_BRepOffsetAPI_MakePipeShell* self, const occ_TopoDS_Shape* Profile, const occ_TopoDS_Vertex* Location);
+/**
+ * Adds the section Profile to this framework.
+ * Correspondent point on the spine is given by Location.
+ * Warning:
+ * To be effective, it is not recommended to combine methods Add and SetLaw.
+ * C++: void Add(const TopoDS_Shape & Profile, const TopoDS_Vertex & Location, const bool WithContact = ..., const bool WithCorrection = ...)
+ */
+OCCJFX_API void occ_BRepOffsetAPI_MakePipeShell__Add_4(occ_BRepOffsetAPI_MakePipeShell* self, const occ_TopoDS_Shape* Profile, const occ_TopoDS_Vertex* Location, bool WithContact);
+/**
+ * Adds the section Profile to this framework.
+ * Correspondent point on the spine is given by Location.
+ * Warning:
+ * To be effective, it is not recommended to combine methods Add and SetLaw.
+ * C++: void Add(const TopoDS_Shape & Profile, const TopoDS_Vertex & Location, const bool WithContact = ..., const bool WithCorrection = ...)
+ */
+OCCJFX_API void occ_BRepOffsetAPI_MakePipeShell__Add_5(occ_BRepOffsetAPI_MakePipeShell* self, const occ_TopoDS_Shape* Profile, const occ_TopoDS_Vertex* Location, bool WithContact, bool WithCorrection);
+/**
+ * Returns true if this tool object is ready to build the
+ * shape, i.e. has a definition for the wire section Profile.
+ * C++: bool IsReady() const
+ */
+OCCJFX_API bool occ_BRepOffsetAPI_MakePipeShell__IsReady(const occ_BRepOffsetAPI_MakePipeShell* self);
+/**
+ * Get a status, when Simulate or Build failed. It can be
+ * BRepBuilderAPI_PipeDone,
+ * BRepBuilderAPI_PipeNotDone,
+ * BRepBuilderAPI_PlaneNotIntersectGuide,
+ * BRepBuilderAPI_ImpossibleContact.
+ * C++: BRepBuilderAPI_PipeError GetStatus() const
+ */
+OCCJFX_API int32_t occ_BRepOffsetAPI_MakePipeShell__GetStatus(const occ_BRepOffsetAPI_MakePipeShell* self);
+/**
+ * Sets the following tolerance values
+ * - 3D tolerance Tol3d
+ * - boundary tolerance BoundTol
+ * - angular tolerance TolAngular.
+ * C++: void SetTolerance(const double Tol3d = ..., const double BoundTol = ..., const double TolAngular = ...)
+ */
+OCCJFX_API void occ_BRepOffsetAPI_MakePipeShell__SetTolerance(occ_BRepOffsetAPI_MakePipeShell* self);
+/**
+ * Sets the following tolerance values
+ * - 3D tolerance Tol3d
+ * - boundary tolerance BoundTol
+ * - angular tolerance TolAngular.
+ * C++: void SetTolerance(const double Tol3d = ..., const double BoundTol = ..., const double TolAngular = ...)
+ */
+OCCJFX_API void occ_BRepOffsetAPI_MakePipeShell__SetTolerance_1(occ_BRepOffsetAPI_MakePipeShell* self, double Tol3d);
+/**
+ * Sets the following tolerance values
+ * - 3D tolerance Tol3d
+ * - boundary tolerance BoundTol
+ * - angular tolerance TolAngular.
+ * C++: void SetTolerance(const double Tol3d = ..., const double BoundTol = ..., const double TolAngular = ...)
+ */
+OCCJFX_API void occ_BRepOffsetAPI_MakePipeShell__SetTolerance_2(occ_BRepOffsetAPI_MakePipeShell* self, double Tol3d, double BoundTol);
+/**
+ * Sets the following tolerance values
+ * - 3D tolerance Tol3d
+ * - boundary tolerance BoundTol
+ * - angular tolerance TolAngular.
+ * C++: void SetTolerance(const double Tol3d = ..., const double BoundTol = ..., const double TolAngular = ...)
+ */
+OCCJFX_API void occ_BRepOffsetAPI_MakePipeShell__SetTolerance_3(occ_BRepOffsetAPI_MakePipeShell* self, double Tol3d, double BoundTol, double TolAngular);
+/**
+ * Define the maximum V degree of resulting surface
+ * C++: void SetMaxDegree(const int NewMaxDegree)
+ */
+OCCJFX_API void occ_BRepOffsetAPI_MakePipeShell__SetMaxDegree(occ_BRepOffsetAPI_MakePipeShell* self, int32_t NewMaxDegree);
+/**
+ * Define the maximum number of spans in V-direction
+ * on resulting surface
+ * C++: void SetMaxSegments(const int NewMaxSegments)
+ */
+OCCJFX_API void occ_BRepOffsetAPI_MakePipeShell__SetMaxSegments(occ_BRepOffsetAPI_MakePipeShell* self, int32_t NewMaxSegments);
+/**
+ * Set the flag that indicates attempt to approximate
+ * a C1-continuous surface if a swept surface proved
+ * to be C0.
+ * C++: void SetForceApproxC1(const bool ForceApproxC1)
+ */
+OCCJFX_API void occ_BRepOffsetAPI_MakePipeShell__SetForceApproxC1(occ_BRepOffsetAPI_MakePipeShell* self, bool ForceApproxC1);
+/**
+ * Sets the transition mode to manage discontinuities on
+ * the swept shape caused by fractures on the spine. The
+ * transition mode can be BRepBuilderAPI_Transformed
+ * (default value), BRepBuilderAPI_RightCorner,
+ * BRepBuilderAPI_RoundCorner:
+ * -              RepBuilderAPI_Transformed:
+ * discontinuities are treated by
+ * modification of the sweeping mode. The
+ * pipe is "transformed" at the fractures of
+ * the spine. This mode assumes building a
+ * self-intersected shell.
+ * -              BRepBuilderAPI_RightCorner:
+ * discontinuities are treated like right
+ * corner. Two pieces of the pipe
+ * corresponding to two adjacent
+ * segments of the spine are extended
+ * and intersected at a fracture of the spine.
+ * -              BRepBuilderAPI_RoundCorner:
+ * discontinuities are treated like round
+ * corner. The corner is treated as rotation
+ * of the profile around an axis which
+ * passes through the point of the spine's
+ * fracture. This axis is based on cross
+ * product of directions tangent to the
+ * adjacent segments of the spine at their common point.
+ * Warnings
+ * The mode BRepBuilderAPI_RightCorner provides a
+ * valid result if intersection of two pieces of the pipe
+ * (corresponding to two adjacent segments of the spine)
+ * in the neighborhood of the spine?s fracture is
+ * connected and planar. This condition can be violated if
+ * the spine is non-linear in some neighborhood of the
+ * fracture or if the profile was set with a scaling law.
+ * The last mode, BRepBuilderAPI_RoundCorner, will
+ * assuredly provide a good result only if a profile was set
+ * with option WithCorrection = True, i.e. it is strictly
+ * orthogonal to the spine.
+ * C++: void SetTransitionMode(const BRepBuilderAPI_TransitionMode Mode = ...)
+ */
+OCCJFX_API void occ_BRepOffsetAPI_MakePipeShell__SetTransitionMode(occ_BRepOffsetAPI_MakePipeShell* self);
+/**
+ * Sets the transition mode to manage discontinuities on
+ * the swept shape caused by fractures on the spine. The
+ * transition mode can be BRepBuilderAPI_Transformed
+ * (default value), BRepBuilderAPI_RightCorner,
+ * BRepBuilderAPI_RoundCorner:
+ * -              RepBuilderAPI_Transformed:
+ * discontinuities are treated by
+ * modification of the sweeping mode. The
+ * pipe is "transformed" at the fractures of
+ * the spine. This mode assumes building a
+ * self-intersected shell.
+ * -              BRepBuilderAPI_RightCorner:
+ * discontinuities are treated like right
+ * corner. Two pieces of the pipe
+ * corresponding to two adjacent
+ * segments of the spine are extended
+ * and intersected at a fracture of the spine.
+ * -              BRepBuilderAPI_RoundCorner:
+ * discontinuities are treated like round
+ * corner. The corner is treated as rotation
+ * of the profile around an axis which
+ * passes through the point of the spine's
+ * fracture. This axis is based on cross
+ * product of directions tangent to the
+ * adjacent segments of the spine at their common point.
+ * Warnings
+ * The mode BRepBuilderAPI_RightCorner provides a
+ * valid result if intersection of two pieces of the pipe
+ * (corresponding to two adjacent segments of the spine)
+ * in the neighborhood of the spine?s fracture is
+ * connected and planar. This condition can be violated if
+ * the spine is non-linear in some neighborhood of the
+ * fracture or if the profile was set with a scaling law.
+ * The last mode, BRepBuilderAPI_RoundCorner, will
+ * assuredly provide a good result only if a profile was set
+ * with option WithCorrection = True, i.e. it is strictly
+ * orthogonal to the spine.
+ * C++: void SetTransitionMode(const BRepBuilderAPI_TransitionMode Mode = ...)
+ */
+OCCJFX_API void occ_BRepOffsetAPI_MakePipeShell__SetTransitionMode_1(occ_BRepOffsetAPI_MakePipeShell* self, int32_t Mode);
+/**
+ * Builds the resulting shape (redefined from MakeShape).
+ * C++: void Build(const Message_ProgressRange & theRange = ...)
+ */
+OCCJFX_API void occ_BRepOffsetAPI_MakePipeShell__Build(occ_BRepOffsetAPI_MakePipeShell* self);
+/**
+ * Transforms the sweeping Shell in Solid.
+ * If a propfile is not closed returns False
+ * C++: bool MakeSolid()
+ */
+OCCJFX_API bool occ_BRepOffsetAPI_MakePipeShell__MakeSolid(occ_BRepOffsetAPI_MakePipeShell* self);
+/**
+ * Returns the TopoDS Shape of the bottom of the sweep.
+ * C++: TopoDS_Shape FirstShape()
+ */
+OCCJFX_API occ_TopoDS_Shape* occ_BRepOffsetAPI_MakePipeShell__FirstShape(occ_BRepOffsetAPI_MakePipeShell* self);
+/**
+ * Returns the TopoDS Shape of the top of the sweep.
+ * C++: TopoDS_Shape LastShape()
+ */
+OCCJFX_API occ_TopoDS_Shape* occ_BRepOffsetAPI_MakePipeShell__LastShape(occ_BRepOffsetAPI_MakePipeShell* self);
+/**
+ * C++: double ErrorOnSurface() const
+ */
+OCCJFX_API double occ_BRepOffsetAPI_MakePipeShell__ErrorOnSurface(const occ_BRepOffsetAPI_MakePipeShell* self);
+/**
+ * Sets the build history flag.
+ * If set to True, the pipe shell will store the history of the sections
+ * and the spine, which can be used for further modifications or analysis.
+ * C++: void SetIsBuildHistory(const bool theIsBuildHistory)
+ */
+OCCJFX_API void occ_BRepOffsetAPI_MakePipeShell__SetIsBuildHistory(occ_BRepOffsetAPI_MakePipeShell* self, bool theIsBuildHistory);
+/**
+ * Returns the build history flag.
+ * If True, the pipe shell stores the history of the sections and the spine.
+ * C++: bool IsBuildHistory() const
+ */
+OCCJFX_API bool occ_BRepOffsetAPI_MakePipeShell__IsBuildHistory(const occ_BRepOffsetAPI_MakePipeShell* self);
+/**
+ * Returns the spine
+ * C++: const TopoDS_Wire & Spine()
+ */
+OCCJFX_API occ_TopoDS_Wire* occ_BRepOffsetAPI_MakePipeShell__Spine(occ_BRepOffsetAPI_MakePipeShell* self);
+
+/* ======================================================================================== */
 /* BRepOffsetAPI_MakeOffsetShape : BRepBuilderAPI_MakeShape */
 /* ======================================================================================== */
 /**

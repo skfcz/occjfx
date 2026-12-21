@@ -29,11 +29,11 @@ public final class OcctLibrary {
     /** Name of the native library ({@code liboccjfx.so} / {@code occjfx.dll}). */
     public static final String LIBRARY_NAME = "occjfx";
     /** Number of bound classes. */
-    public static final int CLASS_COUNT = 137;
+    public static final int CLASS_COUNT = 139;
     /** Number of bound enumerations. */
-    public static final int ENUM_COUNT = 60;
+    public static final int ENUM_COUNT = 63;
     /** Number of bound functions (constructors and methods). */
-    public static final int FUNCTION_COUNT = 2664;
+    public static final int FUNCTION_COUNT = 2706;
 
     private OcctLibrary() {
     }

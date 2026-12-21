@@ -302,11 +302,38 @@ OCCJFX_API bool occ_Prs3d_Drawer__HasOwnIsAutoTriangulation(const occ_Prs3d_Draw
  */
 OCCJFX_API void occ_Prs3d_Drawer__UnsetOwnIsAutoTriangulation(occ_Prs3d_Drawer* self);
 /**
+ * Defines own attributes for drawing an U isoparametric curve of a face,
+ * settings from linked Drawer or NULL if neither was set.
+ * These attributes are used by the following algorithms:
+ * Prs3d_WFDeflectionSurface
+ * Prs3d_WFDeflectionRestrictedFace
+ * C++: const occ::handle<Prs3d_IsoAspect> & UIsoAspect() const
+ */
+OCCJFX_API occ_Prs3d_IsoAspect* occ_Prs3d_Drawer__UIsoAspect(const occ_Prs3d_Drawer* self);
+/**
+ * C++: void SetUIsoAspect(const occ::handle<Prs3d_IsoAspect> & theAspect)
+ */
+OCCJFX_API void occ_Prs3d_Drawer__SetUIsoAspect(occ_Prs3d_Drawer* self, occ_Prs3d_IsoAspect* theAspect);
+/**
  * Returns true if the drawer has its own attribute for
  * UIso aspect that overrides the one in the link.
  * C++: bool HasOwnUIsoAspect() const
  */
 OCCJFX_API bool occ_Prs3d_Drawer__HasOwnUIsoAspect(const occ_Prs3d_Drawer* self);
+/**
+ * Defines own attributes for drawing an V isoparametric curve of a face,
+ * settings from linked Drawer or NULL if neither was set.
+ * These attributes are used by the following algorithms:
+ * Prs3d_WFDeflectionSurface
+ * Prs3d_WFDeflectionRestrictedFace
+ * C++: const occ::handle<Prs3d_IsoAspect> & VIsoAspect() const
+ */
+OCCJFX_API occ_Prs3d_IsoAspect* occ_Prs3d_Drawer__VIsoAspect(const occ_Prs3d_Drawer* self);
+/**
+ * Sets the appearance of V isoparameters - theAspect.
+ * C++: void SetVIsoAspect(const occ::handle<Prs3d_IsoAspect> & theAspect)
+ */
+OCCJFX_API void occ_Prs3d_Drawer__SetVIsoAspect(occ_Prs3d_Drawer* self, occ_Prs3d_IsoAspect* theAspect);
 /**
  * Returns true if the drawer has its own attribute for
  * VIso aspect that overrides the one in the link.
@@ -1616,6 +1643,40 @@ OCCJFX_API void occ_Prs3d_DimensionAspect__SetValueStringFormat(occ_Prs3d_Dimens
  * C++: const TCollection_AsciiString & ValueStringFormat() const
  */
 OCCJFX_API char* occ_Prs3d_DimensionAspect__ValueStringFormat(const occ_Prs3d_DimensionAspect* self);
+
+/* ======================================================================================== */
+/* Prs3d_IsoAspect : Prs3d_LineAspect */
+/* ======================================================================================== */
+/**
+ * Constructs a framework to define display attributes of isoparameters.
+ * These include:
+ * -   the color attribute aColor
+ * -   the type of line aType
+ * -   the width value aWidth
+ * -   aNumber, the number of isoparameters to be displayed.
+ * C++: Prs3d_IsoAspect(const Quantity_Color & theColor, const Aspect_TypeOfLine theType, const double theWidth, const int theNumber)
+ */
+OCCJFX_API occ_Prs3d_IsoAspect* occ_Prs3d_IsoAspect__new(const occ_Quantity_Color* theColor, int32_t theType, double theWidth, int32_t theNumber);
+/** Releases one reference to a Prs3d_IsoAspect (NULL is ignored). */
+OCCJFX_API void occ_Prs3d_IsoAspect__delete(occ_Prs3d_IsoAspect* self);
+/** Returns a new reference to obj if it is a Prs3d_IsoAspect, NULL otherwise. */
+OCCJFX_API occ_Prs3d_IsoAspect* occ_Prs3d_IsoAspect__downcast(const occ_Standard_Transient* obj);
+/**
+ * C++: const char * get_type_name()
+ */
+OCCJFX_API const char* occ_Prs3d_IsoAspect__get_type_name(void);
+/**
+ * defines the number of U or V isoparametric curves
+ * to be drawn for a single face.
+ * Default value: 10
+ * C++: void SetNumber(const int theNumber)
+ */
+OCCJFX_API void occ_Prs3d_IsoAspect__SetNumber(occ_Prs3d_IsoAspect* self, int32_t theNumber);
+/**
+ * returns the number of U or V isoparametric curves drawn for a single face.
+ * C++: int Number() const
+ */
+OCCJFX_API int32_t occ_Prs3d_IsoAspect__Number(const occ_Prs3d_IsoAspect* self);
 
 OCCJFX_EXTERN_C_END
 

@@ -1,9 +1,9 @@
 occjfx binding report
 =====================
-classes:   137
-enums:     60
-functions: 2664
-skipped:   628
+classes:   139
+enums:     63
+functions: 2706
+skipped:   637
 
 Bound classes
 -------------
@@ -28,7 +28,7 @@ Quantity_Color                           3 ctors, 36 methods
 Graphic3d_MaterialAspect                 2 ctors, 36 methods
 Bnd_Box                                  2 ctors, 55 methods
 Graphic3d_PresentationAttributes         1 ctors, 11 methods, transient, extends Standard_Transient
-Prs3d_Drawer                             1 ctors, 163 methods, transient, extends Graphic3d_PresentationAttributes
+Prs3d_Drawer                             1 ctors, 167 methods, transient, extends Graphic3d_PresentationAttributes
 TopLoc_Location                          3 ctors, 15 methods
 PrsMgr_PresentableObject                 0 ctors, 75 methods, transient, extends Standard_Transient
 SelectMgr_SelectableObject               0 ctors, 18 methods, transient, extends PrsMgr_PresentableObject
@@ -86,6 +86,7 @@ BRepMesh_IncrementalMesh                 5 ctors, 6 methods, transient, extends 
 TopoDS_Wire                              1 ctors, 0 methods, extends TopoDS_Shape
 BRepPrimAPI_MakeSweep                    0 ctors, 2 methods, extends BRepBuilderAPI_MakeShape
 BRepOffsetAPI_MakePipe                   4 ctors, 5 methods, extends BRepPrimAPI_MakeSweep
+BRepOffsetAPI_MakePipeShell              1 ctors, 33 methods, extends BRepPrimAPI_MakeSweep
 BRepOffsetAPI_MakeOffsetShape            1 ctors, 10 methods, extends BRepBuilderAPI_MakeShape
 BRepOffsetAPI_MakeThickSolid             1 ctors, 2 methods, extends BRepOffsetAPI_MakeOffsetShape
 BRepOffsetAPI_ThruSections               4 ctors, 25 methods, extends BRepBuilderAPI_MakeShape
@@ -131,6 +132,7 @@ Geom_SphericalSurface                    1 ctors, 19 methods, transient, extends
 XSControl_Reader                         2 ctors, 19 methods
 IGESControl_Reader                       1 ctors, 4 methods, extends XSControl_Reader
 Prs3d_DimensionAspect                    1 ctors, 28 methods, transient, extends Prs3d_BasicAspect
+Prs3d_IsoAspect                          1 ctors, 3 methods, transient, extends Prs3d_LineAspect
 PrsDim_Dimension                         0 ctors, 32 methods, transient, extends AIS_InteractiveObject
 TopoDS                                   0 ctors, 8 methods
 PrsDim_AngleDimension                    6 ctors, 23 methods, transient, extends PrsDim_Dimension
@@ -331,14 +333,6 @@ Prs3d_Drawer: const occ::handle<Standard_Type> & get_type_descriptor()
     -> return type: class Standard_Type is not bound
 Prs3d_Drawer: const occ::handle<Standard_Type> & DynamicType() const
     -> return type: class Standard_Type is not bound
-Prs3d_Drawer: const occ::handle<Prs3d_IsoAspect> & UIsoAspect() const
-    -> return type: class Prs3d_IsoAspect is not bound
-Prs3d_Drawer: void SetUIsoAspect(const occ::handle<Prs3d_IsoAspect> & theAspect)
-    -> parameter 'theAspect': class Prs3d_IsoAspect is not bound
-Prs3d_Drawer: const occ::handle<Prs3d_IsoAspect> & VIsoAspect() const
-    -> return type: class Prs3d_IsoAspect is not bound
-Prs3d_Drawer: void SetVIsoAspect(const occ::handle<Prs3d_IsoAspect> & theAspect)
-    -> parameter 'theAspect': class Prs3d_IsoAspect is not bound
 Prs3d_Drawer: const occ::handle<Prs3d_PlaneAspect> & PlaneAspect() const
     -> return type: class Prs3d_PlaneAspect is not bound
 Prs3d_Drawer: void SetPlaneAspect(const occ::handle<Prs3d_PlaneAspect> & theAspect)
@@ -875,6 +869,28 @@ BRepOffsetAPI_MakePipe: void Build(const Message_ProgressRange & theRange = ...)
     -> parameter 'theRange': class Message_ProgressRange is not bound
 BRepOffsetAPI_MakePipe: const NCollection_List<TopoDS_Shape> & Generated(const TopoDS_Shape & S)
     -> return type: template class (const NCollection_List<TopoDS_Shape> &)
+BRepOffsetAPI_MakePipeShell: void SetLaw(const TopoDS_Shape & Profile, const occ::handle<Law_Function> & L, const bool WithContact = ..., const bool WithCorrection = ...) [2 args]
+    -> parameter 'L': class Law_Function is not bound
+BRepOffsetAPI_MakePipeShell: void SetLaw(const TopoDS_Shape & Profile, const occ::handle<Law_Function> & L, const bool WithContact = ..., const bool WithCorrection = ...) [3 args]
+    -> parameter 'L': class Law_Function is not bound
+BRepOffsetAPI_MakePipeShell: void SetLaw(const TopoDS_Shape & Profile, const occ::handle<Law_Function> & L, const bool WithContact = ..., const bool WithCorrection = ...)
+    -> parameter 'L': class Law_Function is not bound
+BRepOffsetAPI_MakePipeShell: void SetLaw(const TopoDS_Shape & Profile, const occ::handle<Law_Function> & L, const TopoDS_Vertex & Location, const bool WithContact = ..., const bool WithCorrection = ...) [3 args]
+    -> parameter 'L': class Law_Function is not bound
+BRepOffsetAPI_MakePipeShell: void SetLaw(const TopoDS_Shape & Profile, const occ::handle<Law_Function> & L, const TopoDS_Vertex & Location, const bool WithContact = ..., const bool WithCorrection = ...) [4 args]
+    -> parameter 'L': class Law_Function is not bound
+BRepOffsetAPI_MakePipeShell: void SetLaw(const TopoDS_Shape & Profile, const occ::handle<Law_Function> & L, const TopoDS_Vertex & Location, const bool WithContact = ..., const bool WithCorrection = ...)
+    -> parameter 'L': class Law_Function is not bound
+BRepOffsetAPI_MakePipeShell: void Delete(const TopoDS_Shape & Profile)
+    -> excluded by configuration
+BRepOffsetAPI_MakePipeShell: void Simulate(const int NumberOfSection, NCollection_List<TopoDS_Shape> & Result)
+    -> parameter 'Result': template class (NCollection_List<TopoDS_Shape> &)
+BRepOffsetAPI_MakePipeShell: void Build(const Message_ProgressRange & theRange = ...)
+    -> parameter 'theRange': class Message_ProgressRange is not bound
+BRepOffsetAPI_MakePipeShell: const NCollection_List<TopoDS_Shape> & Generated(const TopoDS_Shape & S)
+    -> return type: template class (const NCollection_List<TopoDS_Shape> &)
+BRepOffsetAPI_MakePipeShell: void Profiles(NCollection_List<TopoDS_Shape> & theProfiles)
+    -> parameter 'theProfiles': template class (NCollection_List<TopoDS_Shape> &)
 BRepOffsetAPI_MakeOffsetShape: void PerformByJoin(const TopoDS_Shape & S, const double Offset, const double Tol, const BRepOffset_Mode Mode = ..., const bool Intersection = ..., const bool SelfInter = ..., const GeomAbs_JoinType Join = ..., const bool RemoveIntEdges = ..., const Message_ProgressRange & theRange = ...)
     -> parameter 'theRange': class Message_ProgressRange is not bound
 BRepOffsetAPI_MakeOffsetShape: const BRepOffset_MakeOffset & MakeOffset() const
@@ -1285,6 +1301,10 @@ Prs3d_DimensionAspect: const occ::handle<Standard_Type> & DynamicType() const
     -> return type: class Standard_Type is not bound
 Prs3d_DimensionAspect: void DumpJson(Standard_OStream & theOStream, int theDepth = ...) const
     -> excluded by configuration
+Prs3d_IsoAspect: const occ::handle<Standard_Type> & get_type_descriptor()
+    -> return type: class Standard_Type is not bound
+Prs3d_IsoAspect: const occ::handle<Standard_Type> & DynamicType() const
+    -> return type: class Standard_Type is not bound
 PrsDim_Dimension: PrsDim_Dimension(const PrsDim_KindOfDimension theType)
     -> abstract class
 PrsDim_Dimension: const occ::handle<Standard_Type> & get_type_descriptor()
