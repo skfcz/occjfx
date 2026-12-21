@@ -1,8 +1,9 @@
 // occjfx offscreen viewer: OpenCascade V3d/AIS rendering into memory for JavaFX.
 //
 // How it works
-//  - OCCT needs a native window to create its OpenGL context. A small X11 window is created
-//    (Xw_Window) but never mapped, i.e. it never appears on screen.
+//  - OCCT needs a native window to create its OpenGL context. A small X11 window (Xw_Window) or,
+//    on Windows, a popup window (WNT_Window) is created but never mapped, i.e. it never appears
+//    on screen.
 //  - The V3d_View is attached to an Aspect_NeutralWindow that shares the native handle and
 //    framebuffer configuration of that hidden window, but whose size can be set freely: it
 //    follows the size of the JavaFX node.
@@ -51,7 +52,13 @@
 #include <TopoDS_Shape.hxx>
 #include <V3d_View.hxx>
 #include <V3d_Viewer.hxx>
-#include <Xw_Window.hxx>
+#if defined(_WIN32)
+  #include <windows.h>
+  #include <WNT_WClass.hxx>
+  #include <WNT_Window.hxx>
+#else
+  #include <Xw_Window.hxx>
+#endif
 
 #include <algorithm>
 #include <cstring>
@@ -150,7 +157,7 @@ struct occjfx_viewer : public AIS_ViewController
   occ::handle<V3d_Viewer>                           myViewer;
   occ::handle<V3d_View>                             myView;
   occ::handle<AIS_InteractiveContext>               myContext;
-  occ::handle<Xw_Window>                            myHiddenWindow;
+  occ::handle<Aspect_Window>                        myHiddenWindow;
   occ::handle<Aspect_NeutralWindow>                 myWindow;
   occ::handle<Standard_Transient>                   myFbo;
   Image_PixMap                                      myImage;
@@ -188,9 +195,17 @@ struct occjfx_viewer : public AIS_ViewController
     myContext->DefaultDrawer()->FaceBoundaryAspect()->SetColor(Quantity_NOC_GRAY20);
     myContext->DefaultDrawer()->SetIsoOnTriangulation(false);
 
+#if defined(_WIN32)
+    // hidden popup window: provides the device context for the WGL context
+    static occ::handle<WNT_WClass> aClass =
+      new WNT_WClass("occjfx_offscreen", (void*)::DefWindowProcW, CS_OWNDC);
+    occ::handle<WNT_Window> aHidden = new WNT_Window("occjfx offscreen", aClass, WS_POPUP, 0, 0, 16, 16);
+#else
     // hidden X11 window: provides the GLX framebuffer configuration and drawable for the context
-    myHiddenWindow = new Xw_Window(myDisplay, "occjfx offscreen", 0, 0, 16, 16);
-    myHiddenWindow->SetVirtual(true);
+    occ::handle<Xw_Window> aHidden = new Xw_Window(myDisplay, "occjfx offscreen", 0, 0, 16, 16);
+#endif
+    aHidden->SetVirtual(true);
+    myHiddenWindow = aHidden;
 
     myWindow = new Aspect_NeutralWindow();
     myWindow->SetNativeHandles(myHiddenWindow->NativeHandle(), 0, myHiddenWindow->NativeFBConfig());
@@ -1167,12 +1182,16 @@ OCCJFX_API bool occjfx_viewer_detected_point(occjfx_viewer* theViewer, double* t
   }
   const occ::handle<SelectMgr_EntityOwner>& aDetected = theViewer->myContext->DetectedOwner();
   const occ::handle<StdSelect_ViewerSelector3d>& aSelector = theViewer->myContext->MainSelector();
-  if (aDetected.IsNull() || aSelector.IsNull() || aSelector->NbPicked() == 0)
+  if (aDetected.IsNull() || aSelector.IsNull())
   {
     return false;
   }
+  // pick again at the mouse position: the selector's result of the dynamic highlighting may
+  // have been replaced or cleared since (redisplay, other picks)
+  const NCollection_Vec2<int>& aMouse = theViewer->LastMousePosition();
+  aSelector->Pick(aMouse.x(), aMouse.y(), theViewer->myView);
   // the picked entities are sorted by depth: use the closest hit of the detected owner
-  int aRank = 1;
+  int aRank = 0;
   for (int i = 1; i <= aSelector->NbPicked(); ++i)
   {
     if (aSelector->Picked(i) == aDetected)
@@ -1180,6 +1199,10 @@ OCCJFX_API bool occjfx_viewer_detected_point(occjfx_viewer* theViewer, double* t
       aRank = i;
       break;
     }
+  }
+  if (aRank == 0)
+  {
+    return false;
   }
   const gp_Pnt& aPnt = aSelector->PickedData(aRank).Point;
   theOut[0] = aPnt.X();

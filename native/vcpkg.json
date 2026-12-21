@@ -17,7 +17,10 @@
       "name": "freetype",
       "default-features": false
     },
-    "fontconfig"
+    {
+      "name": "fontconfig",
+      "platform": "linux"
+    }
   ],
   "features": {
     "occt": {

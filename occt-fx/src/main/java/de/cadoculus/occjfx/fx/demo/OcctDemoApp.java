@@ -14,6 +14,7 @@ import javafx.stage.FileChooser;
 import javafx.stage.Stage;
 import de.cadoculus.occjfx.fx.OcctView;
 import de.cadoculus.occjfx.fx.ShaderEditor;
+import de.cadoculus.occjfx.fx.ColorLegend;
 import de.cadoculus.occjfx.occt.brepprimapi.BRepPrimAPI_MakeBox;
 import de.cadoculus.occjfx.occt.gp.gp_Pnt;
 import de.cadoculus.occjfx.fx.OcctViewer;
@@ -46,13 +47,15 @@ public class OcctDemoApp extends Application {
     private final CheckBox shaderHighlight = new CheckBox("Highlight in shader");
     private final ColorPicker selectedColor = new ColorPicker();
     private final Slider highlightAmount = new Slider(0, 1, 0.7);
-    private final Slider highlightTransparency = new Slider(0, 0.9, 0.3);
+    private final Slider highlightTransparency = new Slider(0, 0.9, 0.0);
     private final Label status = new Label();
     private final Label hoverLabel = new Label("hover: -");
     private final Label pointLabel = new Label(formatPoint(null));
     private AttributedBottle attributed;
     private final List<TopoDS_Shape> shapes = new ArrayList<>();
     private final ToggleButton shaderEditorButton = new ToggleButton("Shader editor");
+    private final ToggleButton legendButton = new ToggleButton("Legend");
+    private final ColorLegend legend = new ColorLegend();
     private ShaderEditor shaderEditor;
     private BorderPane root;
     private int floorId = -1;
@@ -86,8 +89,10 @@ public class OcctDemoApp extends Application {
         colorBy.getItems().setAll(OCCT_LOOK);
         colorBy.getItems().addAll(AttributedBottle.SCHEMA.names());
         colorBy.setValue(OCCT_LOOK);
-        colorBy.setOnAction(e -> AttributedBottle.colorBy(view,
-                OCCT_LOOK.equals(colorBy.getValue()) ? null : colorBy.getValue()));
+        colorBy.setOnAction(e -> {
+            AttributedBottle.colorBy(view, OCCT_LOOK.equals(colorBy.getValue()) ? null : colorBy.getValue());
+            updateLegend();
+        });
 
         ToolBar tools = new ToolBar(
                 button("Bottle", () -> show(Color.web("#4f7fbf"), DemoShapes.bottle(50, 70, 30))),
@@ -99,7 +104,8 @@ public class OcctDemoApp extends Application {
                 view("Iso", OcctViewer.ViewOrientation.ISO), view("Front", OcctViewer.ViewOrientation.FRONT),
                 view("Top", OcctViewer.ViewOrientation.TOP), view("Right", OcctViewer.ViewOrientation.RIGHT),
                 button("Fit", view::fitAll),
-                new Separator(), wire, persp, new Label("Select:"), selMode);
+                new Separator(), wire, persp, new Label("Select:"), selMode,
+                new Separator(), shaderEditorButton);
 
         // user attributes: the bottle sample, changing attributes at run time, shader highlighting
         shaderHighlight.setSelected(true);
@@ -113,10 +119,9 @@ public class OcctDemoApp extends Application {
         ToolBar attrTools = new ToolBar(new Label("Attributes:"),
                 button("Show", this::showAttributed),
                 button("Change attributes", this::changeAttributes),
-                new Label("Color:"), colorBy,
+                new Label("Color:"), colorBy, legendButton,
                 new Separator(), shaderHighlight, new Label("selected:"), selectedColor,
-                new Label("amount"), highlightAmount, new Label("transparency"), highlightTransparency,
-                new Separator(), shaderEditorButton);
+                new Label("amount"), highlightAmount, new Label("transparency"), highlightTransparency);
         shaderEditorButton.setTooltip(new Tooltip("Edit the GLSL programs of the attributed objects live"));
         shaderEditorButton.setOnAction(e -> toggleShaderEditor());
 
@@ -146,7 +151,14 @@ public class OcctDemoApp extends Application {
                 new Separator(javafx.geometry.Orientation.VERTICAL), hint);
         statusBar.setPadding(new Insets(4, 8, 4, 8));
 
-        root = new BorderPane(view, new javafx.scene.layout.VBox(tools, attrTools), null, statusBar, null);
+        // the legend lies on top of the 3D view, shown / hidden by the "Legend" button
+        legendButton.setTooltip(new Tooltip("Show the attribute values and their colors on the 3D view"));
+        legend.visibleProperty().bind(legendButton.selectedProperty());
+        javafx.scene.layout.StackPane viewPane = new javafx.scene.layout.StackPane(view, legend);
+        javafx.scene.layout.StackPane.setAlignment(legend, javafx.geometry.Pos.TOP_RIGHT);
+        javafx.scene.layout.StackPane.setMargin(legend, new Insets(10));
+        updateLegend();
+        root = new BorderPane(viewPane, new javafx.scene.layout.VBox(tools, attrTools), null, statusBar, null);
         stage.setScene(new Scene(root, 1280, 800));
         stage.setTitle("OpenCascade in JavaFX (occjfx) - " + OcctLibrary.CLASS_COUNT + " bound classes, "
                 + OcctLibrary.FUNCTION_COUNT + " functions");
@@ -183,6 +195,7 @@ public class OcctDemoApp extends Application {
                         showAttributed();
                         colorBy.setValue("materialQuality");
                         colorBy.getOnAction().handle(null);
+                        legendButton.setSelected(true);
                         javafx.animation.PauseTransition attr = new javafx.animation.PauseTransition(javafx.util.Duration.seconds(0.7));
                         attr.setOnFinished(e4 -> {
                             fire(javafx.scene.input.MouseEvent.MOUSE_MOVED, cx, cy, false);
@@ -337,6 +350,7 @@ public class OcctDemoApp extends Application {
             showAttributed();
         }
         status.setText(attributed.changeAttributes(view));
+        updateLegend();
     }
 
     /**
@@ -365,6 +379,7 @@ public class OcctDemoApp extends Application {
         floorId = -1;
         attributed = new AttributedBottle();
         attributed.show(view);
+        updateLegend();
         applyHighlight();
         if (shaderEditor != null && shaderEditorButton.isSelected()) {
             shaderEditor.apply(); // the bottle sets the sample programs: use the edited ones again
@@ -423,6 +438,19 @@ public class OcctDemoApp extends Application {
         }
     }
 
+    /** The legend for the current "Color" choice and the attribute values of the bottle. */
+    private void updateLegend() {
+        String field = colorBy.getValue();
+        if (field == null || OCCT_LOOK.equals(field)) {
+            legend.showMessage("Legend", "colors of the objects – choose an attribute under \"Color\"");
+        } else if (attributed == null) {
+            legend.showMessage(field, "no attribute values: show the bottle with \"Show\"");
+        } else {
+            double[] range = AttributedBottle.colorRange(field);
+            legend.showAttribute(field, range[0], range[1], attributed.values(field));
+        }
+    }
+
     /** Parts are drawn by the edited programs while the shader editor is open. */
     private boolean partsUseShaders() {
         return shaderEditor != null && shaderEditorButton.isSelected();
@@ -459,6 +487,7 @@ public class OcctDemoApp extends Application {
         long t0 = System.nanoTime();
         view.clear();
         attributed = null;
+        updateLegend();
         floorId = -1;
         shapes.clear();
         shapesColor = color;

@@ -12,8 +12,12 @@
   <name>occt-java (FFM runtime + generated OpenCascade wrappers)</name>
 
   <properties>
-    <!-- directory containing libocctjfx.so (built by native/CMake) -->
+    <!-- directory containing liboccjfx.so (built by native/CMake), used by the tests -->
     <occjfx.native.dir>${project.basedir}/../native/build</occjfx.native.dir>
+    <!-- natives staged by the CMake target occjfx_natives, one directory per platform:
+         each one found is packaged as classifier jar natives-<platform> -->
+    <occjfx.natives.dist>${project.basedir}/../native/dist</occjfx.natives.dist>
+    <occjfx.natives.root>META-INF/native/occjfx</occjfx.natives.root>
   </properties>
 
   <dependencies>
@@ -53,6 +57,104 @@
           <argLine>--enable-native-access=ALL-UNNAMED -Doccjfx.library.path=${occjfx.native.dir}</argLine>
         </configuration>
       </plugin>
+      <!-- Classifier jars natives-linux-x86_64 / natives-windows-x86_64: the content of
+           native/dist/<platform> below META-INF/native/occjfx/<platform>/, read by NativeLoader.
+           A platform that was not staged is skipped (skipIfEmpty), so each machine can build its
+           own; for a release, collect all platforms in native/dist and run with -Prelease. -->
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-resources-plugin</artifactId>
+        <executions>
+          <execution>
+            <id>natives-linux-x86_64</id>
+            <phase>prepare-package</phase>
+            <goals><goal>copy-resources</goal></goals>
+            <configuration>
+              <outputDirectory>${project.build.directory}/natives/linux-x86_64/${occjfx.natives.root}/linux-x86_64</outputDirectory>
+              <resources><resource><directory>${occjfx.natives.dist}/linux-x86_64</directory></resource></resources>
+            </configuration>
+          </execution>
+          <execution>
+            <id>natives-windows-x86_64</id>
+            <phase>prepare-package</phase>
+            <goals><goal>copy-resources</goal></goals>
+            <configuration>
+              <outputDirectory>${project.build.directory}/natives/windows-x86_64/${occjfx.natives.root}/windows-x86_64</outputDirectory>
+              <resources><resource><directory>${occjfx.natives.dist}/windows-x86_64</directory></resource></resources>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-jar-plugin</artifactId>
+        <executions>
+          <execution>
+            <id>natives-linux-x86_64</id>
+            <phase>package</phase>
+            <goals><goal>jar</goal></goals>
+            <configuration>
+              <classifier>natives-linux-x86_64</classifier>
+              <classesDirectory>${project.build.directory}/natives/linux-x86_64</classesDirectory>
+              <skipIfEmpty>true</skipIfEmpty>
+              <archive>
+                <manifestEntries>
+                  <!-- distinct module name: the main jar and this one can share the module path -->
+                  <Automatic-Module-Name>de.cadoculus.occjfx.natives.linux.x86_64</Automatic-Module-Name>
+                </manifestEntries>
+              </archive>
+            </configuration>
+          </execution>
+          <execution>
+            <id>natives-windows-x86_64</id>
+            <phase>package</phase>
+            <goals><goal>jar</goal></goals>
+            <configuration>
+              <classifier>natives-windows-x86_64</classifier>
+              <classesDirectory>${project.build.directory}/natives/windows-x86_64</classesDirectory>
+              <skipIfEmpty>true</skipIfEmpty>
+              <archive>
+                <manifestEntries>
+                  <Automatic-Module-Name>de.cadoculus.occjfx.natives.windows.x86_64</Automatic-Module-Name>
+                </manifestEntries>
+              </archive>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
     </plugins>
   </build>
+
+  <profiles>
+    <!-- mvn deploy -Prelease: refuse to publish unless the natives of every platform are staged -->
+    <profile>
+      <id>release</id>
+      <build>
+        <plugins>
+          <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-enforcer-plugin</artifactId>
+            <executions>
+              <execution>
+                <id>require-all-natives</id>
+                <phase>validate</phase>
+                <goals><goal>enforce</goal></goals>
+                <configuration>
+                  <rules>
+                    <requireFilesExist>
+                      <files>
+                        <file>${occjfx.natives.dist}/linux-x86_64/occjfx-natives.txt</file>
+                        <file>${occjfx.natives.dist}/windows-x86_64/occjfx-natives.txt</file>
+                      </files>
+                      <message>Natives missing: run the CMake target occjfx_natives on Linux and Windows and collect native/dist/* here.</message>
+                    </requireFilesExist>
+                  </rules>
+                </configuration>
+              </execution>
+            </executions>
+          </plugin>
+        </plugins>
+      </build>
+    </profile>
+  </profiles>
 </project>

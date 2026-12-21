@@ -2,18 +2,16 @@ package de.cadoculus.occjfx.runtime;
 
 import java.lang.foreign.*;
 import java.lang.invoke.MethodHandle;
-import java.nio.file.Files;
-import java.nio.file.Path;
 
 import static java.lang.foreign.ValueLayout.ADDRESS;
 
 /**
  * Access to the native binding library ({@code libocctjfx}) and helpers used by the generated code.
  * <p>
- * The library is located with the system property {@code occjfx.library.path} (a directory) or
- * the environment variable {@code OCCJFX_LIBRARY_PATH}; otherwise the platform loader
- * ({@code LD_LIBRARY_PATH}, {@code PATH}, ...) is used. The library name defaults to
- * {@code occjfx} and can be changed with {@code occjfx.library.name}.
+ * The library is located by {@link NativeLoader}: a directory given by {@code occjfx.library.path}
+ * (or {@code OCCJFX_LIBRARY_PATH}), the {@code natives-<platform>} classifier jar of
+ * {@code occt-java} on the class path, or the platform loader ({@code LD_LIBRARY_PATH},
+ * {@code PATH}, ...).
  */
 public final class Native {
 
@@ -29,20 +27,12 @@ public final class Native {
     }
 
     private static SymbolLookup load() {
-        String name = System.getProperty("occjfx.library.name", "occjfx");
-        String file = System.mapLibraryName(name);
-        String dir = System.getProperty("occjfx.library.path");
-        if (dir == null || dir.isBlank()) {
-            dir = System.getenv("OCCJFX_LIBRARY_PATH");
-        }
-        if (dir != null && !dir.isBlank()) {
-            Path p = Path.of(dir).resolve(file).toAbsolutePath();
-            if (!Files.exists(p)) {
-                throw new UnsatisfiedLinkError("occjfx native library not found: " + p);
-            }
-            return SymbolLookup.libraryLookup(p, Arena.global());
-        }
-        return SymbolLookup.libraryLookup(file, Arena.global());
+        return NativeLoader.load(System.getProperty("occjfx.library.name", "occjfx"), Arena.global());
+    }
+
+    /** Where the binding library was loaded from (directory, extracted classifier jar, system path). */
+    public static String librarySource() {
+        return NativeLoader.source;
     }
 
     /** Downcall handle for a function of the binding library. */

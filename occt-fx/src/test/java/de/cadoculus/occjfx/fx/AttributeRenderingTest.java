@@ -253,7 +253,8 @@ class AttributeRenderingTest {
             table.set(high, "quality", 1);
             viewer.syncAttributes();
 
-            // selection drawn by the shader: opaque magenta
+            // highlighting drawn by the shader: the attribute color (red) stays, a glow in the
+            // highlight color is added
             viewer.setSelectionMode(OcctViewer.SelectionMode.FACE);
             viewer.setShaderHighlight(new HighlightStyle(1, 0, 1, 1, 0), new HighlightStyle(0, 1, 1, 1, 0));
             viewer.mouseMove(px, py, 0, 0);
@@ -261,8 +262,9 @@ class AttributeRenderingTest {
             assertEquals(new Pick(id, Pick.SubShapeType.FACE, top, high), viewer.detected());
             int[] hovered = rgb(pixels, px, py);
             OcctViewerTest.save(pixels, W, H, Path.of("target/attr-shader-hover.png"));
-            assertTrue(hovered[1] > hovered[0] + 60 && hovered[2] > hovered[0] + 60, "hovered cyan: "
-                    + java.util.Arrays.toString(hovered));
+            assertTrue(hovered[1] > red[1] + 40 && hovered[2] > red[2] + 40 && hovered[0] >= red[0] - 5,
+                    "hovered: red " + java.util.Arrays.toString(red) + " + cyan glow, got "
+                            + java.util.Arrays.toString(hovered));
             viewer.mouseButtons(px, py, OcctViewer.MOUSE_LEFT, 0);
             viewer.mouseButtons(px, py, 0, 0);
             viewer.mouseMove(5, 5, 0, 0);
@@ -270,8 +272,9 @@ class AttributeRenderingTest {
             assertEquals(1, viewer.selectionCount());
             int[] magenta = rgb(pixels, px, py);
             OcctViewerTest.save(pixels, W, H, Path.of("target/attr-shader-selected.png"));
-            assertTrue(magenta[0] > magenta[1] + 60 && magenta[2] > magenta[1] + 60, "selected magenta: "
-                    + java.util.Arrays.toString(magenta));
+            assertTrue(magenta[2] > red[2] + 40 && magenta[0] >= red[0] - 5 && Math.abs(magenta[1] - red[1]) < 15,
+                    "selected: red " + java.util.Arrays.toString(red) + " + magenta glow, got "
+                            + java.util.Arrays.toString(magenta));
             // other faces unchanged (a pixel of the front side strip)
             int[] side = rgb(pixels, W / 2, 258);
             assertTrue(side[2] > side[0] + 60, "side face blue: " + java.util.Arrays.toString(side));

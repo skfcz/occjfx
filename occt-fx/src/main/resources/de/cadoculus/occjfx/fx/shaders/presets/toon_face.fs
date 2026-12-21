@@ -63,5 +63,5 @@ void main()
   // silhouette: surfaces seen almost edge-on become ink (smoothstep against aliasing)
   aColor = mix(INK, aColor, smoothstep(OUTLINE - 0.06, OUTLINE + 0.06, abs(dot(aNormal, aView))));
 
-  occSetFragColor(occjfxHighlight(vec4(aColor, aBase.a)));
+  occSetFragColor(occjfxHighlightGlow(vec4(aColor, aBase.a), aNormal, aView));
 }

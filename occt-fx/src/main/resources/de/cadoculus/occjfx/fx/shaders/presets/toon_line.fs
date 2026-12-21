@@ -28,5 +28,5 @@ void main()
   {
     aColor = occjfxAttributeColor(occjfxCurrentRecord()) * 0.35;
   }
-  occSetFragColor(occjfxHighlight(vec4(aColor, 1.0)));
+  occSetFragColor(occjfxHighlightLine(vec4(aColor, 1.0)));
 }

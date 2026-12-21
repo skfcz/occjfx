@@ -1,5 +1,8 @@
 package de.cadoculus.occjfx.fx.demo;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import javafx.scene.paint.Color;
 import de.cadoculus.occjfx.fx.AttributeSchema;
 import de.cadoculus.occjfx.fx.AttributeTable;
@@ -118,18 +121,31 @@ public final class AttributedBottle {
         view.setShaderHighlight(selected, hovered);
     }
 
+    /** Values of a field mapped onto the palette (blue .. red) when coloring by it: {min, max}. */
+    public static double[] colorRange(String field) {
+        return switch (field) {
+            case "materialQuality" -> new double[]{0, 4};
+            case "assemblyLevel" -> new double[]{0, 3};
+            default -> new double[]{1001, 2002};
+        };
+    }
+
+    /** The values of a field in the records of this example. */
+    public List<Double> values(String field) {
+        List<Double> values = new ArrayList<>();
+        for (int record = 0; record < table.size(); record++) {
+            values.add(table.get(record, field));
+        }
+        return values;
+    }
+
     /** Sample shaders: OpenCascade's look, or colored by one of the fields. */
     public static void colorBy(OcctView view, String field) {
         if (field == null) {
             OcctShaders.colorByObject(view.getViewer());
         } else {
-            double max = switch (field) {
-                case "materialQuality" -> 4;
-                case "assemblyLevel" -> 3;
-                default -> 2002;
-            };
-            double min = field.equals("partNo") ? 1001 : 0;
-            OcctShaders.colorByAttribute(view.getViewer(), SCHEMA, field, min, max);
+            double[] range = colorRange(field);
+            OcctShaders.colorByAttribute(view.getViewer(), SCHEMA, field, range[0], range[1]);
         }
         view.requestRender();
     }

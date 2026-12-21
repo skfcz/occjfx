@@ -4,8 +4,8 @@
 // lights of the view, the object's material, transparency and clipping planes): the image is
 // the same as without a custom shader. Color mode 1 takes the base color from a user attribute.
 // Highlighting (hover, selection) keeps working in both modes: OpenCascade's own highlighting
-// passes the highlight color as material color; with shader highlighting occjfxHighlight()
-// blends the highlight colors and transparency in.
+// passes the highlight color as material color; with shader highlighting occjfxHighlightGlow()
+// keeps the color and adds a glow in the highlight color (and the transparency).
 
 THE_SHADER_IN vec3 vNormal;
 THE_SHADER_IN vec4 PositionWorld;
@@ -97,7 +97,9 @@ void main()
   }
 
   bool aFront = gl_FrontFacing;
-  computeLights(normalize(vNormal), normalize(View), PositionWorld.xyz / PositionWorld.w, aFront);
+  vec3 aNormal = normalize(vNormal);
+  vec3 aView   = normalize(View);
+  computeLights(aNormal, aView, PositionWorld.xyz / PositionWorld.w, aFront);
 
   // material of the object (or the highlight color while highlighted)
   vec3 anAmbient = occMaterial_Ambient(aFront);
@@ -112,5 +114,5 @@ void main()
               + Diffuse * aDiffuse.rgb
               + Specular * occMaterial_Specular(aFront)
               + occMaterial_Emission(aFront);
-  occSetFragColor(occjfxHighlight(vec4(aColor, aDiffuse.a)));
+  occSetFragColor(occjfxHighlightGlow(vec4(aColor, aDiffuse.a), aNormal, aView));
 }

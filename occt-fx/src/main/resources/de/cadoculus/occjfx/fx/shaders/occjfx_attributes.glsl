@@ -44,6 +44,9 @@ int occjfxCurrentRecord() { return int(occjfxEntityData(occjfxEntityV).x + 0.5);
 int occjfxCurrentState() { return int(occjfxEntityData(occjfxEntityV).y + 0.5); }
 bool occjfxIsSelected() { return (occjfxCurrentState() & 1) != 0; }
 bool occjfxIsHovered()  { return (occjfxCurrentState() & 2) != 0; }
+//! Edges: bounding a selected (bit 4) / hovered (bit 8) face.
+bool occjfxIsBoundarySelected() { return (occjfxCurrentState() & 4) != 0; }
+bool occjfxIsBoundaryHovered()  { return (occjfxCurrentState() & 8) != 0; }
 #endif
 
 //! The theVec4-th vec4 of a record.
@@ -75,7 +78,51 @@ uniform vec4  occjfxHoveredColor;
 uniform float occjfxHoveredTransparency;
 
 #ifndef VERTEX_SHADER
-//! The color of a selected / hovered fragment (hover wins); others unchanged.
+//! Faces: a selected / hovered fragment keeps its color (e.g. the attribute color) and gets a
+//! glow in the highlight color, strong at the silhouettes (hover wins); others unchanged. The
+//! amount of the highlight style scales the glow, its transparency applies as usual.
+vec4 occjfxHighlightGlow(in vec4 theColor, in vec3 theNormal, in vec3 theView)
+{
+  int   aState = occjfxCurrentState();
+  vec4  aStyle;
+  float aTransparency;
+  if ((aState & 2) != 0)
+  {
+    aStyle        = occjfxHoveredColor;
+    aTransparency = occjfxHoveredTransparency;
+  }
+  else if ((aState & 1) != 0)
+  {
+    aStyle        = occjfxSelectedColor;
+    aTransparency = occjfxSelectedTransparency;
+  }
+  else
+  {
+    return theColor;
+  }
+  float aRim  = pow(1.0 - abs(dot(normalize(theNormal), normalize(theView))), 2.0);
+  vec3  aGlow = aStyle.rgb * aStyle.a * (0.35 + 1.1 * aRim);
+  return vec4(min(theColor.rgb + aGlow, vec3(1.0)), theColor.a * (1.0 - aTransparency));
+}
+
+//! Edges: a hovered / selected edge, or an edge bounding a hovered / selected face, is drawn
+//! in the highlight color (hover wins); others unchanged.
+vec4 occjfxHighlightLine(in vec4 theColor)
+{
+  int aState = occjfxCurrentState();
+  if ((aState & (2 | 8)) != 0)
+  {
+    return vec4(occjfxHoveredColor.rgb, theColor.a);
+  }
+  if ((aState & (1 | 4)) != 0)
+  {
+    return vec4(occjfxSelectedColor.rgb, theColor.a);
+  }
+  return theColor;
+}
+
+//! The color of a selected / hovered fragment blended with the highlight color (hover wins);
+//! others unchanged. Covers the fragment's own color; occjfxHighlightGlow keeps it visible.
 vec4 occjfxHighlight(in vec4 theColor)
 {
   int aState = occjfxCurrentState();

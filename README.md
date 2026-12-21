@@ -16,7 +16,7 @@ OCCT headers ──libclang──▶ Java model ──FreeMarker──▶ C API 
                                                                               occjfx_viewer.cpp ──▶ OcctViewer / OcctView (JavaFX)
 ```
 
-__This is currently only tested on Linux/X11, but the binding itself is platform neutral (Windows would need `WNT_Window` in the viewer and `.dll` loading, which `Native` already supports).__
+__This is currently only tested on Linux/X11. The binding is platform neutral, and the build and packaging are set up for Windows too (`WNT_Window` in the viewer, natives jar `natives-windows-x86_64`), but the Windows build has not been tried yet.__
 
 ## Project Layout
 
@@ -28,6 +28,7 @@ __This is currently only tested on Linux/X11, but the binding itself is platform
 | `bindings.conf` | Which OCCT classes/enums are bound, exclusions, naming |
 | `native/` | CMake project (vcpkg manifest mode) building `liboccjfx.so` from the generated sources and the hand written viewer `src/occjfx_viewer.{h,cpp}` |
 | `native/generated/` | Generated C/C++ sources and `binding-report.txt` (what was bound, what was skipped and why) |
+| `native/dist/<platform>/` | Natives staged by the CMake target `occjfx_natives`, the content of the classifier jars (not in git) |
 | `occt-java/` | Java runtime (`de.cadoculus.occjfx.runtime`: library loading, ownership, errors) + generated wrappers (`src/generated/java`, package `de.cadoculus.occjfx.occt.<occt package>`) |
 | `occt-fx/` | `OcctViewer` (FFM access to the offscreen renderer), `OcctView` (JavaFX node), demo application |
 
@@ -58,6 +59,84 @@ Single steps: `./generate.sh`, `cd native && cmake --preset occbuild && cmake --
   `../../OCCT/adm/vcpkg` (the `opencascade` overlay port builds the local OCCT checkout);
 * `CMakePresets.json` – `occbuild` (prebuilt OCCT from `$OCCT_BUILD_DIR`, triplet `x64-linux`)
   and `vcpkg-occt` (feature `occt`, triplet `x64-linux-dynamic-release`, OCCT from vcpkg).
+
+## Native libraries and Maven artifacts
+
+`occt-java` is published as one code jar plus one classifier jar per platform with the native
+libraries (the binding `occjfx` and all OCCT libraries it needs, ~85 MB unpacked):
+
+| Artifact | Content |
+|----------|---------|
+| `de.cadoculus.occjfx:occt-java:<version>` | Java runtime + generated wrappers |
+| `de.cadoculus.occjfx:occt-java:<version>:natives-linux-x86_64` | `liboccjfx.so`, `libTK*.so.8.1` |
+| `de.cadoculus.occjfx:occt-java:<version>:natives-windows-x86_64` | `occjfx.dll`, `TK*.dll` |
+
+Using it:
+
+```xml
+<dependency>
+  <groupId>de.cadoculus.occjfx</groupId>
+  <artifactId>occt-java</artifactId>
+  <version>0.1.0-SNAPSHOT</version>
+</dependency>
+<dependency>
+  <groupId>de.cadoculus.occjfx</groupId>
+  <artifactId>occt-java</artifactId>
+  <version>0.1.0-SNAPSHOT</version>
+  <classifier>natives-linux-x86_64</classifier>   <!-- or natives-windows-x86_64, or both -->
+  <scope>runtime</scope>
+</dependency>
+```
+
+The classifier matches the [os-maven-plugin](https://github.com/trustin/os-maven-plugin)
+(`<classifier>natives-${os.detected.classifier}</classifier>`). Several natives jars can be on
+the class path together: each platform has its own folder. Run with
+`--enable-native-access=ALL-UNNAMED` (class path) or `--enable-native-access=occt.java` (module
+path; the natives jars have their own automatic module names).
+
+**At run time** (`NativeLoader`) the libraries of the current platform
+(`META-INF/native/occjfx/<platform>/` in the jar) are extracted once into a cache directory and
+loaded in the order given by the manifest `occjfx-natives.txt`, dependencies first. The cache is
+`~/.cache/occjfx/natives/<hash>/<platform>` on Linux (`$XDG_CACHE_HOME`) and
+`%LOCALAPPDATA%\occjfx\natives\...` on Windows. The hash is that of the manifest, so different
+builds never mix. Extraction is verified (SHA-256) and safe when several JVMs start at the same
+time. Later starts only check the file sizes. Properties:
+
+| Property | Meaning |
+|----------|---------|
+| `occjfx.library.path` (env `OCCJFX_LIBRARY_PATH`) | Load from this directory instead (development: `native/build`) |
+| `occjfx.natives.cache` (env `OCCJFX_NATIVES_CACHE`) | Cache directory, e.g. if the home directory is not writable or `noexec` |
+| `occjfx.natives.platform` | Platform id instead of the detected one |
+
+`Native.librarySource()` tells which library was loaded. No third-party loader library is used.
+
+Not bundled, expected on the system: libc/libstdc++, OpenGL and X11 (`libGL`, `libX11`) on Linux;
+on Windows the system DLLs, and the MSVC runtime (`msvcp140.dll`, `vcruntime140*.dll`), which the
+JDK provides in its `bin` directory (bundle it with `-DOCCJFX_BUNDLE_MSVC_RUNTIME=ON`). The
+license texts of OCCT and the statically linked libraries (FreeType, zlib) are in the jar under
+`licenses/`.
+
+**Building the natives.** The CMake target `occjfx_natives` (`native/cmake/StageNatives.cmake`)
+copies `occjfx` and every non-system library it depends on to `native/dist/<platform>`. On Linux
+the RUNPATH of each library is set to `$ORIGIN`, which removes the absolute build paths. It also
+writes the manifest. `mvn package` in `occt-java` then creates one classifier jar for each
+directory present in `native/dist`. Platforms that were not staged are skipped.
+
+```bash
+# Linux (part of ./build.sh)
+cd native && cmake --build --preset occbuild --target occjfx_natives
+
+# Windows, in an "x64 Native Tools Command Prompt for VS", OCCT_BUILD_DIR = OCCT build tree:
+native\build-natives.cmd                       # preset windows-occbuild (or windows-vcpkg-occt)
+```
+
+**Release.** Build the natives on each platform, collect them into one checkout
+(`native/dist/linux-x86_64` and `native/dist/windows-x86_64`, e.g. as CI artifacts), and deploy
+from there:
+
+```bash
+mvn -Prelease deploy      # refuses to run unless the natives of both platforms are present
+```
 
 ## The generator
 
@@ -199,8 +278,13 @@ that are available to GLSL shaders and returned by picking. Demo: the **Attribut
   Uniforms are set with `setShaderUniform`.
 - **Highlighting.** By default OpenCascade highlights as usual. `view.setShaderHighlight(selected,
   hovered)` hands it to the shader instead: selected and hovered faces / edges (whole objects in
-  selection mode `OBJECT`) are blended with a `HighlightStyle(r, g, b, amount, transparency)`.
-  In GLSL use `occjfxIsSelected()`, `occjfxIsHovered()` and `occjfxHighlight(color)`. An object
+  selection mode `OBJECT`) keep their color (e.g. the attribute color) and get a glow in the
+  color of a `HighlightStyle(r, g, b, amount, transparency)`, strongest at the silhouettes; the
+  edges of hovered / selected faces are drawn in the highlight color. In GLSL use
+  `occjfxHighlightGlow(color, normal, view)` for faces and `occjfxHighlightLine(color)` for edges
+  (or `occjfxIsSelected()`, `occjfxIsHovered()`, `occjfxIsBoundarySelected()`,
+  `occjfxIsBoundaryHovered()`); `occjfxHighlight(color)` blends the highlight color over the
+  color instead. An object
   is switched to blending only while one of its entities is drawn transparent. Passing
   `(null, null)` restores OpenCascade's highlighting. In the demo, use the "Highlight in shader"
   check box, the colour picker and the amount / transparency sliders.
@@ -217,6 +301,9 @@ view.getViewer().setSelectionMode(OcctViewer.SelectionMode.FACE);   // or EDGE, 
 - **3D point under the mouse.** `OcctView.hoveredPointProperty()` (or `OcctViewer.detectedPoint()`)
   is where the pick ray through the mouse first hits the entity under the mouse, in world
   coordinates. The demo shows it in the status bar.
+- **Color legend.** `ColorLegend` lists attribute value / color pairs of `colorByAttribute` (a
+  color bar for more than 12 distinct values). Put it over the `OcctView` in a `StackPane`; it
+  lets the mouse through. The demo's "Legend" button shows it at the top right of the 3D view.
 
 ### Shader editor
 
@@ -269,8 +356,8 @@ bind more packages, add type mappings for `NCollection` containers (e.g. as Java
 
 ## Limitations
 
-* Linux/X11 for the viewer (the C binding and the Java wrappers are platform neutral; Windows
-  would need `WNT_Window` in the viewer and `.dll` loading, which `Native` already supports).
+* Tested on Linux/X11 only. The Windows build (presets `windows-*`, `WNT_Window` in the viewer,
+  natives packaging) is prepared but has not been tried yet.
 * A viewer must be used from the thread that created it (enforced in `OcctViewer`).
 * Template classes (`NCollection_*`, typedefs of them like `TopTools_ListOfShape`), streams,
   nested classes and rvalue references are not bound (listed in the report).

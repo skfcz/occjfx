@@ -2,6 +2,8 @@
 
 #include "occjfx_attributed.hxx"
 
+#include <TopExp_Explorer.hxx>
+
 #include <BRepAdaptor_Curve.hxx>
 #include <BRepLib_ToolTriangulatedShape.hxx>
 #include <BRep_Tool.hxx>
@@ -418,6 +420,7 @@ void occjfx_AttributedShape::SetOwnerState(const occ::handle<StdSelect_BRepOwner
   }
   const int anEntity = theOwner->Shape().ShapeType() == TopAbs_FACE ? faceEntity(anIndex) : edgeEntity(anIndex);
   myShaders->SetEntityState(anEntity, theBits, theIsOn);
+  updateBoundaryStates();
 }
 
 void occjfx_AttributedShape::ClearState(int theBits)
@@ -425,6 +428,49 @@ void occjfx_AttributedShape::ClearState(int theBits)
   for (int anEntity = 0; anEntity < myFaces.Extent() + myEdges.Extent(); ++anEntity)
   {
     myShaders->SetEntityState(myEntityBase + anEntity, theBits, false);
+  }
+  updateBoundaryStates();
+}
+
+void occjfx_AttributedShape::updateBoundaryStates()
+{
+  if (myFaceEdges.size() != (size_t)myFaces.Extent())
+  {
+    myFaceEdges.assign((size_t)myFaces.Extent(), std::vector<int>());
+    for (int aFace = 1; aFace <= myFaces.Extent(); ++aFace)
+    {
+      for (TopExp_Explorer anExp(myFaces(aFace), TopAbs_EDGE); anExp.More(); anExp.Next())
+      {
+        const int anEdge = myEdges.FindIndex(anExp.Current());
+        if (anEdge > 0)
+        {
+          myFaceEdges[aFace - 1].push_back(anEdge - 1);
+        }
+      }
+    }
+  }
+  const int aBoundary = occjfx_EntityState_BoundarySelected | occjfx_EntityState_BoundaryHovered;
+  std::vector<int> aBits((size_t)myEdges.Extent(), 0);
+  for (int aFace = 0; aFace < myFaces.Extent(); ++aFace)
+  {
+    const int aState = myShaders->EntityState(faceEntity(aFace));
+    const int aNew   = ((aState & occjfx_EntityState_Selected) != 0 ? occjfx_EntityState_BoundarySelected : 0)
+                     | ((aState & occjfx_EntityState_Hovered) != 0 ? occjfx_EntityState_BoundaryHovered : 0);
+    if (aNew != 0)
+    {
+      for (int anEdge : myFaceEdges[(size_t)aFace])
+      {
+        aBits[(size_t)anEdge] |= aNew;
+      }
+    }
+  }
+  for (int anEdge = 0; anEdge < myEdges.Extent(); ++anEdge)
+  {
+    myShaders->SetEntityState(edgeEntity(anEdge), aBoundary & ~aBits[(size_t)anEdge], false);
+    if (aBits[(size_t)anEdge] != 0)
+    {
+      myShaders->SetEntityState(edgeEntity(anEdge), aBits[(size_t)anEdge], true);
+    }
   }
 }
 

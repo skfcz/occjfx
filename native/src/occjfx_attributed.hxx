@@ -31,8 +31,10 @@
 //! Highlight state bits of an entity (y of the entity table).
 enum occjfx_EntityState
 {
-  occjfx_EntityState_Selected = 1,
-  occjfx_EntityState_Hovered  = 2
+  occjfx_EntityState_Selected         = 1,
+  occjfx_EntityState_Hovered          = 2,
+  occjfx_EntityState_BoundarySelected = 4, //!< edge bounding a selected face
+  occjfx_EntityState_BoundaryHovered  = 8  //!< edge bounding a hovered face
 };
 
 //! Shaders, attribute table and entity table shared by all attributed objects of one viewer.
@@ -188,6 +190,8 @@ private:
                 bool                                   theFreeOnly,
                 std::vector<occ::handle<Graphic3d_Aspects>>& theAspects);
   void writeRecords();
+  //! Sets the boundary bits of the edges from the states of the faces they bound.
+  void updateBoundaryStates();
   int  faceEntity(int theIndex) const { return myEntityBase + theIndex; }
   int  edgeEntity(int theIndex) const { return myEntityBase + myFaces.Extent() + theIndex; }
 
@@ -196,6 +200,7 @@ private:
   NCollection_IndexedMap<TopoDS_Shape, TopTools_ShapeMapHasher>    myEdges;
   std::vector<int>                                                 myFaceRecords;
   std::vector<int>                                                 myEdgeRecords;
+  std::vector<std::vector<int>>                                    myFaceEdges; //!< edge indices per face (lazy)
   std::map<int, std::vector<occ::handle<Graphic3d_Aspects>>>       myAspects; //!< per display mode
   int                                                              myDefaultRecord;
   int                                                              myEntityBase;

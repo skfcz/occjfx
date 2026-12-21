@@ -1,6 +1,9 @@
 target/
 native/build/
 native/build-vcpkg/
+native/build-windows/
+native/build-windows-vcpkg/
+native/dist/
 native/vcpkg_installed/
 native/generated/.work/
 hs_err_pid*.log

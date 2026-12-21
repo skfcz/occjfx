@@ -1,6 +1,10 @@
 {
   "version": 6,
-  "cmakeMinimumRequired": { "major": 3, "minor": 25, "patch": 0 },
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 25,
+    "patch": 0
+  },
   "configurePresets": [
     {
       "name": "base",
@@ -32,10 +36,54 @@
         "VCPKG_TARGET_TRIPLET": "x64-linux-dynamic-release",
         "VCPKG_MANIFEST_FEATURES": "occt"
       }
+    },
+    {
+      "name": "windows-occbuild",
+      "displayName": "Windows: prebuilt OCCT ($env{OCCT_BUILD_DIR}) + vcpkg dependencies (run from a VS x64 developer prompt)",
+      "inherits": "base",
+      "binaryDir": "${sourceDir}/build-windows",
+      "condition": {
+        "type": "equals",
+        "lhs": "${hostSystemName}",
+        "rhs": "Windows"
+      },
+      "cacheVariables": {
+        "VCPKG_TARGET_TRIPLET": "x64-windows",
+        "OpenCASCADE_DIR": "$env{OCCT_BUILD_DIR}"
+      }
+    },
+    {
+      "name": "windows-vcpkg-occt",
+      "displayName": "Windows: OCCT built by vcpkg from the local checkout (overlay port)",
+      "inherits": "base",
+      "binaryDir": "${sourceDir}/build-windows-vcpkg",
+      "condition": {
+        "type": "equals",
+        "lhs": "${hostSystemName}",
+        "rhs": "Windows"
+      },
+      "cacheVariables": {
+        "VCPKG_TARGET_TRIPLET": "x64-windows",
+        "VCPKG_MANIFEST_FEATURES": "occt"
+      }
     }
   ],
   "buildPresets": [
-    { "name": "occbuild", "configurePreset": "occbuild" },
-    { "name": "vcpkg-occt", "configurePreset": "vcpkg-occt" }
+    {
+      "name": "occbuild",
+      "configurePreset": "occbuild"
+    },
+    {
+      "name": "vcpkg-occt",
+      "configurePreset": "vcpkg-occt"
+    },
+    {
+      "name": "windows-occbuild",
+      "configurePreset": "windows-occbuild"
+    },
+    {
+      "name": "windows-vcpkg-occt",
+      "configurePreset": "windows-vcpkg-occt"
+    }
   ]
 }

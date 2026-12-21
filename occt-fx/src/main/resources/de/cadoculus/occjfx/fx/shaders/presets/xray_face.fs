@@ -47,5 +47,5 @@ void main()
   // both sides alike: the sign of the normal does not matter
   float anEdge  = pow(1.0 - abs(dot(aNormal, aView)), EDGE_POWER);
   float anAlpha = clamp(MIN_OPACITY + anEdge * INTENSITY, 0.0, 1.0);
-  occSetFragColor(occjfxHighlight(vec4(aColor * (0.5 + 0.5 * anEdge), anAlpha)));
+  occSetFragColor(occjfxHighlightGlow(vec4(aColor * (0.5 + 0.5 * anEdge), anAlpha), aNormal, aView));
 }

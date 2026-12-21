@@ -82,5 +82,5 @@ void main()
     aColor += aNeon * exp(-aDist * aDist) * 0.9;
   }
 
-  occSetFragColor(occjfxHighlight(vec4(min(aColor, vec3(1.0)), aBase.a)));
+  occSetFragColor(occjfxHighlightGlow(vec4(min(aColor, vec3(1.0)), aBase.a), aNormal, aView));
 }
