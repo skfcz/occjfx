@@ -22,12 +22,16 @@
 #include <Standard_Failure.hxx>
 #include <Standard_Transient.hxx>
 #include <TCollection_AsciiString.hxx>
+#include <TCollection_ExtendedString.hxx>
 #include <GC_MakeArcOfCircle.hxx>
+#include <GC_MakeArcOfEllipse.hxx>
 #include <GC_MakeCircle.hxx>
+#include <GC_MakeEllipse.hxx>
 #include <GC_MakeLine.hxx>
 #include <GC_MakeSegment.hxx>
 #include <GC_Root.hxx>
 #include <Geom_Circle.hxx>
+#include <Geom_Ellipse.hxx>
 #include <Geom_Line.hxx>
 #include <Geom_TrimmedCurve.hxx>
 #include <gce_ErrorType.hxx>
@@ -35,6 +39,7 @@
 #include <gp_Ax2.hxx>
 #include <gp_Circ.hxx>
 #include <gp_Dir.hxx>
+#include <gp_Elips.hxx>
 #include <gp_Lin.hxx>
 #include <gp_Pnt.hxx>
 #include <gp_Vec.hxx>
@@ -219,6 +224,85 @@ OCCJFX_API occ_Geom_TrimmedCurve* occ_GC_MakeArcOfCircle__Value(const occ_GC_Mak
   return {};
 }
 
+// ==== GC_MakeArcOfEllipse ==========================================================================
+
+OCCJFX_API occ_GC_MakeArcOfEllipse* occ_GC_MakeArcOfEllipse__new(const occ_gp_Elips* theElips, double theAlpha1, double theAlpha2, bool theSense)
+{
+  try
+  {
+    GC_MakeArcOfEllipse* occjfx_obj = new GC_MakeArcOfEllipse(*reinterpret_cast<const gp_Elips*>(theElips), static_cast<double>(theAlpha1), static_cast<double>(theAlpha2), static_cast<bool>(theSense));
+    return reinterpret_cast<occ_GC_MakeArcOfEllipse*>(occjfx_obj);
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return nullptr;
+}
+
+OCCJFX_API occ_GC_MakeArcOfEllipse* occ_GC_MakeArcOfEllipse__new_1(const occ_gp_Elips* theElips, const occ_gp_Pnt* theP, double theAlpha, bool theSense)
+{
+  try
+  {
+    GC_MakeArcOfEllipse* occjfx_obj = new GC_MakeArcOfEllipse(*reinterpret_cast<const gp_Elips*>(theElips), *reinterpret_cast<const gp_Pnt*>(theP), static_cast<double>(theAlpha), static_cast<bool>(theSense));
+    return reinterpret_cast<occ_GC_MakeArcOfEllipse*>(occjfx_obj);
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return nullptr;
+}
+
+OCCJFX_API occ_GC_MakeArcOfEllipse* occ_GC_MakeArcOfEllipse__new_2(const occ_gp_Elips* theElips, const occ_gp_Pnt* theP1, const occ_gp_Pnt* theP2, bool theSense)
+{
+  try
+  {
+    GC_MakeArcOfEllipse* occjfx_obj = new GC_MakeArcOfEllipse(*reinterpret_cast<const gp_Elips*>(theElips), *reinterpret_cast<const gp_Pnt*>(theP1), *reinterpret_cast<const gp_Pnt*>(theP2), static_cast<bool>(theSense));
+    return reinterpret_cast<occ_GC_MakeArcOfEllipse*>(occjfx_obj);
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return nullptr;
+}
+
+OCCJFX_API void occ_GC_MakeArcOfEllipse__delete(occ_GC_MakeArcOfEllipse* self)
+{
+  if (self == nullptr)
+  {
+    return;
+  }
+  try
+  {
+    delete reinterpret_cast<GC_MakeArcOfEllipse*>(self);
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+}
+
+OCCJFX_API occ_Geom_TrimmedCurve* occ_GC_MakeArcOfEllipse__Value(const occ_GC_MakeArcOfEllipse* self)
+{
+  try
+  {
+    const occ::handle<Geom_TrimmedCurve>& occjfx_h = reinterpret_cast<const GC_MakeArcOfEllipse*>(self)->Value();
+    Geom_TrimmedCurve* occjfx_p = occjfx_h.get();
+    if (occjfx_p != nullptr)
+    {
+      occjfx_p->IncrementRefCounter();
+    }
+    return reinterpret_cast<occ_Geom_TrimmedCurve*>(occjfx_p);
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return {};
+}
+
 // ==== GC_MakeCircle ==========================================================================
 
 OCCJFX_API occ_GC_MakeCircle* occ_GC_MakeCircle__new(const occ_gp_Circ* theC)
@@ -360,6 +444,85 @@ OCCJFX_API occ_Geom_Circle* occ_GC_MakeCircle__Value(const occ_GC_MakeCircle* se
       occjfx_p->IncrementRefCounter();
     }
     return reinterpret_cast<occ_Geom_Circle*>(occjfx_p);
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return {};
+}
+
+// ==== GC_MakeEllipse ==========================================================================
+
+OCCJFX_API occ_GC_MakeEllipse* occ_GC_MakeEllipse__new(const occ_gp_Elips* theE)
+{
+  try
+  {
+    GC_MakeEllipse* occjfx_obj = new GC_MakeEllipse(*reinterpret_cast<const gp_Elips*>(theE));
+    return reinterpret_cast<occ_GC_MakeEllipse*>(occjfx_obj);
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return nullptr;
+}
+
+OCCJFX_API occ_GC_MakeEllipse* occ_GC_MakeEllipse__new_1(const occ_gp_Ax2* theA2, double theMajorRadius, double theMinorRadius)
+{
+  try
+  {
+    GC_MakeEllipse* occjfx_obj = new GC_MakeEllipse(*reinterpret_cast<const gp_Ax2*>(theA2), static_cast<double>(theMajorRadius), static_cast<double>(theMinorRadius));
+    return reinterpret_cast<occ_GC_MakeEllipse*>(occjfx_obj);
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return nullptr;
+}
+
+OCCJFX_API occ_GC_MakeEllipse* occ_GC_MakeEllipse__new_2(const occ_gp_Pnt* theS1, const occ_gp_Pnt* theS2, const occ_gp_Pnt* theCenter)
+{
+  try
+  {
+    GC_MakeEllipse* occjfx_obj = new GC_MakeEllipse(*reinterpret_cast<const gp_Pnt*>(theS1), *reinterpret_cast<const gp_Pnt*>(theS2), *reinterpret_cast<const gp_Pnt*>(theCenter));
+    return reinterpret_cast<occ_GC_MakeEllipse*>(occjfx_obj);
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return nullptr;
+}
+
+OCCJFX_API void occ_GC_MakeEllipse__delete(occ_GC_MakeEllipse* self)
+{
+  if (self == nullptr)
+  {
+    return;
+  }
+  try
+  {
+    delete reinterpret_cast<GC_MakeEllipse*>(self);
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+}
+
+OCCJFX_API occ_Geom_Ellipse* occ_GC_MakeEllipse__Value(const occ_GC_MakeEllipse* self)
+{
+  try
+  {
+    const occ::handle<Geom_Ellipse>& occjfx_h = reinterpret_cast<const GC_MakeEllipse*>(self)->Value();
+    Geom_Ellipse* occjfx_p = occjfx_h.get();
+    if (occjfx_p != nullptr)
+    {
+      occjfx_p->IncrementRefCounter();
+    }
+    return reinterpret_cast<occ_Geom_Ellipse*>(occjfx_p);
   }
   catch (...)
   {

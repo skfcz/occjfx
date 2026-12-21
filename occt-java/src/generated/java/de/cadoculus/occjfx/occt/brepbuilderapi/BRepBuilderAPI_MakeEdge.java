@@ -25,6 +25,7 @@ import de.cadoculus.occjfx.runtime.Native;
 import de.cadoculus.occjfx.runtime.OccObject;
 import de.cadoculus.occjfx.occt.geom.Geom_Curve;
 import de.cadoculus.occjfx.occt.gp.gp_Circ;
+import de.cadoculus.occjfx.occt.gp.gp_Elips;
 import de.cadoculus.occjfx.occt.gp.gp_Lin;
 import de.cadoculus.occjfx.occt.gp.gp_Pnt;
 import de.cadoculus.occjfx.occt.topods.TopoDS_Edge;
@@ -79,8 +80,12 @@ public class BRepBuilderAPI_MakeEdge extends BRepBuilderAPI_MakeShape {
         static final MethodHandle ctor_12 = Native.fn("occ_BRepBuilderAPI_MakeEdge__new_12", FunctionDescriptor.of(ADDRESS, ADDRESS, JAVA_DOUBLE, JAVA_DOUBLE));
         static final MethodHandle ctor_13 = Native.fn("occ_BRepBuilderAPI_MakeEdge__new_13", FunctionDescriptor.of(ADDRESS, ADDRESS, ADDRESS, ADDRESS));
         static final MethodHandle ctor_14 = Native.fn("occ_BRepBuilderAPI_MakeEdge__new_14", FunctionDescriptor.of(ADDRESS, ADDRESS, ADDRESS, ADDRESS));
-        static final MethodHandle ctor_15 = Native.fn("occ_BRepBuilderAPI_MakeEdge__new_15", FunctionDescriptor.of(ADDRESS, ADDRESS, ADDRESS, ADDRESS, JAVA_DOUBLE, JAVA_DOUBLE));
-        static final MethodHandle ctor_16 = Native.fn("occ_BRepBuilderAPI_MakeEdge__new_16", FunctionDescriptor.of(ADDRESS, ADDRESS, ADDRESS, ADDRESS, JAVA_DOUBLE, JAVA_DOUBLE));
+        static final MethodHandle ctor_15 = Native.fn("occ_BRepBuilderAPI_MakeEdge__new_15", FunctionDescriptor.of(ADDRESS, ADDRESS));
+        static final MethodHandle ctor_16 = Native.fn("occ_BRepBuilderAPI_MakeEdge__new_16", FunctionDescriptor.of(ADDRESS, ADDRESS, JAVA_DOUBLE, JAVA_DOUBLE));
+        static final MethodHandle ctor_17 = Native.fn("occ_BRepBuilderAPI_MakeEdge__new_17", FunctionDescriptor.of(ADDRESS, ADDRESS, ADDRESS, ADDRESS));
+        static final MethodHandle ctor_18 = Native.fn("occ_BRepBuilderAPI_MakeEdge__new_18", FunctionDescriptor.of(ADDRESS, ADDRESS, ADDRESS, ADDRESS));
+        static final MethodHandle ctor_19 = Native.fn("occ_BRepBuilderAPI_MakeEdge__new_19", FunctionDescriptor.of(ADDRESS, ADDRESS, ADDRESS, ADDRESS, JAVA_DOUBLE, JAVA_DOUBLE));
+        static final MethodHandle ctor_20 = Native.fn("occ_BRepBuilderAPI_MakeEdge__new_20", FunctionDescriptor.of(ADDRESS, ADDRESS, ADDRESS, ADDRESS, JAVA_DOUBLE, JAVA_DOUBLE));
         static final MethodHandle m_Init = Native.fn("occ_BRepBuilderAPI_MakeEdge__Init", FunctionDescriptor.ofVoid(ADDRESS, ADDRESS));
         static final MethodHandle m_Init_1 = Native.fn("occ_BRepBuilderAPI_MakeEdge__Init_1", FunctionDescriptor.ofVoid(ADDRESS, ADDRESS, JAVA_DOUBLE, JAVA_DOUBLE));
         static final MethodHandle m_Init_2 = Native.fn("occ_BRepBuilderAPI_MakeEdge__Init_2", FunctionDescriptor.ofVoid(ADDRESS, ADDRESS, ADDRESS, ADDRESS));
@@ -315,15 +320,87 @@ public class BRepBuilderAPI_MakeEdge extends BRepBuilderAPI_MakeShape {
 
     /**
      * <p>
-     * C++: {@code BRepBuilderAPI_MakeEdge(const occ::handle<Geom_Curve> &amp; L)}
+     * C++: {@code BRepBuilderAPI_MakeEdge(const gp_Elips &amp; L)}
      */
-    public BRepBuilderAPI_MakeEdge(Geom_Curve L) {
+    public BRepBuilderAPI_MakeEdge(gp_Elips L) {
         this(ctor_11$(L), Fn.delete, null);
     }
 
-    private static MemorySegment ctor_11$(Geom_Curve L) {
+    private static MemorySegment ctor_11$(gp_Elips L) {
         try {
-            MemorySegment r$ = (MemorySegment) Fn.ctor_11.invokeExact(Native.ptr(L));
+            MemorySegment r$ = (MemorySegment) Fn.ctor_11.invokeExact(Native.ref(L, "L"));
+            Native.check();
+            return r$;
+        } catch (Throwable t$) {
+            throw Native.rethrow(t$);
+        }
+    }
+
+    /**
+     * <p>
+     * C++: {@code BRepBuilderAPI_MakeEdge(const gp_Elips &amp; L, const double p1, const double p2)}
+     */
+    public BRepBuilderAPI_MakeEdge(gp_Elips L, double p1, double p2) {
+        this(ctor_12$(L, p1, p2), Fn.delete, null);
+    }
+
+    private static MemorySegment ctor_12$(gp_Elips L, double p1, double p2) {
+        try {
+            MemorySegment r$ = (MemorySegment) Fn.ctor_12.invokeExact(Native.ref(L, "L"), p1, p2);
+            Native.check();
+            return r$;
+        } catch (Throwable t$) {
+            throw Native.rethrow(t$);
+        }
+    }
+
+    /**
+     * <p>
+     * C++: {@code BRepBuilderAPI_MakeEdge(const gp_Elips &amp; L, const gp_Pnt &amp; P1, const gp_Pnt &amp; P2)}
+     */
+    public BRepBuilderAPI_MakeEdge(gp_Elips L, gp_Pnt P1, gp_Pnt P2) {
+        this(ctor_13$(L, P1, P2), Fn.delete, null);
+    }
+
+    private static MemorySegment ctor_13$(gp_Elips L, gp_Pnt P1, gp_Pnt P2) {
+        try {
+            MemorySegment r$ = (MemorySegment) Fn.ctor_13.invokeExact(Native.ref(L, "L"), Native.ref(P1, "P1"), Native.ref(P2, "P2"));
+            Native.check();
+            return r$;
+        } catch (Throwable t$) {
+            throw Native.rethrow(t$);
+        }
+    }
+
+    /**
+     * <p>
+     * C++: {@code BRepBuilderAPI_MakeEdge(const gp_Elips &amp; L, const TopoDS_Vertex &amp; V1, const TopoDS_Vertex &amp; V2)}
+     */
+    public BRepBuilderAPI_MakeEdge(gp_Elips L, TopoDS_Vertex V1, TopoDS_Vertex V2) {
+        this(ctor_14$(L, V1, V2), Fn.delete, null);
+    }
+
+    private static MemorySegment ctor_14$(gp_Elips L, TopoDS_Vertex V1, TopoDS_Vertex V2) {
+        try {
+            MemorySegment r$ = (MemorySegment) Fn.ctor_14.invokeExact(Native.ref(L, "L"), Native.ref(V1, "V1"), Native.ref(V2, "V2"));
+            Native.check();
+            return r$;
+        } catch (Throwable t$) {
+            throw Native.rethrow(t$);
+        }
+    }
+
+    /**
+     * <p>
+     * C++: {@code BRepBuilderAPI_MakeEdge(const occ::handle<Geom_Curve> &amp; L)}
+     */
+    public BRepBuilderAPI_MakeEdge(Geom_Curve L) {
+        this(ctor_15$(L), Fn.delete, null);
+    }
+
+    private static MemorySegment ctor_15$(Geom_Curve L) {
+        try {
+            MemorySegment r$ = (MemorySegment) Fn.ctor_15.invokeExact(Native.ptr(L));
             Native.check();
             return r$;
         } catch (Throwable t$) {
@@ -336,12 +413,12 @@ public class BRepBuilderAPI_MakeEdge extends BRepBuilderAPI_MakeShape {
      * C++: {@code BRepBuilderAPI_MakeEdge(const occ::handle<Geom_Curve> &amp; L, const double p1, const double p2)}
      */
     public BRepBuilderAPI_MakeEdge(Geom_Curve L, double p1, double p2) {
-        this(ctor_12$(L, p1, p2), Fn.delete, null);
+        this(ctor_16$(L, p1, p2), Fn.delete, null);
     }
 
-    private static MemorySegment ctor_12$(Geom_Curve L, double p1, double p2) {
+    private static MemorySegment ctor_16$(Geom_Curve L, double p1, double p2) {
         try {
-            MemorySegment r$ = (MemorySegment) Fn.ctor_12.invokeExact(Native.ptr(L), p1, p2);
+            MemorySegment r$ = (MemorySegment) Fn.ctor_16.invokeExact(Native.ptr(L), p1, p2);
             Native.check();
             return r$;
         } catch (Throwable t$) {
@@ -354,12 +431,12 @@ public class BRepBuilderAPI_MakeEdge extends BRepBuilderAPI_MakeShape {
      * C++: {@code BRepBuilderAPI_MakeEdge(const occ::handle<Geom_Curve> &amp; L, const gp_Pnt &amp; P1, const gp_Pnt &amp; P2)}
      */
     public BRepBuilderAPI_MakeEdge(Geom_Curve L, gp_Pnt P1, gp_Pnt P2) {
-        this(ctor_13$(L, P1, P2), Fn.delete, null);
+        this(ctor_17$(L, P1, P2), Fn.delete, null);
     }
 
-    private static MemorySegment ctor_13$(Geom_Curve L, gp_Pnt P1, gp_Pnt P2) {
+    private static MemorySegment ctor_17$(Geom_Curve L, gp_Pnt P1, gp_Pnt P2) {
         try {
-            MemorySegment r$ = (MemorySegment) Fn.ctor_13.invokeExact(Native.ptr(L), Native.ref(P1, "P1"), Native.ref(P2, "P2"));
+            MemorySegment r$ = (MemorySegment) Fn.ctor_17.invokeExact(Native.ptr(L), Native.ref(P1, "P1"), Native.ref(P2, "P2"));
             Native.check();
             return r$;
         } catch (Throwable t$) {
@@ -372,12 +449,12 @@ public class BRepBuilderAPI_MakeEdge extends BRepBuilderAPI_MakeShape {
      * C++: {@code BRepBuilderAPI_MakeEdge(const occ::handle<Geom_Curve> &amp; L, const TopoDS_Vertex &amp; V1, const TopoDS_Vertex &amp; V2)}
      */
     public BRepBuilderAPI_MakeEdge(Geom_Curve L, TopoDS_Vertex V1, TopoDS_Vertex V2) {
-        this(ctor_14$(L, V1, V2), Fn.delete, null);
+        this(ctor_18$(L, V1, V2), Fn.delete, null);
     }
 
-    private static MemorySegment ctor_14$(Geom_Curve L, TopoDS_Vertex V1, TopoDS_Vertex V2) {
+    private static MemorySegment ctor_18$(Geom_Curve L, TopoDS_Vertex V1, TopoDS_Vertex V2) {
         try {
-            MemorySegment r$ = (MemorySegment) Fn.ctor_14.invokeExact(Native.ptr(L), Native.ref(V1, "V1"), Native.ref(V2, "V2"));
+            MemorySegment r$ = (MemorySegment) Fn.ctor_18.invokeExact(Native.ptr(L), Native.ref(V1, "V1"), Native.ref(V2, "V2"));
             Native.check();
             return r$;
         } catch (Throwable t$) {
@@ -390,12 +467,12 @@ public class BRepBuilderAPI_MakeEdge extends BRepBuilderAPI_MakeShape {
      * C++: {@code BRepBuilderAPI_MakeEdge(const occ::handle<Geom_Curve> &amp; L, const gp_Pnt &amp; P1, const gp_Pnt &amp; P2, const double p1, const double p2)}
      */
     public BRepBuilderAPI_MakeEdge(Geom_Curve L, gp_Pnt P1, gp_Pnt P2, double p1, double p2) {
-        this(ctor_15$(L, P1, P2, p1, p2), Fn.delete, null);
+        this(ctor_19$(L, P1, P2, p1, p2), Fn.delete, null);
     }
 
-    private static MemorySegment ctor_15$(Geom_Curve L, gp_Pnt P1, gp_Pnt P2, double p1, double p2) {
+    private static MemorySegment ctor_19$(Geom_Curve L, gp_Pnt P1, gp_Pnt P2, double p1, double p2) {
         try {
-            MemorySegment r$ = (MemorySegment) Fn.ctor_15.invokeExact(Native.ptr(L), Native.ref(P1, "P1"), Native.ref(P2, "P2"), p1, p2);
+            MemorySegment r$ = (MemorySegment) Fn.ctor_19.invokeExact(Native.ptr(L), Native.ref(P1, "P1"), Native.ref(P2, "P2"), p1, p2);
             Native.check();
             return r$;
         } catch (Throwable t$) {
@@ -408,12 +485,12 @@ public class BRepBuilderAPI_MakeEdge extends BRepBuilderAPI_MakeShape {
      * C++: {@code BRepBuilderAPI_MakeEdge(const occ::handle<Geom_Curve> &amp; L, const TopoDS_Vertex &amp; V1, const TopoDS_Vertex &amp; V2, const double p1, const double p2)}
      */
     public BRepBuilderAPI_MakeEdge(Geom_Curve L, TopoDS_Vertex V1, TopoDS_Vertex V2, double p1, double p2) {
-        this(ctor_16$(L, V1, V2, p1, p2), Fn.delete, null);
+        this(ctor_20$(L, V1, V2, p1, p2), Fn.delete, null);
     }
 
-    private static MemorySegment ctor_16$(Geom_Curve L, TopoDS_Vertex V1, TopoDS_Vertex V2, double p1, double p2) {
+    private static MemorySegment ctor_20$(Geom_Curve L, TopoDS_Vertex V1, TopoDS_Vertex V2, double p1, double p2) {
         try {
-            MemorySegment r$ = (MemorySegment) Fn.ctor_16.invokeExact(Native.ptr(L), Native.ref(V1, "V1"), Native.ref(V2, "V2"), p1, p2);
+            MemorySegment r$ = (MemorySegment) Fn.ctor_20.invokeExact(Native.ptr(L), Native.ref(V1, "V1"), Native.ref(V2, "V2"), p1, p2);
             Native.check();
             return r$;
         } catch (Throwable t$) {

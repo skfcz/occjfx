@@ -312,6 +312,17 @@ OCCJFX_API void occ_TopoDS_Shape__EmptyCopy(occ_TopoDS_Shape* self);
 OCCJFX_API occ_TopoDS_Shape* occ_TopoDS_Shape__EmptyCopied(const occ_TopoDS_Shape* self);
 
 /* ======================================================================================== */
+/* TopoDS_Compound : TopoDS_Shape */
+/* ======================================================================================== */
+/**
+ * Constructs an Undefined Compound.
+ * C++: TopoDS_Compound()
+ */
+OCCJFX_API occ_TopoDS_Compound* occ_TopoDS_Compound__new(void);
+/** Deletes a TopoDS_Compound (NULL is ignored). */
+OCCJFX_API void occ_TopoDS_Compound__delete(occ_TopoDS_Compound* self);
+
+/* ======================================================================================== */
 /* TopoDS_Vertex : TopoDS_Shape */
 /* ======================================================================================== */
 /**
@@ -354,17 +365,6 @@ OCCJFX_API void occ_TopoDS_Face__delete(occ_TopoDS_Face* self);
 OCCJFX_API occ_TopoDS_Wire* occ_TopoDS_Wire__new(void);
 /** Deletes a TopoDS_Wire (NULL is ignored). */
 OCCJFX_API void occ_TopoDS_Wire__delete(occ_TopoDS_Wire* self);
-
-/* ======================================================================================== */
-/* TopoDS_Compound : TopoDS_Shape */
-/* ======================================================================================== */
-/**
- * Constructs an Undefined Compound.
- * C++: TopoDS_Compound()
- */
-OCCJFX_API occ_TopoDS_Compound* occ_TopoDS_Compound__new(void);
-/** Deletes a TopoDS_Compound (NULL is ignored). */
-OCCJFX_API void occ_TopoDS_Compound__delete(occ_TopoDS_Compound* self);
 
 /* ======================================================================================== */
 /* TopoDS_Builder */
@@ -449,6 +449,74 @@ OCCJFX_API void occ_TopoDS_Solid__delete(occ_TopoDS_Solid* self);
 OCCJFX_API occ_TopoDS_CompSolid* occ_TopoDS_CompSolid__new(void);
 /** Deletes a TopoDS_CompSolid (NULL is ignored). */
 OCCJFX_API void occ_TopoDS_CompSolid__delete(occ_TopoDS_CompSolid* self);
+
+/* ======================================================================================== */
+/* TopoDS */
+/* ======================================================================================== */
+/**
+ * Casts shape theShape to the more specialized return type, Vertex.
+ * @param theShape the shape to be cast
+ * @return the casted shape as TopoDS_Vertex
+ * @throws Standard_TypeMismatch if theShape cannot be cast to this return type.
+ * C++: const TopoDS_Vertex & Vertex(const TopoDS_Shape & theShape)
+ */
+OCCJFX_API occ_TopoDS_Vertex* occ_TopoDS__Vertex(const occ_TopoDS_Shape* theShape);
+/**
+ * Casts shape theShape to the more specialized return type, Edge.
+ * @param theShape the shape to be cast
+ * @return the casted shape as TopoDS_Edge
+ * @throws Standard_TypeMismatch if theShape cannot be cast to this return type.
+ * C++: const TopoDS_Edge & Edge(const TopoDS_Shape & theShape)
+ */
+OCCJFX_API occ_TopoDS_Edge* occ_TopoDS__Edge(const occ_TopoDS_Shape* theShape);
+/**
+ * Casts shape theShape to the more specialized return type, Wire.
+ * @param theShape the shape to be cast
+ * @return the casted shape as TopoDS_Wire
+ * @throws Standard_TypeMismatch if theShape cannot be cast to this return type.
+ * C++: const TopoDS_Wire & Wire(const TopoDS_Shape & theShape)
+ */
+OCCJFX_API occ_TopoDS_Wire* occ_TopoDS__Wire(const occ_TopoDS_Shape* theShape);
+/**
+ * Casts shape theShape to the more specialized return type, Face.
+ * @param theShape the shape to be cast
+ * @return the casted shape as TopoDS_Face
+ * @throws Standard_TypeMismatch if theShape cannot be cast to this return type.
+ * C++: const TopoDS_Face & Face(const TopoDS_Shape & theShape)
+ */
+OCCJFX_API occ_TopoDS_Face* occ_TopoDS__Face(const occ_TopoDS_Shape* theShape);
+/**
+ * Casts shape theShape to the more specialized return type, Shell.
+ * @param theShape the shape to be cast
+ * @return the casted shape as TopoDS_Shell
+ * @throws Standard_TypeMismatch if theShape cannot be cast to this return type.
+ * C++: const TopoDS_Shell & Shell(const TopoDS_Shape & theShape)
+ */
+OCCJFX_API occ_TopoDS_Shell* occ_TopoDS__Shell(const occ_TopoDS_Shape* theShape);
+/**
+ * Casts shape theShape to the more specialized return type, Solid.
+ * @param theShape the shape to be cast
+ * @return the casted shape as TopoDS_Solid
+ * @throws Standard_TypeMismatch if theShape cannot be cast to this return type.
+ * C++: const TopoDS_Solid & Solid(const TopoDS_Shape & theShape)
+ */
+OCCJFX_API occ_TopoDS_Solid* occ_TopoDS__Solid(const occ_TopoDS_Shape* theShape);
+/**
+ * Casts shape theShape to the more specialized return type, CompSolid.
+ * @param theShape the shape to be cast
+ * @return the casted shape as TopoDS_CompSolid
+ * @throws Standard_TypeMismatch if theShape cannot be cast to this return type.
+ * C++: const TopoDS_CompSolid & CompSolid(const TopoDS_Shape & theShape)
+ */
+OCCJFX_API occ_TopoDS_CompSolid* occ_TopoDS__CompSolid(const occ_TopoDS_Shape* theShape);
+/**
+ * Casts shape theShape to the more specialized return type, Compound.
+ * @param theShape the shape to be cast
+ * @return the casted shape as TopoDS_Compound
+ * @throws Standard_TypeMismatch if theShape cannot be cast to this return type.
+ * C++: const TopoDS_Compound & Compound(const TopoDS_Shape & theShape)
+ */
+OCCJFX_API occ_TopoDS_Compound* occ_TopoDS__Compound(const occ_TopoDS_Shape* theShape);
 
 /* ======================================================================================== */
 /* TopoDS_Iterator */
@@ -548,74 +616,6 @@ OCCJFX_API void occ_TopoDS_Iterator__Next(occ_TopoDS_Iterator* self);
  * C++: const TopoDS_Shape & Value() const
  */
 OCCJFX_API occ_TopoDS_Shape* occ_TopoDS_Iterator__Value(const occ_TopoDS_Iterator* self);
-
-/* ======================================================================================== */
-/* TopoDS */
-/* ======================================================================================== */
-/**
- * Casts shape theShape to the more specialized return type, Vertex.
- * @param theShape the shape to be cast
- * @return the casted shape as TopoDS_Vertex
- * @throws Standard_TypeMismatch if theShape cannot be cast to this return type.
- * C++: const TopoDS_Vertex & Vertex(const TopoDS_Shape & theShape)
- */
-OCCJFX_API occ_TopoDS_Vertex* occ_TopoDS__Vertex(const occ_TopoDS_Shape* theShape);
-/**
- * Casts shape theShape to the more specialized return type, Edge.
- * @param theShape the shape to be cast
- * @return the casted shape as TopoDS_Edge
- * @throws Standard_TypeMismatch if theShape cannot be cast to this return type.
- * C++: const TopoDS_Edge & Edge(const TopoDS_Shape & theShape)
- */
-OCCJFX_API occ_TopoDS_Edge* occ_TopoDS__Edge(const occ_TopoDS_Shape* theShape);
-/**
- * Casts shape theShape to the more specialized return type, Wire.
- * @param theShape the shape to be cast
- * @return the casted shape as TopoDS_Wire
- * @throws Standard_TypeMismatch if theShape cannot be cast to this return type.
- * C++: const TopoDS_Wire & Wire(const TopoDS_Shape & theShape)
- */
-OCCJFX_API occ_TopoDS_Wire* occ_TopoDS__Wire(const occ_TopoDS_Shape* theShape);
-/**
- * Casts shape theShape to the more specialized return type, Face.
- * @param theShape the shape to be cast
- * @return the casted shape as TopoDS_Face
- * @throws Standard_TypeMismatch if theShape cannot be cast to this return type.
- * C++: const TopoDS_Face & Face(const TopoDS_Shape & theShape)
- */
-OCCJFX_API occ_TopoDS_Face* occ_TopoDS__Face(const occ_TopoDS_Shape* theShape);
-/**
- * Casts shape theShape to the more specialized return type, Shell.
- * @param theShape the shape to be cast
- * @return the casted shape as TopoDS_Shell
- * @throws Standard_TypeMismatch if theShape cannot be cast to this return type.
- * C++: const TopoDS_Shell & Shell(const TopoDS_Shape & theShape)
- */
-OCCJFX_API occ_TopoDS_Shell* occ_TopoDS__Shell(const occ_TopoDS_Shape* theShape);
-/**
- * Casts shape theShape to the more specialized return type, Solid.
- * @param theShape the shape to be cast
- * @return the casted shape as TopoDS_Solid
- * @throws Standard_TypeMismatch if theShape cannot be cast to this return type.
- * C++: const TopoDS_Solid & Solid(const TopoDS_Shape & theShape)
- */
-OCCJFX_API occ_TopoDS_Solid* occ_TopoDS__Solid(const occ_TopoDS_Shape* theShape);
-/**
- * Casts shape theShape to the more specialized return type, CompSolid.
- * @param theShape the shape to be cast
- * @return the casted shape as TopoDS_CompSolid
- * @throws Standard_TypeMismatch if theShape cannot be cast to this return type.
- * C++: const TopoDS_CompSolid & CompSolid(const TopoDS_Shape & theShape)
- */
-OCCJFX_API occ_TopoDS_CompSolid* occ_TopoDS__CompSolid(const occ_TopoDS_Shape* theShape);
-/**
- * Casts shape theShape to the more specialized return type, Compound.
- * @param theShape the shape to be cast
- * @return the casted shape as TopoDS_Compound
- * @throws Standard_TypeMismatch if theShape cannot be cast to this return type.
- * C++: const TopoDS_Compound & Compound(const TopoDS_Shape & theShape)
- */
-OCCJFX_API occ_TopoDS_Compound* occ_TopoDS__Compound(const occ_TopoDS_Shape* theShape);
 
 OCCJFX_EXTERN_C_END
 

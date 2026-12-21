@@ -17,6 +17,7 @@ import javafx.scene.input.ScrollEvent;
 import javafx.scene.layout.Region;
 import javafx.scene.paint.Color;
 import javafx.stage.Window;
+import de.cadoculus.occjfx.occt.ais.AIS_InteractiveObject;
 import de.cadoculus.occjfx.occt.topods.TopoDS_Shape;
 
 import java.lang.foreign.MemorySegment;
@@ -156,6 +157,45 @@ public class OcctView extends Region {
      */
     public void setAutoFit(boolean autoFit) {
         this.autoFit = autoFit;
+    }
+
+    /**
+     * Displays a text label at a 3D point, always facing the camera, {@code height} pixels high;
+     * see {@link OcctViewer#displayText}. Returns its object id.
+     */
+    public int displayText(Point3D position, String text, Color color, double height,
+                           OcctViewer.HAlign hAlign, OcctViewer.VAlign vAlign) {
+        int id = viewer.displayText(position.getX(), position.getY(), position.getZ(), text,
+                color.getRed(), color.getGreen(), color.getBlue(), height, hAlign, vAlign);
+        requestRender();
+        return id;
+    }
+
+    /**
+     * Displays an interactive object created through the binding (text labels, dimensions,
+     * trihedrons, styled shapes, ...); see {@link OcctViewer#display(AIS_InteractiveObject, int, boolean)}.
+     * Returns its object id.
+     */
+    public int display(AIS_InteractiveObject object, boolean selectable) {
+        int id = viewer.display(object, selectable);
+        requestRender();
+        return id;
+    }
+
+    /** Links an object to the viewer before it is styled and displayed; see {@link OcctViewer#attach}. */
+    public void attach(AIS_InteractiveObject object) {
+        viewer.attach(object);
+    }
+
+    /** Shows the changes made to a displayed object; see {@link OcctViewer#redisplay(int)}. */
+    public void redisplay(int id) {
+        viewer.redisplay(id);
+        requestRender();
+    }
+
+    /** The interactive object behind an id; see {@link OcctViewer#object(int)}. */
+    public AIS_InteractiveObject object(int id) {
+        return viewer.object(id);
     }
 
     public void remove(int id) {

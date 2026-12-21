@@ -21,6 +21,7 @@
 
 #include <AIS_InteractiveContext.hxx>
 #include <AIS_Shape.hxx>
+#include <AIS_TextLabel.hxx>
 #include <AIS_ViewController.hxx>
 #include <Aspect_DisplayConnection.hxx>
 #include <Aspect_NeutralWindow.hxx>
@@ -162,6 +163,8 @@ struct occjfx_viewer : public AIS_ViewController
   occ::handle<Standard_Transient>                   myFbo;
   Image_PixMap                                      myImage;
   std::map<int32_t, occ::handle<AIS_Shape>>         myObjects;
+  //! objects other than shapes shown with display(): text labels and objects displayed from Java
+  std::map<int32_t, occ::handle<AIS_InteractiveObject>> myOthers;
   occ::handle<occjfx_ShaderSet>                     myShaders = new occjfx_ShaderSet();
   NCollection_DataMap<unsigned int, AIS_MouseGesture> myDefaultGestures;
   int32_t                                           myNextId        = 1;
@@ -359,6 +362,52 @@ struct occjfx_viewer : public AIS_ViewController
     return anId;
   }
 
+  //! Text label at a 3D point, facing the camera with a fixed size in pixels.
+  int32_t displayText(const gp_Pnt&                       thePosition,
+                      const TCollection_ExtendedString&   theText,
+                      const Quantity_Color&               theColor,
+                      double                              theHeight,
+                      Graphic3d_HorizontalTextAlignment   theHAlign,
+                      Graphic3d_VerticalTextAlignment     theVAlign)
+  {
+    occ::handle<AIS_TextLabel> aLabel = new AIS_TextLabel();
+    aLabel->SetText(theText);
+    aLabel->SetPosition(thePosition);
+    aLabel->SetColor(theColor);
+    aLabel->SetHeight(theHeight);
+    aLabel->SetZoomable(false);
+    aLabel->SetHJustification(theHAlign);
+    aLabel->SetVJustification(theVAlign);
+    myContext->Display(aLabel, 0, -1, false); // selection mode -1: never picked or highlighted
+    const int32_t anId = myNextId++;
+    myOthers[anId]     = aLabel;
+    invalidate();
+    return anId;
+  }
+
+  //! Displays an interactive object created by the caller (e.g. from Java through the binding).
+  int32_t displayObject(const occ::handle<AIS_InteractiveObject>& theObj, int32_t theMode, bool theSelectable)
+  {
+    const int aMode = theMode >= 0 ? theMode : theObj->HasDisplayMode() ? theObj->DisplayMode() : theObj->DefaultDisplayMode();
+    myContext->Display(theObj, aMode, theSelectable ? 0 : -1, false);
+    const int32_t anId = myNextId++;
+    myOthers[anId]     = theObj;
+    invalidate();
+    return anId;
+  }
+
+  //! Any displayed object: a shape, a text label or an object displayed with displayObject().
+  occ::handle<AIS_InteractiveObject> interactive(int32_t theId) const
+  {
+    auto aShape = myObjects.find(theId);
+    if (aShape != myObjects.end())
+    {
+      return aShape->second;
+    }
+    auto anOther = myOthers.find(theId);
+    return anOther == myOthers.end() ? occ::handle<AIS_InteractiveObject>() : anOther->second;
+  }
+
   occ::handle<AIS_Shape> object(int32_t theId) const
   {
     auto anIt = myObjects.find(theId);
@@ -368,6 +417,13 @@ struct occjfx_viewer : public AIS_ViewController
   int32_t idOf(const occ::handle<AIS_InteractiveObject>& theObj) const
   {
     for (const auto& aPair : myObjects)
+    {
+      if (aPair.second == theObj)
+      {
+        return aPair.first;
+      }
+    }
+    for (const auto& aPair : myOthers)
     {
       if (aPair.second == theObj)
       {
@@ -636,6 +692,14 @@ OCCJFX_API int32_t occjfx_viewer_display(occjfx_viewer*         theViewer,
 OCCJFX_API bool occjfx_viewer_remove(occjfx_viewer* theViewer, int32_t theId)
 {
   OCCJFX_GUARD_BEGIN
+  auto anOther = theViewer->myOthers.find(theId);
+  if (anOther != theViewer->myOthers.end())
+  {
+    theViewer->myContext->Remove(anOther->second, false);
+    theViewer->myOthers.erase(anOther);
+    theViewer->invalidate();
+    return true;
+  }
   occ::handle<AIS_Shape> aPrs = theViewer->object(theId);
   if (aPrs.IsNull())
   {
@@ -646,6 +710,96 @@ OCCJFX_API bool occjfx_viewer_remove(occjfx_viewer* theViewer, int32_t theId)
   theViewer->invalidate();
   return true;
   OCCJFX_GUARD_END(false)
+}
+
+OCCJFX_API int32_t occjfx_viewer_display_text(occjfx_viewer* theViewer,
+                                              double         theX,
+                                              double         theY,
+                                              double         theZ,
+                                              const char*    theText,
+                                              double         theR,
+                                              double         theG,
+                                              double         theB,
+                                              double         theHeight,
+                                              int32_t        theHAlign,
+                                              int32_t        theVAlign)
+{
+  OCCJFX_GUARD_BEGIN
+  if (theText == nullptr)
+  {
+    throw Standard_NullObject("occjfx_viewer_display_text: null text");
+  }
+  const Graphic3d_HorizontalTextAlignment aH =
+    theHAlign == 0 ? Graphic3d_HTA_LEFT : theHAlign == 2 ? Graphic3d_HTA_RIGHT : Graphic3d_HTA_CENTER;
+  const Graphic3d_VerticalTextAlignment aV =
+    theVAlign == 0 ? Graphic3d_VTA_BOTTOM : theVAlign == 2 ? Graphic3d_VTA_TOP : Graphic3d_VTA_CENTER;
+  return theViewer->displayText(gp_Pnt(theX, theY, theZ),
+                                TCollection_ExtendedString(theText, true),
+                                rgb(theR, theG, theB),
+                                theHeight,
+                                aH,
+                                aV);
+  OCCJFX_GUARD_END(0)
+}
+
+OCCJFX_API int32_t occjfx_viewer_display_object(occjfx_viewer*             theViewer,
+                                                occ_AIS_InteractiveObject* theObject,
+                                                int32_t                    theDisplayMode,
+                                                bool                       theSelectable)
+{
+  OCCJFX_GUARD_BEGIN
+  occ::handle<AIS_InteractiveObject> anObj(reinterpret_cast<AIS_InteractiveObject*>(theObject));
+  if (anObj.IsNull())
+  {
+    throw Standard_NullObject("occjfx_viewer_display_object: null object");
+  }
+  if (theViewer->idOf(anObj) != 0)
+  {
+    throw Standard_ProgramError("occjfx_viewer_display_object: the object is already displayed");
+  }
+  return theViewer->displayObject(anObj, theDisplayMode, theSelectable);
+  OCCJFX_GUARD_END(0)
+}
+
+OCCJFX_API void occjfx_viewer_attach(occjfx_viewer* theViewer, occ_AIS_InteractiveObject* theObject)
+{
+  OCCJFX_GUARD_BEGIN
+  AIS_InteractiveObject* anObj = reinterpret_cast<AIS_InteractiveObject*>(theObject);
+  if (anObj == nullptr)
+  {
+    throw Standard_NullObject("occjfx_viewer_attach: null object");
+  }
+  // links the object's attributes to the context's default attributes, as Display() does
+  anObj->SetContext(theViewer->myContext);
+  return;
+  OCCJFX_GUARD_END()
+}
+
+OCCJFX_API bool occjfx_viewer_redisplay(occjfx_viewer* theViewer, int32_t theId)
+{
+  OCCJFX_GUARD_BEGIN
+  occ::handle<AIS_InteractiveObject> anObj = theViewer->interactive(theId);
+  if (anObj.IsNull())
+  {
+    return false;
+  }
+  theViewer->myContext->Redisplay(anObj, false);
+  theViewer->invalidate();
+  return true;
+  OCCJFX_GUARD_END(false)
+}
+
+OCCJFX_API occ_AIS_InteractiveObject* occjfx_viewer_object(occjfx_viewer* theViewer, int32_t theId)
+{
+  OCCJFX_GUARD_BEGIN
+  occ::handle<AIS_InteractiveObject> anObj = theViewer->interactive(theId);
+  if (anObj.IsNull())
+  {
+    return nullptr;
+  }
+  anObj->IncrementRefCounter(); // one reference for the caller, released with __delete
+  return reinterpret_cast<occ_AIS_InteractiveObject*>(anObj.get());
+  OCCJFX_GUARD_END(nullptr)
 }
 
 OCCJFX_API bool occjfx_viewer_set_color(occjfx_viewer* theViewer, int32_t theId, double theR, double theG, double theB)
@@ -695,6 +849,7 @@ OCCJFX_API void occjfx_viewer_clear(occjfx_viewer* theViewer)
   OCCJFX_GUARD_BEGIN
   theViewer->myContext->RemoveAll(false);
   theViewer->myObjects.clear();
+  theViewer->myOthers.clear();
   theViewer->myShaders->ResetEntities(); // no attributed object is left
   theViewer->invalidate();
   return;

@@ -34,6 +34,7 @@
     <#case "HANDLE"><#return "Native.ptr(" + p.name + ")">
     <#case "CSTRING"><#return "Native.cstring(arena$, " + p.name + ")">
     <#case "ASCII_STRING"><#return "Native.cstring(arena$, " + p.name + ")">
+    <#case "EXTENDED_STRING"><#return "Native.cstring(arena$, " + p.name + ")">
   </#switch>
   <#stop "unknown parameter category " + t.categoryName>
 </#function>
@@ -46,6 +47,7 @@
     <#case "ENUM"><#return t.javaType + ".fromValue(r$)">
     <#case "CSTRING"><#return "Native.string(r$)">
     <#case "ASCII_STRING"><#return "Native.stringAndFree(r$)">
+    <#case "EXTENDED_STRING"><#return "Native.stringAndFree(r$)">
     <#case "HANDLE"><#return t.javaType + ".fromOwned(r$)">
     <#case "CLASS">
       <#if t.ownershipName == "OWNED"><#return t.javaType + ".fromOwned(r$)">

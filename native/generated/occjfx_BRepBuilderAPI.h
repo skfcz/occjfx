@@ -116,29 +116,45 @@ OCCJFX_API occ_BRepBuilderAPI_MakeEdge* occ_BRepBuilderAPI_MakeEdge__new_9(const
  */
 OCCJFX_API occ_BRepBuilderAPI_MakeEdge* occ_BRepBuilderAPI_MakeEdge__new_10(const occ_gp_Circ* L, const occ_TopoDS_Vertex* V1, const occ_TopoDS_Vertex* V2);
 /**
+ * C++: BRepBuilderAPI_MakeEdge(const gp_Elips & L)
+ */
+OCCJFX_API occ_BRepBuilderAPI_MakeEdge* occ_BRepBuilderAPI_MakeEdge__new_11(const occ_gp_Elips* L);
+/**
+ * C++: BRepBuilderAPI_MakeEdge(const gp_Elips & L, const double p1, const double p2)
+ */
+OCCJFX_API occ_BRepBuilderAPI_MakeEdge* occ_BRepBuilderAPI_MakeEdge__new_12(const occ_gp_Elips* L, double p1, double p2);
+/**
+ * C++: BRepBuilderAPI_MakeEdge(const gp_Elips & L, const gp_Pnt & P1, const gp_Pnt & P2)
+ */
+OCCJFX_API occ_BRepBuilderAPI_MakeEdge* occ_BRepBuilderAPI_MakeEdge__new_13(const occ_gp_Elips* L, const occ_gp_Pnt* P1, const occ_gp_Pnt* P2);
+/**
+ * C++: BRepBuilderAPI_MakeEdge(const gp_Elips & L, const TopoDS_Vertex & V1, const TopoDS_Vertex & V2)
+ */
+OCCJFX_API occ_BRepBuilderAPI_MakeEdge* occ_BRepBuilderAPI_MakeEdge__new_14(const occ_gp_Elips* L, const occ_TopoDS_Vertex* V1, const occ_TopoDS_Vertex* V2);
+/**
  * C++: BRepBuilderAPI_MakeEdge(const occ::handle<Geom_Curve> & L)
  */
-OCCJFX_API occ_BRepBuilderAPI_MakeEdge* occ_BRepBuilderAPI_MakeEdge__new_11(occ_Geom_Curve* L);
+OCCJFX_API occ_BRepBuilderAPI_MakeEdge* occ_BRepBuilderAPI_MakeEdge__new_15(occ_Geom_Curve* L);
 /**
  * C++: BRepBuilderAPI_MakeEdge(const occ::handle<Geom_Curve> & L, const double p1, const double p2)
  */
-OCCJFX_API occ_BRepBuilderAPI_MakeEdge* occ_BRepBuilderAPI_MakeEdge__new_12(occ_Geom_Curve* L, double p1, double p2);
+OCCJFX_API occ_BRepBuilderAPI_MakeEdge* occ_BRepBuilderAPI_MakeEdge__new_16(occ_Geom_Curve* L, double p1, double p2);
 /**
  * C++: BRepBuilderAPI_MakeEdge(const occ::handle<Geom_Curve> & L, const gp_Pnt & P1, const gp_Pnt & P2)
  */
-OCCJFX_API occ_BRepBuilderAPI_MakeEdge* occ_BRepBuilderAPI_MakeEdge__new_13(occ_Geom_Curve* L, const occ_gp_Pnt* P1, const occ_gp_Pnt* P2);
+OCCJFX_API occ_BRepBuilderAPI_MakeEdge* occ_BRepBuilderAPI_MakeEdge__new_17(occ_Geom_Curve* L, const occ_gp_Pnt* P1, const occ_gp_Pnt* P2);
 /**
  * C++: BRepBuilderAPI_MakeEdge(const occ::handle<Geom_Curve> & L, const TopoDS_Vertex & V1, const TopoDS_Vertex & V2)
  */
-OCCJFX_API occ_BRepBuilderAPI_MakeEdge* occ_BRepBuilderAPI_MakeEdge__new_14(occ_Geom_Curve* L, const occ_TopoDS_Vertex* V1, const occ_TopoDS_Vertex* V2);
+OCCJFX_API occ_BRepBuilderAPI_MakeEdge* occ_BRepBuilderAPI_MakeEdge__new_18(occ_Geom_Curve* L, const occ_TopoDS_Vertex* V1, const occ_TopoDS_Vertex* V2);
 /**
  * C++: BRepBuilderAPI_MakeEdge(const occ::handle<Geom_Curve> & L, const gp_Pnt & P1, const gp_Pnt & P2, const double p1, const double p2)
  */
-OCCJFX_API occ_BRepBuilderAPI_MakeEdge* occ_BRepBuilderAPI_MakeEdge__new_15(occ_Geom_Curve* L, const occ_gp_Pnt* P1, const occ_gp_Pnt* P2, double p1, double p2);
+OCCJFX_API occ_BRepBuilderAPI_MakeEdge* occ_BRepBuilderAPI_MakeEdge__new_19(occ_Geom_Curve* L, const occ_gp_Pnt* P1, const occ_gp_Pnt* P2, double p1, double p2);
 /**
  * C++: BRepBuilderAPI_MakeEdge(const occ::handle<Geom_Curve> & L, const TopoDS_Vertex & V1, const TopoDS_Vertex & V2, const double p1, const double p2)
  */
-OCCJFX_API occ_BRepBuilderAPI_MakeEdge* occ_BRepBuilderAPI_MakeEdge__new_16(occ_Geom_Curve* L, const occ_TopoDS_Vertex* V1, const occ_TopoDS_Vertex* V2, double p1, double p2);
+OCCJFX_API occ_BRepBuilderAPI_MakeEdge* occ_BRepBuilderAPI_MakeEdge__new_20(occ_Geom_Curve* L, const occ_TopoDS_Vertex* V1, const occ_TopoDS_Vertex* V2, double p1, double p2);
 /** Deletes a BRepBuilderAPI_MakeEdge (NULL is ignored). */
 OCCJFX_API void occ_BRepBuilderAPI_MakeEdge__delete(occ_BRepBuilderAPI_MakeEdge* self);
 /**

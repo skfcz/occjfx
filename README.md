@@ -226,6 +226,61 @@ view.getViewer().setView(OcctViewer.ViewOrientation.ISO);
 view.getSelection().addListener(...);           // picked shapes
 ```
 
+### Visualization objects from the binding (hybrid API)
+
+The viewer itself (context, view, rendering, picking, attributes, shaders) stays behind the hand
+written `occjfx_viewer` API. The OCCT presentation classes are bound as well, so annotations
+and styles are created in Java and handed to the viewer:
+
+| Bound | For |
+|-------|-----|
+| `AIS_TextLabel`, `AIS_Point`, `AIS_Line`, `AIS_Axis`, `AIS_Plane`, `AIS_Trihedron`, `AIS_Shape`, `AIS_ColoredShape` | annotations, helpers, per sub-shape colors |
+| `PrsDim_LengthDimension`, `PrsDim_AngleDimension`, `PrsDim_RadiusDimension`, `PrsDim_DiameterDimension` | dimensions with arrows and values |
+| `Prs3d_Drawer`, `Prs3d_LineAspect`, `Prs3d_TextAspect`, `Prs3d_PointAspect`, `Prs3d_ArrowAspect`, `Prs3d_ShadingAspect`, `Prs3d_DimensionAspect`, `Prs3d_DatumAspect` | colors, line types and widths, fonts |
+| `gp_Elips`, `Geom_Ellipse`, `GC_MakeEllipse`, `GC_MakeArcOfEllipse` | ellipses and elliptic arcs |
+| `Graphic3d_MaterialAspect` | materials (e.g. no specular reflection: `AIS_Shape.setMaterial`) |
+| `Geom_CartesianPoint`, `Geom_Axis1Placement`, `Geom_Axis2Placement` and the enums they use | arguments of the above |
+
+```java
+PrsDim_LengthDimension dim = new PrsDim_LengthDimension(new gp_Pnt(0, 0, 0), new gp_Pnt(50, 0, 0),
+        new gp_Pln(new gp_Pnt(0, 0, 0), gp.dz()));
+dim.setFlyout(10);
+int dimId = view.display(dim, true);                  // selectable: highlighted and picked as a whole
+
+AIS_TextLabel label = new AIS_TextLabel();
+label.setText("Länge");                               // TCollection_ExtendedString <-> Java String (UTF-8)
+label.setPosition(new gp_Pnt(25, -10, 0));
+int labelId = view.display(label, false);
+
+// the AIS_Shape behind a shape shown with view.display(shape, color): line width, dashes, ...
+AIS_Shape shape = AIS_Shape.downcast(view.object(shapeId));
+shape.setWidth(3);
+shape.attributes().setWireAspect(new Prs3d_LineAspect(color, Aspect_TypeOfLine.Aspect_TOL_DASH, 3));
+view.redisplay(shapeId);                              // after every change of a displayed object
+```
+
+* `display(AIS_InteractiveObject, selectable)` returns an id like `display(shape, color)`;
+  `remove(id)`, `clear()`, `redisplay(id)` and `object(id)` work for all ids. The viewer keeps
+  its own reference, the Java object may be dropped.
+* Change displayed objects only on the viewer (JavaFX) thread, then call `redisplay(id)`.
+* Call `attach(object)` before styling an object that is not displayed yet. Some OCCT setters
+  (`AIS_Plane.setSize`, `AIS_Trihedron.setSize`, ...) read the viewer's default aspects and
+  crash the process on an object that has neither been displayed nor attached.
+* Demo: `AxesLauncher` (tool bars for axis line type and width, plane, trihedron, length and angle
+  dimensions with flyout, arrows, text position and height, 2D/3D text, units; numbered planes
+  across the X axis with their own material and hover highlight, reported to Java through
+  `OcctView.setOnHover` / `hoveredPointProperty`).
+* Demo: `GeometryLauncher` — curves (line, 60° arc, ellipse, NURBS, a closed wire combining
+  them) and surfaces (plane, part of a sphere, cylinder, NURBS) built from Java in
+  `CurveExamples` / `SurfaceExamples`; the driving points (`AIS_Point`, `AIS_TextLabel`) and
+  construction lines can be switched on and off and are drawn in the topmost Z layer.
+* Selectable objects are picked as a whole (picks report their id). For sub-shape picking,
+  attributes and shader highlighting, show shapes with `display(shape, color)` /
+  `displayAttributed(...)` and restyle them through `object(id)`.
+* `displayText(...)` remains as a shortcut for a camera facing label.
+* C: `occjfx_viewer_display_object`, `occjfx_viewer_attach`, `occjfx_viewer_redisplay`,
+  `occjfx_viewer_object`.
+
 ### Using OcctView behind a JavaFX 3D scene
 
 An application can keep its own JavaFX 3D content (axes, labels, gizmos) and let OCCT render the

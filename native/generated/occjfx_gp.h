@@ -451,6 +451,210 @@ OCCJFX_API void occ_gp_XYZ__SetLinearForm_4(occ_gp_XYZ* self, double theA1, cons
 OCCJFX_API void occ_gp_XYZ__SetLinearForm_5(occ_gp_XYZ* self, const occ_gp_XYZ* theXYZ1, const occ_gp_XYZ* theXYZ2);
 
 /* ======================================================================================== */
+/* gp_Pnt */
+/* ======================================================================================== */
+/**
+ * Creates a point with zero coordinates.
+ * C++: gp_Pnt()
+ */
+OCCJFX_API occ_gp_Pnt* occ_gp_Pnt__new(void);
+/**
+ * Creates a point from a XYZ object.
+ * C++: gp_Pnt(const gp_XYZ & theCoord)
+ */
+OCCJFX_API occ_gp_Pnt* occ_gp_Pnt__new_1(const occ_gp_XYZ* theCoord);
+/**
+ * Creates a point with its 3 cartesian's coordinates: theXp, theYp, theZp.
+ * C++: gp_Pnt(const double theXp, const double theYp, const double theZp)
+ */
+OCCJFX_API occ_gp_Pnt* occ_gp_Pnt__new_2(double theXp, double theYp, double theZp);
+/** Deletes a gp_Pnt (NULL is ignored). */
+OCCJFX_API void occ_gp_Pnt__delete(occ_gp_Pnt* self);
+/**
+ * Changes the coordinate of range theIndex:
+ * theIndex = 1 => X is modified
+ * theIndex = 2 => Y is modified
+ * theIndex = 3 => Z is modified
+ * Raised if theIndex != {1, 2, 3}.
+ * C++: void SetCoord(const int theIndex, const double theXi)
+ */
+OCCJFX_API void occ_gp_Pnt__SetCoord(occ_gp_Pnt* self, int32_t theIndex, double theXi);
+/**
+ * For this point, assigns the values theXp, theYp and theZp to its three coordinates.
+ * C++: void SetCoord(const double theXp, const double theYp, const double theZp)
+ */
+OCCJFX_API void occ_gp_Pnt__SetCoord_1(occ_gp_Pnt* self, double theXp, double theYp, double theZp);
+/**
+ * Assigns the given value to the X coordinate of this point.
+ * C++: void SetX(const double theX)
+ */
+OCCJFX_API void occ_gp_Pnt__SetX(occ_gp_Pnt* self, double theX);
+/**
+ * Assigns the given value to the Y coordinate of this point.
+ * C++: void SetY(const double theY)
+ */
+OCCJFX_API void occ_gp_Pnt__SetY(occ_gp_Pnt* self, double theY);
+/**
+ * Assigns the given value to the Z coordinate of this point.
+ * C++: void SetZ(const double theZ)
+ */
+OCCJFX_API void occ_gp_Pnt__SetZ(occ_gp_Pnt* self, double theZ);
+/**
+ * Assigns the three coordinates of theCoord to this point.
+ * C++: void SetXYZ(const gp_XYZ & theCoord)
+ */
+OCCJFX_API void occ_gp_Pnt__SetXYZ(occ_gp_Pnt* self, const occ_gp_XYZ* theCoord);
+/**
+ * Returns the coordinate of corresponding to the value of theIndex :
+ * theIndex = 1 => X is returned
+ * theIndex = 2 => Y is returned
+ * theIndex = 3 => Z is returned
+ * Raises OutOfRange if theIndex != {1, 2, 3}.
+ * Raised if theIndex != {1, 2, 3}.
+ * C++: double Coord(const int theIndex) const
+ */
+OCCJFX_API double occ_gp_Pnt__Coord(const occ_gp_Pnt* self, int32_t theIndex);
+/**
+ * For this point gives its three coordinates theXp, theYp and theZp.
+ * C++: void Coord(double & theXp, double & theYp, double & theZp) const
+ */
+OCCJFX_API void occ_gp_Pnt__Coord_1(const occ_gp_Pnt* self, double* theXp, double* theYp, double* theZp);
+/**
+ * For this point, returns its X coordinate.
+ * C++: double X() const
+ */
+OCCJFX_API double occ_gp_Pnt__X(const occ_gp_Pnt* self);
+/**
+ * For this point, returns its Y coordinate.
+ * C++: double Y() const
+ */
+OCCJFX_API double occ_gp_Pnt__Y(const occ_gp_Pnt* self);
+/**
+ * For this point, returns its Z coordinate.
+ * C++: double Z() const
+ */
+OCCJFX_API double occ_gp_Pnt__Z(const occ_gp_Pnt* self);
+/**
+ * For this point, returns its three coordinates as a XYZ object.
+ * C++: const gp_XYZ & XYZ() const
+ */
+OCCJFX_API occ_gp_XYZ* occ_gp_Pnt__XYZ(const occ_gp_Pnt* self);
+/**
+ * For this point, returns its three coordinates as a XYZ object.
+ * C++: const gp_XYZ & Coord() const
+ */
+OCCJFX_API occ_gp_XYZ* occ_gp_Pnt__Coord_2(const occ_gp_Pnt* self);
+/**
+ * Returns the coordinates of this point.
+ * Note: This syntax allows direct modification of the returned value.
+ * C++: gp_XYZ & ChangeCoord()
+ */
+OCCJFX_API occ_gp_XYZ* occ_gp_Pnt__ChangeCoord(occ_gp_Pnt* self);
+/**
+ * Assigns the result of the following expression to this point
+ * (theAlpha*this + theBeta*theP) / (theAlpha + theBeta)
+ * C++: void BaryCenter(const double theAlpha, const gp_Pnt & theP, const double theBeta)
+ */
+OCCJFX_API void occ_gp_Pnt__BaryCenter(occ_gp_Pnt* self, double theAlpha, const occ_gp_Pnt* theP, double theBeta);
+/**
+ * Comparison
+ * Returns True if the distance between the two points is
+ * lower or equal to theLinearTolerance.
+ * C++: bool IsEqual(const gp_Pnt & theOther, const double theLinearTolerance) const
+ */
+OCCJFX_API bool occ_gp_Pnt__IsEqual(const occ_gp_Pnt* self, const occ_gp_Pnt* theOther, double theLinearTolerance);
+/**
+ * Computes the distance between two points.
+ * C++: double Distance(const gp_Pnt & theOther) const
+ */
+OCCJFX_API double occ_gp_Pnt__Distance(const occ_gp_Pnt* self, const occ_gp_Pnt* theOther);
+/**
+ * Computes the square distance between two points.
+ * C++: double SquareDistance(const gp_Pnt & theOther) const
+ */
+OCCJFX_API double occ_gp_Pnt__SquareDistance(const occ_gp_Pnt* self, const occ_gp_Pnt* theOther);
+/**
+ * Performs the symmetrical transformation of a point
+ * with respect to the point theP which is the center of
+ * the symmetry.
+ * C++: void Mirror(const gp_Pnt & theP)
+ */
+OCCJFX_API void occ_gp_Pnt__Mirror(occ_gp_Pnt* self, const occ_gp_Pnt* theP);
+/**
+ * Performs the symmetrical transformation of a point
+ * with respect to an axis placement which is the axis
+ * of the symmetry.
+ * C++: gp_Pnt Mirrored(const gp_Pnt & theP) const
+ */
+OCCJFX_API occ_gp_Pnt* occ_gp_Pnt__Mirrored(const occ_gp_Pnt* self, const occ_gp_Pnt* theP);
+/**
+ * C++: void Mirror(const gp_Ax1 & theA1)
+ */
+OCCJFX_API void occ_gp_Pnt__Mirror_1(occ_gp_Pnt* self, const occ_gp_Ax1* theA1);
+/**
+ * Performs the symmetrical transformation of a point
+ * with respect to a plane. The axis placement theA2 locates
+ * the plane of the symmetry : (Location, XDirection, YDirection).
+ * C++: gp_Pnt Mirrored(const gp_Ax1 & theA1) const
+ */
+OCCJFX_API occ_gp_Pnt* occ_gp_Pnt__Mirrored_1(const occ_gp_Pnt* self, const occ_gp_Ax1* theA1);
+/**
+ * C++: void Mirror(const gp_Ax2 & theA2)
+ */
+OCCJFX_API void occ_gp_Pnt__Mirror_2(occ_gp_Pnt* self, const occ_gp_Ax2* theA2);
+/**
+ * Rotates a point. theA1 is the axis of the rotation.
+ * theAng is the angular value of the rotation in radians.
+ * C++: gp_Pnt Mirrored(const gp_Ax2 & theA2) const
+ */
+OCCJFX_API occ_gp_Pnt* occ_gp_Pnt__Mirrored_2(const occ_gp_Pnt* self, const occ_gp_Ax2* theA2);
+/**
+ * C++: void Rotate(const gp_Ax1 & theA1, const double theAng)
+ */
+OCCJFX_API void occ_gp_Pnt__Rotate(occ_gp_Pnt* self, const occ_gp_Ax1* theA1, double theAng);
+/**
+ * C++: gp_Pnt Rotated(const gp_Ax1 & theA1, const double theAng) const
+ */
+OCCJFX_API occ_gp_Pnt* occ_gp_Pnt__Rotated(const occ_gp_Pnt* self, const occ_gp_Ax1* theA1, double theAng);
+/**
+ * Scales a point. theS is the scaling value.
+ * C++: void Scale(const gp_Pnt & theP, const double theS)
+ */
+OCCJFX_API void occ_gp_Pnt__Scale(occ_gp_Pnt* self, const occ_gp_Pnt* theP, double theS);
+/**
+ * C++: gp_Pnt Scaled(const gp_Pnt & theP, const double theS) const
+ */
+OCCJFX_API occ_gp_Pnt* occ_gp_Pnt__Scaled(const occ_gp_Pnt* self, const occ_gp_Pnt* theP, double theS);
+/**
+ * Transforms a point with the transformation T.
+ * C++: void Transform(const gp_Trsf & theT)
+ */
+OCCJFX_API void occ_gp_Pnt__Transform(occ_gp_Pnt* self, const occ_gp_Trsf* theT);
+/**
+ * C++: gp_Pnt Transformed(const gp_Trsf & theT) const
+ */
+OCCJFX_API occ_gp_Pnt* occ_gp_Pnt__Transformed(const occ_gp_Pnt* self, const occ_gp_Trsf* theT);
+/**
+ * Translates a point in the direction of the vector theV.
+ * The magnitude of the translation is the vector's magnitude.
+ * C++: void Translate(const gp_Vec & theV)
+ */
+OCCJFX_API void occ_gp_Pnt__Translate(occ_gp_Pnt* self, const occ_gp_Vec* theV);
+/**
+ * C++: gp_Pnt Translated(const gp_Vec & theV) const
+ */
+OCCJFX_API occ_gp_Pnt* occ_gp_Pnt__Translated(const occ_gp_Pnt* self, const occ_gp_Vec* theV);
+/**
+ * Translates a point from the point theP1 to the point theP2.
+ * C++: void Translate(const gp_Pnt & theP1, const gp_Pnt & theP2)
+ */
+OCCJFX_API void occ_gp_Pnt__Translate_1(occ_gp_Pnt* self, const occ_gp_Pnt* theP1, const occ_gp_Pnt* theP2);
+/**
+ * C++: gp_Pnt Translated(const gp_Pnt & theP1, const gp_Pnt & theP2) const
+ */
+OCCJFX_API occ_gp_Pnt* occ_gp_Pnt__Translated_1(const occ_gp_Pnt* self, const occ_gp_Pnt* theP1, const occ_gp_Pnt* theP2);
+
+/* ======================================================================================== */
 /* gp_Trsf */
 /* ======================================================================================== */
 /**
@@ -2502,210 +2706,6 @@ OCCJFX_API void occ_gp_Dir__Transform(occ_gp_Dir* self, const occ_gp_Trsf* theT)
 OCCJFX_API occ_gp_Dir* occ_gp_Dir__Transformed(const occ_gp_Dir* self, const occ_gp_Trsf* theT);
 
 /* ======================================================================================== */
-/* gp_Pnt */
-/* ======================================================================================== */
-/**
- * Creates a point with zero coordinates.
- * C++: gp_Pnt()
- */
-OCCJFX_API occ_gp_Pnt* occ_gp_Pnt__new(void);
-/**
- * Creates a point from a XYZ object.
- * C++: gp_Pnt(const gp_XYZ & theCoord)
- */
-OCCJFX_API occ_gp_Pnt* occ_gp_Pnt__new_1(const occ_gp_XYZ* theCoord);
-/**
- * Creates a point with its 3 cartesian's coordinates: theXp, theYp, theZp.
- * C++: gp_Pnt(const double theXp, const double theYp, const double theZp)
- */
-OCCJFX_API occ_gp_Pnt* occ_gp_Pnt__new_2(double theXp, double theYp, double theZp);
-/** Deletes a gp_Pnt (NULL is ignored). */
-OCCJFX_API void occ_gp_Pnt__delete(occ_gp_Pnt* self);
-/**
- * Changes the coordinate of range theIndex:
- * theIndex = 1 => X is modified
- * theIndex = 2 => Y is modified
- * theIndex = 3 => Z is modified
- * Raised if theIndex != {1, 2, 3}.
- * C++: void SetCoord(const int theIndex, const double theXi)
- */
-OCCJFX_API void occ_gp_Pnt__SetCoord(occ_gp_Pnt* self, int32_t theIndex, double theXi);
-/**
- * For this point, assigns the values theXp, theYp and theZp to its three coordinates.
- * C++: void SetCoord(const double theXp, const double theYp, const double theZp)
- */
-OCCJFX_API void occ_gp_Pnt__SetCoord_1(occ_gp_Pnt* self, double theXp, double theYp, double theZp);
-/**
- * Assigns the given value to the X coordinate of this point.
- * C++: void SetX(const double theX)
- */
-OCCJFX_API void occ_gp_Pnt__SetX(occ_gp_Pnt* self, double theX);
-/**
- * Assigns the given value to the Y coordinate of this point.
- * C++: void SetY(const double theY)
- */
-OCCJFX_API void occ_gp_Pnt__SetY(occ_gp_Pnt* self, double theY);
-/**
- * Assigns the given value to the Z coordinate of this point.
- * C++: void SetZ(const double theZ)
- */
-OCCJFX_API void occ_gp_Pnt__SetZ(occ_gp_Pnt* self, double theZ);
-/**
- * Assigns the three coordinates of theCoord to this point.
- * C++: void SetXYZ(const gp_XYZ & theCoord)
- */
-OCCJFX_API void occ_gp_Pnt__SetXYZ(occ_gp_Pnt* self, const occ_gp_XYZ* theCoord);
-/**
- * Returns the coordinate of corresponding to the value of theIndex :
- * theIndex = 1 => X is returned
- * theIndex = 2 => Y is returned
- * theIndex = 3 => Z is returned
- * Raises OutOfRange if theIndex != {1, 2, 3}.
- * Raised if theIndex != {1, 2, 3}.
- * C++: double Coord(const int theIndex) const
- */
-OCCJFX_API double occ_gp_Pnt__Coord(const occ_gp_Pnt* self, int32_t theIndex);
-/**
- * For this point gives its three coordinates theXp, theYp and theZp.
- * C++: void Coord(double & theXp, double & theYp, double & theZp) const
- */
-OCCJFX_API void occ_gp_Pnt__Coord_1(const occ_gp_Pnt* self, double* theXp, double* theYp, double* theZp);
-/**
- * For this point, returns its X coordinate.
- * C++: double X() const
- */
-OCCJFX_API double occ_gp_Pnt__X(const occ_gp_Pnt* self);
-/**
- * For this point, returns its Y coordinate.
- * C++: double Y() const
- */
-OCCJFX_API double occ_gp_Pnt__Y(const occ_gp_Pnt* self);
-/**
- * For this point, returns its Z coordinate.
- * C++: double Z() const
- */
-OCCJFX_API double occ_gp_Pnt__Z(const occ_gp_Pnt* self);
-/**
- * For this point, returns its three coordinates as a XYZ object.
- * C++: const gp_XYZ & XYZ() const
- */
-OCCJFX_API occ_gp_XYZ* occ_gp_Pnt__XYZ(const occ_gp_Pnt* self);
-/**
- * For this point, returns its three coordinates as a XYZ object.
- * C++: const gp_XYZ & Coord() const
- */
-OCCJFX_API occ_gp_XYZ* occ_gp_Pnt__Coord_2(const occ_gp_Pnt* self);
-/**
- * Returns the coordinates of this point.
- * Note: This syntax allows direct modification of the returned value.
- * C++: gp_XYZ & ChangeCoord()
- */
-OCCJFX_API occ_gp_XYZ* occ_gp_Pnt__ChangeCoord(occ_gp_Pnt* self);
-/**
- * Assigns the result of the following expression to this point
- * (theAlpha*this + theBeta*theP) / (theAlpha + theBeta)
- * C++: void BaryCenter(const double theAlpha, const gp_Pnt & theP, const double theBeta)
- */
-OCCJFX_API void occ_gp_Pnt__BaryCenter(occ_gp_Pnt* self, double theAlpha, const occ_gp_Pnt* theP, double theBeta);
-/**
- * Comparison
- * Returns True if the distance between the two points is
- * lower or equal to theLinearTolerance.
- * C++: bool IsEqual(const gp_Pnt & theOther, const double theLinearTolerance) const
- */
-OCCJFX_API bool occ_gp_Pnt__IsEqual(const occ_gp_Pnt* self, const occ_gp_Pnt* theOther, double theLinearTolerance);
-/**
- * Computes the distance between two points.
- * C++: double Distance(const gp_Pnt & theOther) const
- */
-OCCJFX_API double occ_gp_Pnt__Distance(const occ_gp_Pnt* self, const occ_gp_Pnt* theOther);
-/**
- * Computes the square distance between two points.
- * C++: double SquareDistance(const gp_Pnt & theOther) const
- */
-OCCJFX_API double occ_gp_Pnt__SquareDistance(const occ_gp_Pnt* self, const occ_gp_Pnt* theOther);
-/**
- * Performs the symmetrical transformation of a point
- * with respect to the point theP which is the center of
- * the symmetry.
- * C++: void Mirror(const gp_Pnt & theP)
- */
-OCCJFX_API void occ_gp_Pnt__Mirror(occ_gp_Pnt* self, const occ_gp_Pnt* theP);
-/**
- * Performs the symmetrical transformation of a point
- * with respect to an axis placement which is the axis
- * of the symmetry.
- * C++: gp_Pnt Mirrored(const gp_Pnt & theP) const
- */
-OCCJFX_API occ_gp_Pnt* occ_gp_Pnt__Mirrored(const occ_gp_Pnt* self, const occ_gp_Pnt* theP);
-/**
- * C++: void Mirror(const gp_Ax1 & theA1)
- */
-OCCJFX_API void occ_gp_Pnt__Mirror_1(occ_gp_Pnt* self, const occ_gp_Ax1* theA1);
-/**
- * Performs the symmetrical transformation of a point
- * with respect to a plane. The axis placement theA2 locates
- * the plane of the symmetry : (Location, XDirection, YDirection).
- * C++: gp_Pnt Mirrored(const gp_Ax1 & theA1) const
- */
-OCCJFX_API occ_gp_Pnt* occ_gp_Pnt__Mirrored_1(const occ_gp_Pnt* self, const occ_gp_Ax1* theA1);
-/**
- * C++: void Mirror(const gp_Ax2 & theA2)
- */
-OCCJFX_API void occ_gp_Pnt__Mirror_2(occ_gp_Pnt* self, const occ_gp_Ax2* theA2);
-/**
- * Rotates a point. theA1 is the axis of the rotation.
- * theAng is the angular value of the rotation in radians.
- * C++: gp_Pnt Mirrored(const gp_Ax2 & theA2) const
- */
-OCCJFX_API occ_gp_Pnt* occ_gp_Pnt__Mirrored_2(const occ_gp_Pnt* self, const occ_gp_Ax2* theA2);
-/**
- * C++: void Rotate(const gp_Ax1 & theA1, const double theAng)
- */
-OCCJFX_API void occ_gp_Pnt__Rotate(occ_gp_Pnt* self, const occ_gp_Ax1* theA1, double theAng);
-/**
- * C++: gp_Pnt Rotated(const gp_Ax1 & theA1, const double theAng) const
- */
-OCCJFX_API occ_gp_Pnt* occ_gp_Pnt__Rotated(const occ_gp_Pnt* self, const occ_gp_Ax1* theA1, double theAng);
-/**
- * Scales a point. theS is the scaling value.
- * C++: void Scale(const gp_Pnt & theP, const double theS)
- */
-OCCJFX_API void occ_gp_Pnt__Scale(occ_gp_Pnt* self, const occ_gp_Pnt* theP, double theS);
-/**
- * C++: gp_Pnt Scaled(const gp_Pnt & theP, const double theS) const
- */
-OCCJFX_API occ_gp_Pnt* occ_gp_Pnt__Scaled(const occ_gp_Pnt* self, const occ_gp_Pnt* theP, double theS);
-/**
- * Transforms a point with the transformation T.
- * C++: void Transform(const gp_Trsf & theT)
- */
-OCCJFX_API void occ_gp_Pnt__Transform(occ_gp_Pnt* self, const occ_gp_Trsf* theT);
-/**
- * C++: gp_Pnt Transformed(const gp_Trsf & theT) const
- */
-OCCJFX_API occ_gp_Pnt* occ_gp_Pnt__Transformed(const occ_gp_Pnt* self, const occ_gp_Trsf* theT);
-/**
- * Translates a point in the direction of the vector theV.
- * The magnitude of the translation is the vector's magnitude.
- * C++: void Translate(const gp_Vec & theV)
- */
-OCCJFX_API void occ_gp_Pnt__Translate(occ_gp_Pnt* self, const occ_gp_Vec* theV);
-/**
- * C++: gp_Pnt Translated(const gp_Vec & theV) const
- */
-OCCJFX_API occ_gp_Pnt* occ_gp_Pnt__Translated(const occ_gp_Pnt* self, const occ_gp_Vec* theV);
-/**
- * Translates a point from the point theP1 to the point theP2.
- * C++: void Translate(const gp_Pnt & theP1, const gp_Pnt & theP2)
- */
-OCCJFX_API void occ_gp_Pnt__Translate_1(occ_gp_Pnt* self, const occ_gp_Pnt* theP1, const occ_gp_Pnt* theP2);
-/**
- * C++: gp_Pnt Translated(const gp_Pnt & theP1, const gp_Pnt & theP2) const
- */
-OCCJFX_API occ_gp_Pnt* occ_gp_Pnt__Translated_1(const occ_gp_Pnt* self, const occ_gp_Pnt* theP1, const occ_gp_Pnt* theP2);
-
-/* ======================================================================================== */
 /* gp_Ax1 */
 /* ======================================================================================== */
 /**
@@ -3196,395 +3196,6 @@ OCCJFX_API void occ_gp_Ax2__Translate_1(occ_gp_Ax2* self, const occ_gp_Pnt* theP
 OCCJFX_API occ_gp_Ax2* occ_gp_Ax2__Translated_1(const occ_gp_Ax2* self, const occ_gp_Pnt* theP1, const occ_gp_Pnt* theP2);
 
 /* ======================================================================================== */
-/* gp_Circ */
-/* ======================================================================================== */
-/**
- * Creates an indefinite circle.
- * C++: gp_Circ()
- */
-OCCJFX_API occ_gp_Circ* occ_gp_Circ__new(void);
-/**
- * A2 locates the circle and gives its orientation in 3D space.
- * Warnings:
- * It is not forbidden to create a circle with theRadius = 0.0
- * Raises ConstructionError if theRadius < 0.0
- * C++: gp_Circ(const gp_Ax2 & theA2, const double theRadius)
- */
-OCCJFX_API occ_gp_Circ* occ_gp_Circ__new_1(const occ_gp_Ax2* theA2, double theRadius);
-/** Deletes a gp_Circ (NULL is ignored). */
-OCCJFX_API void occ_gp_Circ__delete(occ_gp_Circ* self);
-/**
- * Changes the main axis of the circle. It is the axis
- * perpendicular to the plane of the circle.
- * Raises ConstructionError if the direction of theA1
- * is parallel to the "XAxis" of the circle.
- * C++: void SetAxis(const gp_Ax1 & theA1)
- */
-OCCJFX_API void occ_gp_Circ__SetAxis(occ_gp_Circ* self, const occ_gp_Ax1* theA1);
-/**
- * Changes the "Location" point (center) of the circle.
- * C++: void SetLocation(const gp_Pnt & theP)
- */
-OCCJFX_API void occ_gp_Circ__SetLocation(occ_gp_Circ* self, const occ_gp_Pnt* theP);
-/**
- * Changes the position of the circle.
- * C++: void SetPosition(const gp_Ax2 & theA2)
- */
-OCCJFX_API void occ_gp_Circ__SetPosition(occ_gp_Circ* self, const occ_gp_Ax2* theA2);
-/**
- * Modifies the radius of this circle.
- * Warning: This class does not prevent the creation of a circle where theRadius is null.
- * Exceptions
- * Standard_ConstructionError if theRadius is negative.
- * C++: void SetRadius(const double theRadius)
- */
-OCCJFX_API void occ_gp_Circ__SetRadius(occ_gp_Circ* self, double theRadius);
-/**
- * Computes the area of the circle.
- * C++: double Area() const
- */
-OCCJFX_API double occ_gp_Circ__Area(const occ_gp_Circ* self);
-/**
- * Returns the main axis of the circle.
- * It is the axis perpendicular to the plane of the circle,
- * passing through the "Location" point (center) of the circle.
- * C++: const gp_Ax1 & Axis() const
- */
-OCCJFX_API occ_gp_Ax1* occ_gp_Circ__Axis(const occ_gp_Circ* self);
-/**
- * Computes the circumference of the circle.
- * C++: double Length() const
- */
-OCCJFX_API double occ_gp_Circ__Length(const occ_gp_Circ* self);
-/**
- * Returns the center of the circle. It is the
- * "Location" point of the local coordinate system
- * of the circle
- * C++: const gp_Pnt & Location() const
- */
-OCCJFX_API occ_gp_Pnt* occ_gp_Circ__Location(const occ_gp_Circ* self);
-/**
- * Returns the position of the circle.
- * It is the local coordinate system of the circle.
- * C++: const gp_Ax2 & Position() const
- */
-OCCJFX_API occ_gp_Ax2* occ_gp_Circ__Position(const occ_gp_Circ* self);
-/**
- * Returns the radius of this circle.
- * C++: double Radius() const
- */
-OCCJFX_API double occ_gp_Circ__Radius(const occ_gp_Circ* self);
-/**
- * Returns the "XAxis" of the circle.
- * This axis is perpendicular to the axis of the conic.
- * This axis and the "Yaxis" define the plane of the conic.
- * C++: gp_Ax1 XAxis() const
- */
-OCCJFX_API occ_gp_Ax1* occ_gp_Circ__XAxis(const occ_gp_Circ* self);
-/**
- * Returns the "YAxis" of the circle.
- * This axis and the "Xaxis" define the plane of the conic.
- * The "YAxis" is perpendicular to the "Xaxis".
- * C++: gp_Ax1 YAxis() const
- */
-OCCJFX_API occ_gp_Ax1* occ_gp_Circ__YAxis(const occ_gp_Circ* self);
-/**
- * Computes the minimum of distance between the point theP and
- * any point on the circumference of the circle.
- * C++: double Distance(const gp_Pnt & theP) const
- */
-OCCJFX_API double occ_gp_Circ__Distance(const occ_gp_Circ* self, const occ_gp_Pnt* theP);
-/**
- * Computes the square distance between <me> and the point theP.
- * C++: double SquareDistance(const gp_Pnt & theP) const
- */
-OCCJFX_API double occ_gp_Circ__SquareDistance(const occ_gp_Circ* self, const occ_gp_Pnt* theP);
-/**
- * Returns True if the point theP is on the circumference.
- * The distance between <me> and <theP> must be lower or
- * equal to theLinearTolerance.
- * C++: bool Contains(const gp_Pnt & theP, const double theLinearTolerance) const
- */
-OCCJFX_API bool occ_gp_Circ__Contains(const occ_gp_Circ* self, const occ_gp_Pnt* theP, double theLinearTolerance);
-/**
- * C++: void Mirror(const gp_Pnt & theP)
- */
-OCCJFX_API void occ_gp_Circ__Mirror(occ_gp_Circ* self, const occ_gp_Pnt* theP);
-/**
- * Performs the symmetrical transformation of a circle
- * with respect to the point theP which is the center of the
- * symmetry.
- * C++: gp_Circ Mirrored(const gp_Pnt & theP) const
- */
-OCCJFX_API occ_gp_Circ* occ_gp_Circ__Mirrored(const occ_gp_Circ* self, const occ_gp_Pnt* theP);
-/**
- * C++: void Mirror(const gp_Ax1 & theA1)
- */
-OCCJFX_API void occ_gp_Circ__Mirror_1(occ_gp_Circ* self, const occ_gp_Ax1* theA1);
-/**
- * Performs the symmetrical transformation of a circle with
- * respect to an axis placement which is the axis of the
- * symmetry.
- * C++: gp_Circ Mirrored(const gp_Ax1 & theA1) const
- */
-OCCJFX_API occ_gp_Circ* occ_gp_Circ__Mirrored_1(const occ_gp_Circ* self, const occ_gp_Ax1* theA1);
-/**
- * C++: void Mirror(const gp_Ax2 & theA2)
- */
-OCCJFX_API void occ_gp_Circ__Mirror_2(occ_gp_Circ* self, const occ_gp_Ax2* theA2);
-/**
- * Performs the symmetrical transformation of a circle with respect
- * to a plane. The axis placement theA2 locates the plane of the
- * of the symmetry : (Location, XDirection, YDirection).
- * C++: gp_Circ Mirrored(const gp_Ax2 & theA2) const
- */
-OCCJFX_API occ_gp_Circ* occ_gp_Circ__Mirrored_2(const occ_gp_Circ* self, const occ_gp_Ax2* theA2);
-/**
- * C++: void Rotate(const gp_Ax1 & theA1, const double theAng)
- */
-OCCJFX_API void occ_gp_Circ__Rotate(occ_gp_Circ* self, const occ_gp_Ax1* theA1, double theAng);
-/**
- * Rotates a circle. theA1 is the axis of the rotation.
- * theAng is the angular value of the rotation in radians.
- * C++: gp_Circ Rotated(const gp_Ax1 & theA1, const double theAng) const
- */
-OCCJFX_API occ_gp_Circ* occ_gp_Circ__Rotated(const occ_gp_Circ* self, const occ_gp_Ax1* theA1, double theAng);
-/**
- * C++: void Scale(const gp_Pnt & theP, const double theS)
- */
-OCCJFX_API void occ_gp_Circ__Scale(occ_gp_Circ* self, const occ_gp_Pnt* theP, double theS);
-/**
- * Scales a circle. theS is the scaling value.
- * Warnings :
- * If theS is negative the radius stay positive but
- * the "XAxis" and the "YAxis" are reversed as for
- * an ellipse.
- * C++: gp_Circ Scaled(const gp_Pnt & theP, const double theS) const
- */
-OCCJFX_API occ_gp_Circ* occ_gp_Circ__Scaled(const occ_gp_Circ* self, const occ_gp_Pnt* theP, double theS);
-/**
- * C++: void Transform(const gp_Trsf & theT)
- */
-OCCJFX_API void occ_gp_Circ__Transform(occ_gp_Circ* self, const occ_gp_Trsf* theT);
-/**
- * Transforms a circle with the transformation theT from class Trsf.
- * C++: gp_Circ Transformed(const gp_Trsf & theT) const
- */
-OCCJFX_API occ_gp_Circ* occ_gp_Circ__Transformed(const occ_gp_Circ* self, const occ_gp_Trsf* theT);
-/**
- * C++: void Translate(const gp_Vec & theV)
- */
-OCCJFX_API void occ_gp_Circ__Translate(occ_gp_Circ* self, const occ_gp_Vec* theV);
-/**
- * Translates a circle in the direction of the vector theV.
- * The magnitude of the translation is the vector's magnitude.
- * C++: gp_Circ Translated(const gp_Vec & theV) const
- */
-OCCJFX_API occ_gp_Circ* occ_gp_Circ__Translated(const occ_gp_Circ* self, const occ_gp_Vec* theV);
-/**
- * C++: void Translate(const gp_Pnt & theP1, const gp_Pnt & theP2)
- */
-OCCJFX_API void occ_gp_Circ__Translate_1(occ_gp_Circ* self, const occ_gp_Pnt* theP1, const occ_gp_Pnt* theP2);
-/**
- * Translates a circle from the point theP1 to the point theP2.
- * C++: gp_Circ Translated(const gp_Pnt & theP1, const gp_Pnt & theP2) const
- */
-OCCJFX_API occ_gp_Circ* occ_gp_Circ__Translated_1(const occ_gp_Circ* self, const occ_gp_Pnt* theP1, const occ_gp_Pnt* theP2);
-
-/* ======================================================================================== */
-/* gp_Lin */
-/* ======================================================================================== */
-/**
- * Creates a Line corresponding to Z axis of the
- * reference coordinate system.
- * C++: gp_Lin()
- */
-OCCJFX_API occ_gp_Lin* occ_gp_Lin__new(void);
-/**
- * Creates a line defined by axis theA1.
- * C++: gp_Lin(const gp_Ax1 & theA1)
- */
-OCCJFX_API occ_gp_Lin* occ_gp_Lin__new_1(const occ_gp_Ax1* theA1);
-/**
- * Creates a line passing through point theP and parallel to
- * vector theV (theP and theV are, respectively, the origin and
- * the unit vector of the positioning axis of the line).
- * C++: gp_Lin(const gp_Pnt & theP, const gp_Dir & theV)
- */
-OCCJFX_API occ_gp_Lin* occ_gp_Lin__new_2(const occ_gp_Pnt* theP, const occ_gp_Dir* theV);
-/** Deletes a gp_Lin (NULL is ignored). */
-OCCJFX_API void occ_gp_Lin__delete(occ_gp_Lin* self);
-/**
- * C++: void Reverse()
- */
-OCCJFX_API void occ_gp_Lin__Reverse(occ_gp_Lin* self);
-/**
- * Reverses the direction of the line.
- * Note:
- * -   Reverse assigns the result to this line, while
- * -   Reversed creates a new one.
- * C++: gp_Lin Reversed() const
- */
-OCCJFX_API occ_gp_Lin* occ_gp_Lin__Reversed(const occ_gp_Lin* self);
-/**
- * Changes the direction of the line.
- * C++: void SetDirection(const gp_Dir & theV)
- */
-OCCJFX_API void occ_gp_Lin__SetDirection(occ_gp_Lin* self, const occ_gp_Dir* theV);
-/**
- * Changes the location point (origin) of the line.
- * C++: void SetLocation(const gp_Pnt & theP)
- */
-OCCJFX_API void occ_gp_Lin__SetLocation(occ_gp_Lin* self, const occ_gp_Pnt* theP);
-/**
- * Complete redefinition of the line.
- * The "Location" point of <theA1> is the origin of the line.
- * The "Direction" of <theA1> is the direction of the line.
- * C++: void SetPosition(const gp_Ax1 & theA1)
- */
-OCCJFX_API void occ_gp_Lin__SetPosition(occ_gp_Lin* self, const occ_gp_Ax1* theA1);
-/**
- * Returns the direction of the line.
- * C++: const gp_Dir & Direction() const
- */
-OCCJFX_API occ_gp_Dir* occ_gp_Lin__Direction(const occ_gp_Lin* self);
-/**
- * Returns the location point (origin) of the line.
- * C++: const gp_Pnt & Location() const
- */
-OCCJFX_API occ_gp_Pnt* occ_gp_Lin__Location(const occ_gp_Lin* self);
-/**
- * Returns the axis placement one axis with the same
- * location and direction as <me>.
- * C++: const gp_Ax1 & Position() const
- */
-OCCJFX_API occ_gp_Ax1* occ_gp_Lin__Position(const occ_gp_Lin* self);
-/**
- * Computes the angle between two lines in radians.
- * C++: double Angle(const gp_Lin & theOther) const
- */
-OCCJFX_API double occ_gp_Lin__Angle(const occ_gp_Lin* self, const occ_gp_Lin* theOther);
-/**
- * Returns true if this line contains the point theP, that is, if the
- * distance between point theP and this line is less than or
- * equal to theLinearTolerance..
- * C++: bool Contains(const gp_Pnt & theP, const double theLinearTolerance) const
- */
-OCCJFX_API bool occ_gp_Lin__Contains(const occ_gp_Lin* self, const occ_gp_Pnt* theP, double theLinearTolerance);
-/**
- * Computes the distance between <me> and the point theP.
- * C++: double Distance(const gp_Pnt & theP) const
- */
-OCCJFX_API double occ_gp_Lin__Distance(const occ_gp_Lin* self, const occ_gp_Pnt* theP);
-/**
- * Computes the distance between two lines.
- * C++: double Distance(const gp_Lin & theOther) const
- */
-OCCJFX_API double occ_gp_Lin__Distance_1(const occ_gp_Lin* self, const occ_gp_Lin* theOther);
-/**
- * Computes the square distance between <me> and the point theP.
- * C++: double SquareDistance(const gp_Pnt & theP) const
- */
-OCCJFX_API double occ_gp_Lin__SquareDistance(const occ_gp_Lin* self, const occ_gp_Pnt* theP);
-/**
- * Computes the square distance between two lines.
- * C++: double SquareDistance(const gp_Lin & theOther) const
- */
-OCCJFX_API double occ_gp_Lin__SquareDistance_1(const occ_gp_Lin* self, const occ_gp_Lin* theOther);
-/**
- * Computes the line normal to the direction of <me>, passing
- * through the point theP. Raises ConstructionError
- * if the distance between <me> and the point theP is lower
- * or equal to Resolution from gp because there is an infinity of
- * solutions in 3D space.
- * C++: gp_Lin Normal(const gp_Pnt & theP) const
- */
-OCCJFX_API occ_gp_Lin* occ_gp_Lin__Normal(const occ_gp_Lin* self, const occ_gp_Pnt* theP);
-/**
- * C++: void Mirror(const gp_Pnt & theP)
- */
-OCCJFX_API void occ_gp_Lin__Mirror(occ_gp_Lin* self, const occ_gp_Pnt* theP);
-/**
- * Performs the symmetrical transformation of a line
- * with respect to the point theP which is the center of
- * the symmetry.
- * C++: gp_Lin Mirrored(const gp_Pnt & theP) const
- */
-OCCJFX_API occ_gp_Lin* occ_gp_Lin__Mirrored(const occ_gp_Lin* self, const occ_gp_Pnt* theP);
-/**
- * C++: void Mirror(const gp_Ax1 & theA1)
- */
-OCCJFX_API void occ_gp_Lin__Mirror_1(occ_gp_Lin* self, const occ_gp_Ax1* theA1);
-/**
- * Performs the symmetrical transformation of a line
- * with respect to an axis placement which is the axis
- * of the symmetry.
- * C++: gp_Lin Mirrored(const gp_Ax1 & theA1) const
- */
-OCCJFX_API occ_gp_Lin* occ_gp_Lin__Mirrored_1(const occ_gp_Lin* self, const occ_gp_Ax1* theA1);
-/**
- * C++: void Mirror(const gp_Ax2 & theA2)
- */
-OCCJFX_API void occ_gp_Lin__Mirror_2(occ_gp_Lin* self, const occ_gp_Ax2* theA2);
-/**
- * Performs the symmetrical transformation of a line
- * with respect to a plane. The axis placement <theA2>
- * locates the plane of the symmetry:
- * (Location, XDirection, YDirection).
- * C++: gp_Lin Mirrored(const gp_Ax2 & theA2) const
- */
-OCCJFX_API occ_gp_Lin* occ_gp_Lin__Mirrored_2(const occ_gp_Lin* self, const occ_gp_Ax2* theA2);
-/**
- * C++: void Rotate(const gp_Ax1 & theA1, const double theAng)
- */
-OCCJFX_API void occ_gp_Lin__Rotate(occ_gp_Lin* self, const occ_gp_Ax1* theA1, double theAng);
-/**
- * Rotates a line. A1 is the axis of the rotation.
- * Ang is the angular value of the rotation in radians.
- * C++: gp_Lin Rotated(const gp_Ax1 & theA1, const double theAng) const
- */
-OCCJFX_API occ_gp_Lin* occ_gp_Lin__Rotated(const occ_gp_Lin* self, const occ_gp_Ax1* theA1, double theAng);
-/**
- * C++: void Scale(const gp_Pnt & theP, const double theS)
- */
-OCCJFX_API void occ_gp_Lin__Scale(occ_gp_Lin* self, const occ_gp_Pnt* theP, double theS);
-/**
- * Scales a line. theS is the scaling value.
- * The "Location" point (origin) of the line is modified.
- * The "Direction" is reversed if the scale is negative.
- * C++: gp_Lin Scaled(const gp_Pnt & theP, const double theS) const
- */
-OCCJFX_API occ_gp_Lin* occ_gp_Lin__Scaled(const occ_gp_Lin* self, const occ_gp_Pnt* theP, double theS);
-/**
- * C++: void Transform(const gp_Trsf & theT)
- */
-OCCJFX_API void occ_gp_Lin__Transform(occ_gp_Lin* self, const occ_gp_Trsf* theT);
-/**
- * Transforms a line with the transformation theT from class Trsf.
- * C++: gp_Lin Transformed(const gp_Trsf & theT) const
- */
-OCCJFX_API occ_gp_Lin* occ_gp_Lin__Transformed(const occ_gp_Lin* self, const occ_gp_Trsf* theT);
-/**
- * C++: void Translate(const gp_Vec & theV)
- */
-OCCJFX_API void occ_gp_Lin__Translate(occ_gp_Lin* self, const occ_gp_Vec* theV);
-/**
- * Translates a line in the direction of the vector theV.
- * The magnitude of the translation is the vector's magnitude.
- * C++: gp_Lin Translated(const gp_Vec & theV) const
- */
-OCCJFX_API occ_gp_Lin* occ_gp_Lin__Translated(const occ_gp_Lin* self, const occ_gp_Vec* theV);
-/**
- * C++: void Translate(const gp_Pnt & theP1, const gp_Pnt & theP2)
- */
-OCCJFX_API void occ_gp_Lin__Translate_1(occ_gp_Lin* self, const occ_gp_Pnt* theP1, const occ_gp_Pnt* theP2);
-/**
- * Translates a line from the point theP1 to the point theP2.
- * C++: gp_Lin Translated(const gp_Pnt & theP1, const gp_Pnt & theP2) const
- */
-OCCJFX_API occ_gp_Lin* occ_gp_Lin__Translated_1(const occ_gp_Lin* self, const occ_gp_Pnt* theP1, const occ_gp_Pnt* theP2);
-
-/* ======================================================================================== */
 /* gp_Ax3 */
 /* ======================================================================================== */
 /**
@@ -3868,6 +3479,199 @@ OCCJFX_API void occ_gp_Ax3__Translate_1(occ_gp_Ax3* self, const occ_gp_Pnt* theP
 OCCJFX_API occ_gp_Ax3* occ_gp_Ax3__Translated_1(const occ_gp_Ax3* self, const occ_gp_Pnt* theP1, const occ_gp_Pnt* theP2);
 
 /* ======================================================================================== */
+/* gp_Lin */
+/* ======================================================================================== */
+/**
+ * Creates a Line corresponding to Z axis of the
+ * reference coordinate system.
+ * C++: gp_Lin()
+ */
+OCCJFX_API occ_gp_Lin* occ_gp_Lin__new(void);
+/**
+ * Creates a line defined by axis theA1.
+ * C++: gp_Lin(const gp_Ax1 & theA1)
+ */
+OCCJFX_API occ_gp_Lin* occ_gp_Lin__new_1(const occ_gp_Ax1* theA1);
+/**
+ * Creates a line passing through point theP and parallel to
+ * vector theV (theP and theV are, respectively, the origin and
+ * the unit vector of the positioning axis of the line).
+ * C++: gp_Lin(const gp_Pnt & theP, const gp_Dir & theV)
+ */
+OCCJFX_API occ_gp_Lin* occ_gp_Lin__new_2(const occ_gp_Pnt* theP, const occ_gp_Dir* theV);
+/** Deletes a gp_Lin (NULL is ignored). */
+OCCJFX_API void occ_gp_Lin__delete(occ_gp_Lin* self);
+/**
+ * C++: void Reverse()
+ */
+OCCJFX_API void occ_gp_Lin__Reverse(occ_gp_Lin* self);
+/**
+ * Reverses the direction of the line.
+ * Note:
+ * -   Reverse assigns the result to this line, while
+ * -   Reversed creates a new one.
+ * C++: gp_Lin Reversed() const
+ */
+OCCJFX_API occ_gp_Lin* occ_gp_Lin__Reversed(const occ_gp_Lin* self);
+/**
+ * Changes the direction of the line.
+ * C++: void SetDirection(const gp_Dir & theV)
+ */
+OCCJFX_API void occ_gp_Lin__SetDirection(occ_gp_Lin* self, const occ_gp_Dir* theV);
+/**
+ * Changes the location point (origin) of the line.
+ * C++: void SetLocation(const gp_Pnt & theP)
+ */
+OCCJFX_API void occ_gp_Lin__SetLocation(occ_gp_Lin* self, const occ_gp_Pnt* theP);
+/**
+ * Complete redefinition of the line.
+ * The "Location" point of <theA1> is the origin of the line.
+ * The "Direction" of <theA1> is the direction of the line.
+ * C++: void SetPosition(const gp_Ax1 & theA1)
+ */
+OCCJFX_API void occ_gp_Lin__SetPosition(occ_gp_Lin* self, const occ_gp_Ax1* theA1);
+/**
+ * Returns the direction of the line.
+ * C++: const gp_Dir & Direction() const
+ */
+OCCJFX_API occ_gp_Dir* occ_gp_Lin__Direction(const occ_gp_Lin* self);
+/**
+ * Returns the location point (origin) of the line.
+ * C++: const gp_Pnt & Location() const
+ */
+OCCJFX_API occ_gp_Pnt* occ_gp_Lin__Location(const occ_gp_Lin* self);
+/**
+ * Returns the axis placement one axis with the same
+ * location and direction as <me>.
+ * C++: const gp_Ax1 & Position() const
+ */
+OCCJFX_API occ_gp_Ax1* occ_gp_Lin__Position(const occ_gp_Lin* self);
+/**
+ * Computes the angle between two lines in radians.
+ * C++: double Angle(const gp_Lin & theOther) const
+ */
+OCCJFX_API double occ_gp_Lin__Angle(const occ_gp_Lin* self, const occ_gp_Lin* theOther);
+/**
+ * Returns true if this line contains the point theP, that is, if the
+ * distance between point theP and this line is less than or
+ * equal to theLinearTolerance..
+ * C++: bool Contains(const gp_Pnt & theP, const double theLinearTolerance) const
+ */
+OCCJFX_API bool occ_gp_Lin__Contains(const occ_gp_Lin* self, const occ_gp_Pnt* theP, double theLinearTolerance);
+/**
+ * Computes the distance between <me> and the point theP.
+ * C++: double Distance(const gp_Pnt & theP) const
+ */
+OCCJFX_API double occ_gp_Lin__Distance(const occ_gp_Lin* self, const occ_gp_Pnt* theP);
+/**
+ * Computes the distance between two lines.
+ * C++: double Distance(const gp_Lin & theOther) const
+ */
+OCCJFX_API double occ_gp_Lin__Distance_1(const occ_gp_Lin* self, const occ_gp_Lin* theOther);
+/**
+ * Computes the square distance between <me> and the point theP.
+ * C++: double SquareDistance(const gp_Pnt & theP) const
+ */
+OCCJFX_API double occ_gp_Lin__SquareDistance(const occ_gp_Lin* self, const occ_gp_Pnt* theP);
+/**
+ * Computes the square distance between two lines.
+ * C++: double SquareDistance(const gp_Lin & theOther) const
+ */
+OCCJFX_API double occ_gp_Lin__SquareDistance_1(const occ_gp_Lin* self, const occ_gp_Lin* theOther);
+/**
+ * Computes the line normal to the direction of <me>, passing
+ * through the point theP. Raises ConstructionError
+ * if the distance between <me> and the point theP is lower
+ * or equal to Resolution from gp because there is an infinity of
+ * solutions in 3D space.
+ * C++: gp_Lin Normal(const gp_Pnt & theP) const
+ */
+OCCJFX_API occ_gp_Lin* occ_gp_Lin__Normal(const occ_gp_Lin* self, const occ_gp_Pnt* theP);
+/**
+ * C++: void Mirror(const gp_Pnt & theP)
+ */
+OCCJFX_API void occ_gp_Lin__Mirror(occ_gp_Lin* self, const occ_gp_Pnt* theP);
+/**
+ * Performs the symmetrical transformation of a line
+ * with respect to the point theP which is the center of
+ * the symmetry.
+ * C++: gp_Lin Mirrored(const gp_Pnt & theP) const
+ */
+OCCJFX_API occ_gp_Lin* occ_gp_Lin__Mirrored(const occ_gp_Lin* self, const occ_gp_Pnt* theP);
+/**
+ * C++: void Mirror(const gp_Ax1 & theA1)
+ */
+OCCJFX_API void occ_gp_Lin__Mirror_1(occ_gp_Lin* self, const occ_gp_Ax1* theA1);
+/**
+ * Performs the symmetrical transformation of a line
+ * with respect to an axis placement which is the axis
+ * of the symmetry.
+ * C++: gp_Lin Mirrored(const gp_Ax1 & theA1) const
+ */
+OCCJFX_API occ_gp_Lin* occ_gp_Lin__Mirrored_1(const occ_gp_Lin* self, const occ_gp_Ax1* theA1);
+/**
+ * C++: void Mirror(const gp_Ax2 & theA2)
+ */
+OCCJFX_API void occ_gp_Lin__Mirror_2(occ_gp_Lin* self, const occ_gp_Ax2* theA2);
+/**
+ * Performs the symmetrical transformation of a line
+ * with respect to a plane. The axis placement <theA2>
+ * locates the plane of the symmetry:
+ * (Location, XDirection, YDirection).
+ * C++: gp_Lin Mirrored(const gp_Ax2 & theA2) const
+ */
+OCCJFX_API occ_gp_Lin* occ_gp_Lin__Mirrored_2(const occ_gp_Lin* self, const occ_gp_Ax2* theA2);
+/**
+ * C++: void Rotate(const gp_Ax1 & theA1, const double theAng)
+ */
+OCCJFX_API void occ_gp_Lin__Rotate(occ_gp_Lin* self, const occ_gp_Ax1* theA1, double theAng);
+/**
+ * Rotates a line. A1 is the axis of the rotation.
+ * Ang is the angular value of the rotation in radians.
+ * C++: gp_Lin Rotated(const gp_Ax1 & theA1, const double theAng) const
+ */
+OCCJFX_API occ_gp_Lin* occ_gp_Lin__Rotated(const occ_gp_Lin* self, const occ_gp_Ax1* theA1, double theAng);
+/**
+ * C++: void Scale(const gp_Pnt & theP, const double theS)
+ */
+OCCJFX_API void occ_gp_Lin__Scale(occ_gp_Lin* self, const occ_gp_Pnt* theP, double theS);
+/**
+ * Scales a line. theS is the scaling value.
+ * The "Location" point (origin) of the line is modified.
+ * The "Direction" is reversed if the scale is negative.
+ * C++: gp_Lin Scaled(const gp_Pnt & theP, const double theS) const
+ */
+OCCJFX_API occ_gp_Lin* occ_gp_Lin__Scaled(const occ_gp_Lin* self, const occ_gp_Pnt* theP, double theS);
+/**
+ * C++: void Transform(const gp_Trsf & theT)
+ */
+OCCJFX_API void occ_gp_Lin__Transform(occ_gp_Lin* self, const occ_gp_Trsf* theT);
+/**
+ * Transforms a line with the transformation theT from class Trsf.
+ * C++: gp_Lin Transformed(const gp_Trsf & theT) const
+ */
+OCCJFX_API occ_gp_Lin* occ_gp_Lin__Transformed(const occ_gp_Lin* self, const occ_gp_Trsf* theT);
+/**
+ * C++: void Translate(const gp_Vec & theV)
+ */
+OCCJFX_API void occ_gp_Lin__Translate(occ_gp_Lin* self, const occ_gp_Vec* theV);
+/**
+ * Translates a line in the direction of the vector theV.
+ * The magnitude of the translation is the vector's magnitude.
+ * C++: gp_Lin Translated(const gp_Vec & theV) const
+ */
+OCCJFX_API occ_gp_Lin* occ_gp_Lin__Translated(const occ_gp_Lin* self, const occ_gp_Vec* theV);
+/**
+ * C++: void Translate(const gp_Pnt & theP1, const gp_Pnt & theP2)
+ */
+OCCJFX_API void occ_gp_Lin__Translate_1(occ_gp_Lin* self, const occ_gp_Pnt* theP1, const occ_gp_Pnt* theP2);
+/**
+ * Translates a line from the point theP1 to the point theP2.
+ * C++: gp_Lin Translated(const gp_Pnt & theP1, const gp_Pnt & theP2) const
+ */
+OCCJFX_API occ_gp_Lin* occ_gp_Lin__Translated_1(const occ_gp_Lin* self, const occ_gp_Pnt* theP1, const occ_gp_Pnt* theP2);
+
+/* ======================================================================================== */
 /* gp_Pln */
 /* ======================================================================================== */
 /**
@@ -4148,6 +3952,447 @@ OCCJFX_API void occ_gp_Pln__Translate_1(occ_gp_Pln* self, const occ_gp_Pnt* theP
  * C++: gp_Pln Translated(const gp_Pnt & theP1, const gp_Pnt & theP2) const
  */
 OCCJFX_API occ_gp_Pln* occ_gp_Pln__Translated_1(const occ_gp_Pln* self, const occ_gp_Pnt* theP1, const occ_gp_Pnt* theP2);
+
+/* ======================================================================================== */
+/* gp_Circ */
+/* ======================================================================================== */
+/**
+ * Creates an indefinite circle.
+ * C++: gp_Circ()
+ */
+OCCJFX_API occ_gp_Circ* occ_gp_Circ__new(void);
+/**
+ * A2 locates the circle and gives its orientation in 3D space.
+ * Warnings:
+ * It is not forbidden to create a circle with theRadius = 0.0
+ * Raises ConstructionError if theRadius < 0.0
+ * C++: gp_Circ(const gp_Ax2 & theA2, const double theRadius)
+ */
+OCCJFX_API occ_gp_Circ* occ_gp_Circ__new_1(const occ_gp_Ax2* theA2, double theRadius);
+/** Deletes a gp_Circ (NULL is ignored). */
+OCCJFX_API void occ_gp_Circ__delete(occ_gp_Circ* self);
+/**
+ * Changes the main axis of the circle. It is the axis
+ * perpendicular to the plane of the circle.
+ * Raises ConstructionError if the direction of theA1
+ * is parallel to the "XAxis" of the circle.
+ * C++: void SetAxis(const gp_Ax1 & theA1)
+ */
+OCCJFX_API void occ_gp_Circ__SetAxis(occ_gp_Circ* self, const occ_gp_Ax1* theA1);
+/**
+ * Changes the "Location" point (center) of the circle.
+ * C++: void SetLocation(const gp_Pnt & theP)
+ */
+OCCJFX_API void occ_gp_Circ__SetLocation(occ_gp_Circ* self, const occ_gp_Pnt* theP);
+/**
+ * Changes the position of the circle.
+ * C++: void SetPosition(const gp_Ax2 & theA2)
+ */
+OCCJFX_API void occ_gp_Circ__SetPosition(occ_gp_Circ* self, const occ_gp_Ax2* theA2);
+/**
+ * Modifies the radius of this circle.
+ * Warning: This class does not prevent the creation of a circle where theRadius is null.
+ * Exceptions
+ * Standard_ConstructionError if theRadius is negative.
+ * C++: void SetRadius(const double theRadius)
+ */
+OCCJFX_API void occ_gp_Circ__SetRadius(occ_gp_Circ* self, double theRadius);
+/**
+ * Computes the area of the circle.
+ * C++: double Area() const
+ */
+OCCJFX_API double occ_gp_Circ__Area(const occ_gp_Circ* self);
+/**
+ * Returns the main axis of the circle.
+ * It is the axis perpendicular to the plane of the circle,
+ * passing through the "Location" point (center) of the circle.
+ * C++: const gp_Ax1 & Axis() const
+ */
+OCCJFX_API occ_gp_Ax1* occ_gp_Circ__Axis(const occ_gp_Circ* self);
+/**
+ * Computes the circumference of the circle.
+ * C++: double Length() const
+ */
+OCCJFX_API double occ_gp_Circ__Length(const occ_gp_Circ* self);
+/**
+ * Returns the center of the circle. It is the
+ * "Location" point of the local coordinate system
+ * of the circle
+ * C++: const gp_Pnt & Location() const
+ */
+OCCJFX_API occ_gp_Pnt* occ_gp_Circ__Location(const occ_gp_Circ* self);
+/**
+ * Returns the position of the circle.
+ * It is the local coordinate system of the circle.
+ * C++: const gp_Ax2 & Position() const
+ */
+OCCJFX_API occ_gp_Ax2* occ_gp_Circ__Position(const occ_gp_Circ* self);
+/**
+ * Returns the radius of this circle.
+ * C++: double Radius() const
+ */
+OCCJFX_API double occ_gp_Circ__Radius(const occ_gp_Circ* self);
+/**
+ * Returns the "XAxis" of the circle.
+ * This axis is perpendicular to the axis of the conic.
+ * This axis and the "Yaxis" define the plane of the conic.
+ * C++: gp_Ax1 XAxis() const
+ */
+OCCJFX_API occ_gp_Ax1* occ_gp_Circ__XAxis(const occ_gp_Circ* self);
+/**
+ * Returns the "YAxis" of the circle.
+ * This axis and the "Xaxis" define the plane of the conic.
+ * The "YAxis" is perpendicular to the "Xaxis".
+ * C++: gp_Ax1 YAxis() const
+ */
+OCCJFX_API occ_gp_Ax1* occ_gp_Circ__YAxis(const occ_gp_Circ* self);
+/**
+ * Computes the minimum of distance between the point theP and
+ * any point on the circumference of the circle.
+ * C++: double Distance(const gp_Pnt & theP) const
+ */
+OCCJFX_API double occ_gp_Circ__Distance(const occ_gp_Circ* self, const occ_gp_Pnt* theP);
+/**
+ * Computes the square distance between <me> and the point theP.
+ * C++: double SquareDistance(const gp_Pnt & theP) const
+ */
+OCCJFX_API double occ_gp_Circ__SquareDistance(const occ_gp_Circ* self, const occ_gp_Pnt* theP);
+/**
+ * Returns True if the point theP is on the circumference.
+ * The distance between <me> and <theP> must be lower or
+ * equal to theLinearTolerance.
+ * C++: bool Contains(const gp_Pnt & theP, const double theLinearTolerance) const
+ */
+OCCJFX_API bool occ_gp_Circ__Contains(const occ_gp_Circ* self, const occ_gp_Pnt* theP, double theLinearTolerance);
+/**
+ * C++: void Mirror(const gp_Pnt & theP)
+ */
+OCCJFX_API void occ_gp_Circ__Mirror(occ_gp_Circ* self, const occ_gp_Pnt* theP);
+/**
+ * Performs the symmetrical transformation of a circle
+ * with respect to the point theP which is the center of the
+ * symmetry.
+ * C++: gp_Circ Mirrored(const gp_Pnt & theP) const
+ */
+OCCJFX_API occ_gp_Circ* occ_gp_Circ__Mirrored(const occ_gp_Circ* self, const occ_gp_Pnt* theP);
+/**
+ * C++: void Mirror(const gp_Ax1 & theA1)
+ */
+OCCJFX_API void occ_gp_Circ__Mirror_1(occ_gp_Circ* self, const occ_gp_Ax1* theA1);
+/**
+ * Performs the symmetrical transformation of a circle with
+ * respect to an axis placement which is the axis of the
+ * symmetry.
+ * C++: gp_Circ Mirrored(const gp_Ax1 & theA1) const
+ */
+OCCJFX_API occ_gp_Circ* occ_gp_Circ__Mirrored_1(const occ_gp_Circ* self, const occ_gp_Ax1* theA1);
+/**
+ * C++: void Mirror(const gp_Ax2 & theA2)
+ */
+OCCJFX_API void occ_gp_Circ__Mirror_2(occ_gp_Circ* self, const occ_gp_Ax2* theA2);
+/**
+ * Performs the symmetrical transformation of a circle with respect
+ * to a plane. The axis placement theA2 locates the plane of the
+ * of the symmetry : (Location, XDirection, YDirection).
+ * C++: gp_Circ Mirrored(const gp_Ax2 & theA2) const
+ */
+OCCJFX_API occ_gp_Circ* occ_gp_Circ__Mirrored_2(const occ_gp_Circ* self, const occ_gp_Ax2* theA2);
+/**
+ * C++: void Rotate(const gp_Ax1 & theA1, const double theAng)
+ */
+OCCJFX_API void occ_gp_Circ__Rotate(occ_gp_Circ* self, const occ_gp_Ax1* theA1, double theAng);
+/**
+ * Rotates a circle. theA1 is the axis of the rotation.
+ * theAng is the angular value of the rotation in radians.
+ * C++: gp_Circ Rotated(const gp_Ax1 & theA1, const double theAng) const
+ */
+OCCJFX_API occ_gp_Circ* occ_gp_Circ__Rotated(const occ_gp_Circ* self, const occ_gp_Ax1* theA1, double theAng);
+/**
+ * C++: void Scale(const gp_Pnt & theP, const double theS)
+ */
+OCCJFX_API void occ_gp_Circ__Scale(occ_gp_Circ* self, const occ_gp_Pnt* theP, double theS);
+/**
+ * Scales a circle. theS is the scaling value.
+ * Warnings :
+ * If theS is negative the radius stay positive but
+ * the "XAxis" and the "YAxis" are reversed as for
+ * an ellipse.
+ * C++: gp_Circ Scaled(const gp_Pnt & theP, const double theS) const
+ */
+OCCJFX_API occ_gp_Circ* occ_gp_Circ__Scaled(const occ_gp_Circ* self, const occ_gp_Pnt* theP, double theS);
+/**
+ * C++: void Transform(const gp_Trsf & theT)
+ */
+OCCJFX_API void occ_gp_Circ__Transform(occ_gp_Circ* self, const occ_gp_Trsf* theT);
+/**
+ * Transforms a circle with the transformation theT from class Trsf.
+ * C++: gp_Circ Transformed(const gp_Trsf & theT) const
+ */
+OCCJFX_API occ_gp_Circ* occ_gp_Circ__Transformed(const occ_gp_Circ* self, const occ_gp_Trsf* theT);
+/**
+ * C++: void Translate(const gp_Vec & theV)
+ */
+OCCJFX_API void occ_gp_Circ__Translate(occ_gp_Circ* self, const occ_gp_Vec* theV);
+/**
+ * Translates a circle in the direction of the vector theV.
+ * The magnitude of the translation is the vector's magnitude.
+ * C++: gp_Circ Translated(const gp_Vec & theV) const
+ */
+OCCJFX_API occ_gp_Circ* occ_gp_Circ__Translated(const occ_gp_Circ* self, const occ_gp_Vec* theV);
+/**
+ * C++: void Translate(const gp_Pnt & theP1, const gp_Pnt & theP2)
+ */
+OCCJFX_API void occ_gp_Circ__Translate_1(occ_gp_Circ* self, const occ_gp_Pnt* theP1, const occ_gp_Pnt* theP2);
+/**
+ * Translates a circle from the point theP1 to the point theP2.
+ * C++: gp_Circ Translated(const gp_Pnt & theP1, const gp_Pnt & theP2) const
+ */
+OCCJFX_API occ_gp_Circ* occ_gp_Circ__Translated_1(const occ_gp_Circ* self, const occ_gp_Pnt* theP1, const occ_gp_Pnt* theP2);
+
+/* ======================================================================================== */
+/* gp_Elips */
+/* ======================================================================================== */
+/**
+ * Creates an indefinite ellipse.
+ * C++: gp_Elips()
+ */
+OCCJFX_API occ_gp_Elips* occ_gp_Elips__new(void);
+/**
+ * The major radius of the ellipse is on the "XAxis" and the
+ * minor radius is on the "YAxis" of the ellipse. The "XAxis"
+ * is defined with the "XDirection" of theA2 and the "YAxis" is
+ * defined with the "YDirection" of theA2.
+ * Warnings :
+ * It is not forbidden to create an ellipse with theMajorRadius =
+ * theMinorRadius.
+ * Raises ConstructionError if theMajorRadius < theMinorRadius or theMinorRadius < 0.
+ * C++: gp_Elips(const gp_Ax2 & theA2, const double theMajorRadius, const double theMinorRadius)
+ */
+OCCJFX_API occ_gp_Elips* occ_gp_Elips__new_1(const occ_gp_Ax2* theA2, double theMajorRadius, double theMinorRadius);
+/** Deletes a gp_Elips (NULL is ignored). */
+OCCJFX_API void occ_gp_Elips__delete(occ_gp_Elips* self);
+/**
+ * Changes the axis normal to the plane of the ellipse.
+ * It modifies the definition of this plane.
+ * The "XAxis" and the "YAxis" are recomputed.
+ * The local coordinate system is redefined so that:
+ * -   its origin and "main Direction" become those of the
+ * axis theA1 (the "X Direction" and "Y Direction" are then
+ * recomputed in the same way as for any gp_Ax2), or
+ * Raises ConstructionError if the direction of theA1
+ * is parallel to the direction of the "XAxis" of the ellipse.
+ * C++: void SetAxis(const gp_Ax1 & theA1)
+ */
+OCCJFX_API void occ_gp_Elips__SetAxis(occ_gp_Elips* self, const occ_gp_Ax1* theA1);
+/**
+ * Modifies this ellipse, by redefining its local coordinate
+ * so that its origin becomes theP.
+ * C++: void SetLocation(const gp_Pnt & theP)
+ */
+OCCJFX_API void occ_gp_Elips__SetLocation(occ_gp_Elips* self, const occ_gp_Pnt* theP);
+/**
+ * The major radius of the ellipse is on the "XAxis" (major axis)
+ * of the ellipse.
+ * Raises ConstructionError if theMajorRadius < MinorRadius.
+ * C++: void SetMajorRadius(const double theMajorRadius)
+ */
+OCCJFX_API void occ_gp_Elips__SetMajorRadius(occ_gp_Elips* self, double theMajorRadius);
+/**
+ * The minor radius of the ellipse is on the "YAxis" (minor axis)
+ * of the ellipse.
+ * Raises ConstructionError if theMinorRadius > MajorRadius or MinorRadius < 0.
+ * C++: void SetMinorRadius(const double theMinorRadius)
+ */
+OCCJFX_API void occ_gp_Elips__SetMinorRadius(occ_gp_Elips* self, double theMinorRadius);
+/**
+ * Modifies this ellipse, by redefining its local coordinate
+ * so that it becomes theA2.
+ * C++: void SetPosition(const gp_Ax2 & theA2)
+ */
+OCCJFX_API void occ_gp_Elips__SetPosition(occ_gp_Elips* self, const occ_gp_Ax2* theA2);
+/**
+ * Computes the area of the Ellipse.
+ * C++: double Area() const
+ */
+OCCJFX_API double occ_gp_Elips__Area(const occ_gp_Elips* self);
+/**
+ * Computes the axis normal to the plane of the ellipse.
+ * C++: const gp_Ax1 & Axis() const
+ */
+OCCJFX_API occ_gp_Ax1* occ_gp_Elips__Axis(const occ_gp_Elips* self);
+/**
+ * Computes the first or second directrix of this ellipse.
+ * These are the lines, in the plane of the ellipse, normal to
+ * the major axis, at a distance equal to
+ * MajorRadius/e from the center of the ellipse, where
+ * e is the eccentricity of the ellipse.
+ * The first directrix (Directrix1) is on the positive side of
+ * the major axis. The second directrix (Directrix2) is on
+ * the negative side.
+ * The directrix is returned as an axis (gp_Ax1 object), the
+ * origin of which is situated on the "X Axis" of the local
+ * coordinate system of this ellipse.
+ * Exceptions
+ * Standard_ConstructionError if the eccentricity is null
+ * (the ellipse has degenerated into a circle).
+ * C++: gp_Ax1 Directrix1() const
+ */
+OCCJFX_API occ_gp_Ax1* occ_gp_Elips__Directrix1(const occ_gp_Elips* self);
+/**
+ * This line is obtained by the symmetrical transformation
+ * of "Directrix1" with respect to the "YAxis" of the ellipse.
+ * Exceptions
+ * Standard_ConstructionError if the eccentricity is null
+ * (the ellipse has degenerated into a circle).
+ * C++: gp_Ax1 Directrix2() const
+ */
+OCCJFX_API occ_gp_Ax1* occ_gp_Elips__Directrix2(const occ_gp_Elips* self);
+/**
+ * Returns the eccentricity of the ellipse between 0.0 and 1.0
+ * If f is the distance between the center of the ellipse and
+ * the Focus1 then the eccentricity e = f / MajorRadius.
+ * Raises ConstructionError if MajorRadius = 0.0
+ * C++: double Eccentricity() const
+ */
+OCCJFX_API double occ_gp_Elips__Eccentricity(const occ_gp_Elips* self);
+/**
+ * Computes the focal distance. It is the distance between the
+ * two focus focus1 and focus2 of the ellipse.
+ * C++: double Focal() const
+ */
+OCCJFX_API double occ_gp_Elips__Focal(const occ_gp_Elips* self);
+/**
+ * Returns the first focus of the ellipse. This focus is on the
+ * positive side of the "XAxis" of the ellipse.
+ * C++: gp_Pnt Focus1() const
+ */
+OCCJFX_API occ_gp_Pnt* occ_gp_Elips__Focus1(const occ_gp_Elips* self);
+/**
+ * Returns the second focus of the ellipse. This focus is on the
+ * negative side of the "XAxis" of the ellipse.
+ * C++: gp_Pnt Focus2() const
+ */
+OCCJFX_API occ_gp_Pnt* occ_gp_Elips__Focus2(const occ_gp_Elips* self);
+/**
+ * Returns the center of the ellipse. It is the "Location"
+ * point of the coordinate system of the ellipse.
+ * C++: const gp_Pnt & Location() const
+ */
+OCCJFX_API occ_gp_Pnt* occ_gp_Elips__Location(const occ_gp_Elips* self);
+/**
+ * Returns the major radius of the ellipse.
+ * C++: double MajorRadius() const
+ */
+OCCJFX_API double occ_gp_Elips__MajorRadius(const occ_gp_Elips* self);
+/**
+ * Returns the minor radius of the ellipse.
+ * C++: double MinorRadius() const
+ */
+OCCJFX_API double occ_gp_Elips__MinorRadius(const occ_gp_Elips* self);
+/**
+ * Returns p = (1 - e * e) * MajorRadius where e is the eccentricity
+ * of the ellipse.
+ * Returns 0 if MajorRadius = 0
+ * C++: double Parameter() const
+ */
+OCCJFX_API double occ_gp_Elips__Parameter(const occ_gp_Elips* self);
+/**
+ * Returns the coordinate system of the ellipse.
+ * C++: const gp_Ax2 & Position() const
+ */
+OCCJFX_API occ_gp_Ax2* occ_gp_Elips__Position(const occ_gp_Elips* self);
+/**
+ * Returns the "XAxis" of the ellipse whose origin
+ * is the center of this ellipse. It is the major axis of the
+ * ellipse.
+ * C++: gp_Ax1 XAxis() const
+ */
+OCCJFX_API occ_gp_Ax1* occ_gp_Elips__XAxis(const occ_gp_Elips* self);
+/**
+ * Returns the "YAxis" of the ellipse whose unit vector is the "X Direction" or the "Y Direction"
+ * of the local coordinate system of this ellipse.
+ * This is the minor axis of the ellipse.
+ * C++: gp_Ax1 YAxis() const
+ */
+OCCJFX_API occ_gp_Ax1* occ_gp_Elips__YAxis(const occ_gp_Elips* self);
+/**
+ * C++: void Mirror(const gp_Pnt & theP)
+ */
+OCCJFX_API void occ_gp_Elips__Mirror(occ_gp_Elips* self, const occ_gp_Pnt* theP);
+/**
+ * Performs the symmetrical transformation of an ellipse with
+ * respect to the point theP which is the center of the symmetry.
+ * C++: gp_Elips Mirrored(const gp_Pnt & theP) const
+ */
+OCCJFX_API occ_gp_Elips* occ_gp_Elips__Mirrored(const occ_gp_Elips* self, const occ_gp_Pnt* theP);
+/**
+ * C++: void Mirror(const gp_Ax1 & theA1)
+ */
+OCCJFX_API void occ_gp_Elips__Mirror_1(occ_gp_Elips* self, const occ_gp_Ax1* theA1);
+/**
+ * Performs the symmetrical transformation of an ellipse with
+ * respect to an axis placement which is the axis of the symmetry.
+ * C++: gp_Elips Mirrored(const gp_Ax1 & theA1) const
+ */
+OCCJFX_API occ_gp_Elips* occ_gp_Elips__Mirrored_1(const occ_gp_Elips* self, const occ_gp_Ax1* theA1);
+/**
+ * C++: void Mirror(const gp_Ax2 & theA2)
+ */
+OCCJFX_API void occ_gp_Elips__Mirror_2(occ_gp_Elips* self, const occ_gp_Ax2* theA2);
+/**
+ * Performs the symmetrical transformation of an ellipse with
+ * respect to a plane. The axis placement theA2 locates the plane
+ * of the symmetry (Location, XDirection, YDirection).
+ * C++: gp_Elips Mirrored(const gp_Ax2 & theA2) const
+ */
+OCCJFX_API occ_gp_Elips* occ_gp_Elips__Mirrored_2(const occ_gp_Elips* self, const occ_gp_Ax2* theA2);
+/**
+ * C++: void Rotate(const gp_Ax1 & theA1, const double theAng)
+ */
+OCCJFX_API void occ_gp_Elips__Rotate(occ_gp_Elips* self, const occ_gp_Ax1* theA1, double theAng);
+/**
+ * Rotates an ellipse. theA1 is the axis of the rotation.
+ * theAng is the angular value of the rotation in radians.
+ * C++: gp_Elips Rotated(const gp_Ax1 & theA1, const double theAng) const
+ */
+OCCJFX_API occ_gp_Elips* occ_gp_Elips__Rotated(const occ_gp_Elips* self, const occ_gp_Ax1* theA1, double theAng);
+/**
+ * C++: void Scale(const gp_Pnt & theP, const double theS)
+ */
+OCCJFX_API void occ_gp_Elips__Scale(occ_gp_Elips* self, const occ_gp_Pnt* theP, double theS);
+/**
+ * Scales an ellipse. theS is the scaling value.
+ * C++: gp_Elips Scaled(const gp_Pnt & theP, const double theS) const
+ */
+OCCJFX_API occ_gp_Elips* occ_gp_Elips__Scaled(const occ_gp_Elips* self, const occ_gp_Pnt* theP, double theS);
+/**
+ * C++: void Transform(const gp_Trsf & theT)
+ */
+OCCJFX_API void occ_gp_Elips__Transform(occ_gp_Elips* self, const occ_gp_Trsf* theT);
+/**
+ * Transforms an ellipse with the transformation theT from class Trsf.
+ * C++: gp_Elips Transformed(const gp_Trsf & theT) const
+ */
+OCCJFX_API occ_gp_Elips* occ_gp_Elips__Transformed(const occ_gp_Elips* self, const occ_gp_Trsf* theT);
+/**
+ * C++: void Translate(const gp_Vec & theV)
+ */
+OCCJFX_API void occ_gp_Elips__Translate(occ_gp_Elips* self, const occ_gp_Vec* theV);
+/**
+ * Translates an ellipse in the direction of the vector theV.
+ * The magnitude of the translation is the vector's magnitude.
+ * C++: gp_Elips Translated(const gp_Vec & theV) const
+ */
+OCCJFX_API occ_gp_Elips* occ_gp_Elips__Translated(const occ_gp_Elips* self, const occ_gp_Vec* theV);
+/**
+ * C++: void Translate(const gp_Pnt & theP1, const gp_Pnt & theP2)
+ */
+OCCJFX_API void occ_gp_Elips__Translate_1(occ_gp_Elips* self, const occ_gp_Pnt* theP1, const occ_gp_Pnt* theP2);
+/**
+ * Translates an ellipse from the point theP1 to the point theP2.
+ * C++: gp_Elips Translated(const gp_Pnt & theP1, const gp_Pnt & theP2) const
+ */
+OCCJFX_API occ_gp_Elips* occ_gp_Elips__Translated_1(const occ_gp_Elips* self, const occ_gp_Pnt* theP1, const occ_gp_Pnt* theP2);
 
 /* ======================================================================================== */
 /* gp_Quaternion */

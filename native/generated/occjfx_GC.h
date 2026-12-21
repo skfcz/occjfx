@@ -128,6 +128,50 @@ OCCJFX_API void occ_GC_MakeArcOfCircle__delete(occ_GC_MakeArcOfCircle* self);
 OCCJFX_API occ_Geom_TrimmedCurve* occ_GC_MakeArcOfCircle__Value(const occ_GC_MakeArcOfCircle* self);
 
 /* ======================================================================================== */
+/* GC_MakeArcOfEllipse : GC_Root */
+/* ======================================================================================== */
+/**
+ * Constructs an arc from angular bounds on an ellipse.
+ * @param[in] theElips source ellipse
+ * @param[in] theAlpha1 first angle (radians)
+ * @param[in] theAlpha2 second angle (radians)
+ * @param[in] theSense orientation of resulting arc
+ * C++: GC_MakeArcOfEllipse(const gp_Elips & theElips, const double theAlpha1, const double theAlpha2, const bool theSense)
+ */
+OCCJFX_API occ_GC_MakeArcOfEllipse* occ_GC_MakeArcOfEllipse__new(const occ_gp_Elips* theElips, double theAlpha1, double theAlpha2, bool theSense);
+/**
+ * Constructs an arc from a point and angle on an ellipse.
+ * @param[in] theElips source ellipse
+ * @param[in] theP point on ellipse
+ * @param[in] theAlpha target angle (radians)
+ * @param[in] theSense orientation of resulting arc
+ * C++: GC_MakeArcOfEllipse(const gp_Elips & theElips, const gp_Pnt & theP, const double theAlpha, const bool theSense)
+ */
+OCCJFX_API occ_GC_MakeArcOfEllipse* occ_GC_MakeArcOfEllipse__new_1(const occ_gp_Elips* theElips, const occ_gp_Pnt* theP, double theAlpha, bool theSense);
+/**
+ * Constructs an arc between two points on an ellipse.
+ * @param[in] theElips source ellipse
+ * @param[in] theP1 first point
+ * @param[in] theP2 second point
+ * @param[in] theSense orientation of resulting arc
+ * @note The orientation of the arc of ellipse is:
+ * -   the orientation of ellipse if `theSense` is true, or
+ * -   the opposite orientation if `theSense` is false.
+ * @note Alpha1, Alpha2 and Alpha are angle values, given in radians.
+ * @note IsDone always returns true.
+ * C++: GC_MakeArcOfEllipse(const gp_Elips & theElips, const gp_Pnt & theP1, const gp_Pnt & theP2, const bool theSense)
+ */
+OCCJFX_API occ_GC_MakeArcOfEllipse* occ_GC_MakeArcOfEllipse__new_2(const occ_gp_Elips* theElips, const occ_gp_Pnt* theP1, const occ_gp_Pnt* theP2, bool theSense);
+/** Deletes a GC_MakeArcOfEllipse (NULL is ignored). */
+OCCJFX_API void occ_GC_MakeArcOfEllipse__delete(occ_GC_MakeArcOfEllipse* self);
+/**
+ * Returns the constructed arc of ellipse.
+ * @return resulting arc
+ * C++: const occ::handle<Geom_TrimmedCurve> & Value() const
+ */
+OCCJFX_API occ_Geom_TrimmedCurve* occ_GC_MakeArcOfEllipse__Value(const occ_GC_MakeArcOfEllipse* self);
+
+/* ======================================================================================== */
 /* GC_MakeCircle : GC_Root */
 /* ======================================================================================== */
 /**
@@ -201,6 +245,53 @@ OCCJFX_API void occ_GC_MakeCircle__delete(occ_GC_MakeCircle* self);
  * C++: const occ::handle<Geom_Circle> & Value() const
  */
 OCCJFX_API occ_Geom_Circle* occ_GC_MakeCircle__Value(const occ_GC_MakeCircle* self);
+
+/* ======================================================================================== */
+/* GC_MakeEllipse : GC_Root */
+/* ======================================================================================== */
+/**
+ * Creates an ellipse from a `gp_Elips`.
+ * @param[in] theE source ellipse
+ * C++: GC_MakeEllipse(const gp_Elips & theE)
+ */
+OCCJFX_API occ_GC_MakeEllipse* occ_GC_MakeEllipse__new(const occ_gp_Elips* theE);
+/**
+ * Constructs an ellipse with major and minor radii MajorRadius and
+ * MinorRadius, and located in the plane defined by
+ * the "X Axis" and "Y Axis" of the coordinate system A2, where:
+ * -   its center is the origin of A2, and
+ * -   its major axis is the "X Axis" of A2;
+ * @note Construction with `theMajorRadius == theMinorRadius` is allowed.
+ * @note Construction fails with `gce_NegativeRadius` if `theMinorRadius < 0.0`.
+ * @note Construction fails with `gce_InvertAxis` if
+ * `theMajorRadius < theMinorRadius`.
+ * @param[in] theA2 ellipse local coordinate system
+ * @param[in] theMajorRadius major radius
+ * @param[in] theMinorRadius minor radius
+ * C++: GC_MakeEllipse(const gp_Ax2 & theA2, const double theMajorRadius, const double theMinorRadius)
+ */
+OCCJFX_API occ_GC_MakeEllipse* occ_GC_MakeEllipse__new_1(const occ_gp_Ax2* theA2, double theMajorRadius, double theMinorRadius);
+/**
+ * Constructs an ellipse centered on the point Center, where
+ * -   the plane of the ellipse is defined by Center, S1 and S2,
+ * -   its major axis is defined by Center and S1,
+ * -   its major radius is the distance between Center and S1, and
+ * -   its minor radius is the distance between S2 and the major axis.
+ * @param[in] theS1 point defining the major axis
+ * @param[in] theS2 point defining the minor radius
+ * @param[in] theCenter ellipse center
+ * C++: GC_MakeEllipse(const gp_Pnt & theS1, const gp_Pnt & theS2, const gp_Pnt & theCenter)
+ */
+OCCJFX_API occ_GC_MakeEllipse* occ_GC_MakeEllipse__new_2(const occ_gp_Pnt* theS1, const occ_gp_Pnt* theS2, const occ_gp_Pnt* theCenter);
+/** Deletes a GC_MakeEllipse (NULL is ignored). */
+OCCJFX_API void occ_GC_MakeEllipse__delete(occ_GC_MakeEllipse* self);
+/**
+ * Returns the constructed ellipse.
+ * Exceptions StdFail_NotDone if no ellipse is constructed.
+ * @return resulting ellipse
+ * C++: const occ::handle<Geom_Ellipse> & Value() const
+ */
+OCCJFX_API occ_Geom_Ellipse* occ_GC_MakeEllipse__Value(const occ_GC_MakeEllipse* self);
 
 /* ======================================================================================== */
 /* GC_MakeLine : GC_Root */

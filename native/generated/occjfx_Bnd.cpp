@@ -22,6 +22,7 @@
 #include <Standard_Failure.hxx>
 #include <Standard_Transient.hxx>
 #include <TCollection_AsciiString.hxx>
+#include <TCollection_ExtendedString.hxx>
 #include <Bnd_Box.hxx>
 #include <gp_Dir.hxx>
 #include <gp_Lin.hxx>

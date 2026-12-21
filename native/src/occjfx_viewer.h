@@ -66,6 +66,47 @@ OCCJFX_API int32_t occjfx_viewer_display(occjfx_viewer*         viewer,
                                          double                  b,
                                          double                  transparency,
                                          int32_t                 displayMode);
+/**
+ * Displays a text label (UTF-8) at a 3D point. The text always faces the camera ("billboard")
+ * and keeps its height in pixels when zooming. hAlign: 0 left, 1 center, 2 right of the point;
+ * vAlign: 0 bottom, 1 center, 2 top at the point. Labels are never picked or highlighted.
+ * Returns an object id > 0 (remove it with occjfx_viewer_remove), or 0 on failure.
+ */
+OCCJFX_API int32_t occjfx_viewer_display_text(occjfx_viewer* viewer,
+                                              double         x,
+                                              double         y,
+                                              double         z,
+                                              const char*    text,
+                                              double         r,
+                                              double         g,
+                                              double         b,
+                                              double         height,
+                                              int32_t        hAlign,
+                                              int32_t        vAlign);
+/**
+ * Displays an interactive object created through the binding (AIS_TextLabel, PrsDim_LengthDimension,
+ * AIS_Trihedron, ...). The viewer keeps its own reference. displayMode < 0: the object's
+ * (default) display mode. selectable: activates the object's default selection mode 0, so it is
+ * highlighted and picked as a whole. Change the object only on the viewer thread and call
+ * occjfx_viewer_redisplay afterwards. Returns an object id > 0, or 0 on failure.
+ */
+OCCJFX_API int32_t occjfx_viewer_display_object(occjfx_viewer*             viewer,
+                                                occ_AIS_InteractiveObject* object,
+                                                int32_t                    displayMode,
+                                                bool                       selectable);
+/**
+ * Links an object's attributes to the viewer's default attributes without displaying it (display
+ * does this as well). Needed before setters that read the default aspects, e.g.
+ * AIS_Plane::SetSize, which crash on an object that was never displayed or attached.
+ */
+OCCJFX_API void    occjfx_viewer_attach(occjfx_viewer* viewer, occ_AIS_InteractiveObject* object);
+/** Recomputes the presentation of a displayed object after its properties were changed. */
+OCCJFX_API bool    occjfx_viewer_redisplay(occjfx_viewer* viewer, int32_t id);
+/**
+ * The interactive object behind an id (shapes shown with occjfx_viewer_display included), with a
+ * new reference for the caller (release it with occ_AIS_InteractiveObject__delete); NULL if unknown.
+ */
+OCCJFX_API occ_AIS_InteractiveObject* occjfx_viewer_object(occjfx_viewer* viewer, int32_t id);
 OCCJFX_API bool    occjfx_viewer_remove(occjfx_viewer* viewer, int32_t id);
 OCCJFX_API bool    occjfx_viewer_set_color(occjfx_viewer* viewer, int32_t id, double r, double g, double b);
 OCCJFX_API bool    occjfx_viewer_set_transparency(occjfx_viewer* viewer, int32_t id, double transparency);

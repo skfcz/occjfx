@@ -60,7 +60,7 @@ public final class BoundFunction {
     public boolean isNeedsArena() {
         for (BoundParam p : params) {
             switch (p.getType().getCategory()) {
-                case PRIM_OUT, CSTRING, ASCII_STRING -> {
+                case PRIM_OUT, CSTRING, ASCII_STRING, EXTENDED_STRING -> {
                     return true;
                 }
                 default -> {

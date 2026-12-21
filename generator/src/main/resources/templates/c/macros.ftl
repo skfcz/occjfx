@@ -41,6 +41,7 @@ ${indent} */
     <#case "HANDLE"><#return "occ::handle<" + t.cppType + ">(reinterpret_cast<" + t.cppType + "*>(" + p.name + "))">
     <#case "CSTRING"><#return p.name>
     <#case "ASCII_STRING"><#return "TCollection_AsciiString(" + p.name + " != nullptr ? " + p.name + " : \"\")">
+    <#case "EXTENDED_STRING"><#return "TCollection_ExtendedString(" + p.name + " != nullptr ? " + p.name + " : \"\", true)">
   </#switch>
   <#stop "unknown parameter category " + t.categoryName>
 </#function>
@@ -63,6 +64,7 @@ ${indent} */
     <#case "ENUM"><#return "return static_cast<int32_t>(" + expr + ");">
     <#case "CSTRING"><#return "return " + expr + ";">
     <#case "ASCII_STRING"><#return "return occjfx::dup_string((" + expr + ").ToCString());">
+    <#case "EXTENDED_STRING"><#return "return occjfx::dup_string(TCollection_AsciiString(" + expr + ").ToCString());">
     <#case "HANDLE">
       <#return "const occ::handle<" + t.cppType + ">& occjfx_h = " + expr + ";\n    " + t.cppType
         + "* occjfx_p = occjfx_h.get();\n    if (occjfx_p != nullptr)\n    {\n      occjfx_p->IncrementRefCounter();\n    }\n    return reinterpret_cast<"

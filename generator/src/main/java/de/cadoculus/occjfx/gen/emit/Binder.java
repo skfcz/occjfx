@@ -411,6 +411,13 @@ public final class Binder {
                 return new BoundType(BoundType.Category.ASCII_STRING, r, "TCollection_AsciiString", "const char*",
                         "String", "MemorySegment", "ADDRESS", null, null);
             }
+            case EXTENDED_STRING -> {
+                if (ind == TypeRef.Indirection.REF || ind == TypeRef.Indirection.PTR) {
+                    throw new Unsupported("string output parameter");
+                }
+                return new BoundType(BoundType.Category.EXTENDED_STRING, r, "TCollection_ExtendedString",
+                        "const char*", "String", "MemorySegment", "ADDRESS", null, null);
+            }
             case VOID -> throw new Unsupported("void parameter");
             default -> throw new Unsupported(r.getReason() + " (" + r.getSpelling() + ")");
         }
@@ -464,6 +471,10 @@ public final class Binder {
             case ASCII_STRING -> {
                 return new BoundType(BoundType.Category.ASCII_STRING, r, "TCollection_AsciiString", "char*", "String",
                         "MemorySegment", "ADDRESS", null, null);
+            }
+            case EXTENDED_STRING -> {
+                return new BoundType(BoundType.Category.EXTENDED_STRING, r, "TCollection_ExtendedString", "char*",
+                        "String", "MemorySegment", "ADDRESS", null, null);
             }
             default -> throw new Unsupported(r.getReason() + " (" + r.getSpelling() + ")");
         }

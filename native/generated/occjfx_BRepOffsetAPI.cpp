@@ -22,6 +22,7 @@
 #include <Standard_Failure.hxx>
 #include <Standard_Transient.hxx>
 #include <TCollection_AsciiString.hxx>
+#include <TCollection_ExtendedString.hxx>
 #include <Approx_ParametrizationType.hxx>
 #include <BRepFill_ThruSectionErrorStatus.hxx>
 #include <BRepOffsetAPI_MakeOffsetShape.hxx>

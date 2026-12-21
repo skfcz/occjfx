@@ -1,16 +1,16 @@
 occjfx binding report
 =====================
-classes:   101
-enums:     26
-functions: 1787
-skipped:   465
+classes:   137
+enums:     60
+functions: 2664
+skipped:   628
 
 Bound classes
 -------------
 Standard_Transient                       2 ctors, 3 methods, transient
-TopLoc_Location                          3 ctors, 15 methods
 gp                                       0 ctors, 16 methods
 gp_XYZ                                   2 ctors, 42 methods
+gp_Pnt                                   3 ctors, 34 methods
 gp_Trsf                                  1 ctors, 33 methods
 gp_XY                                    2 ctors, 34 methods
 gp_Pnt2d                                 3 ctors, 27 methods
@@ -19,8 +19,37 @@ gp_Dir2d                                 4 ctors, 25 methods
 gp_Ax2d                                  2 ctors, 23 methods
 gp_Vec                                   5 ctors, 58 methods
 gp_Dir                                   5 ctors, 37 methods
-gp_Pnt                                   3 ctors, 34 methods
+gp_Ax1                                   2 ctors, 27 methods
+gp_Ax2                                   3 ctors, 29 methods
+gp_Ax3                                   4 ctors, 35 methods
+gp_Lin                                   3 ctors, 31 methods
+gp_Pln                                   4 ctors, 39 methods
+Quantity_Color                           3 ctors, 36 methods
+Graphic3d_MaterialAspect                 2 ctors, 36 methods
+Bnd_Box                                  2 ctors, 55 methods
+Graphic3d_PresentationAttributes         1 ctors, 11 methods, transient, extends Standard_Transient
+Prs3d_Drawer                             1 ctors, 163 methods, transient, extends Graphic3d_PresentationAttributes
+TopLoc_Location                          3 ctors, 15 methods
+PrsMgr_PresentableObject                 0 ctors, 75 methods, transient, extends Standard_Transient
+SelectMgr_SelectableObject               0 ctors, 18 methods, transient, extends PrsMgr_PresentableObject
+AIS_InteractiveObject                    0 ctors, 12 methods, transient, extends SelectMgr_SelectableObject
+AIS_Axis                                 5 ctors, 17 methods, transient, extends AIS_InteractiveObject
 TopoDS_Shape                             1 ctors, 44 methods
+AIS_Shape                                1 ctors, 39 methods, transient, extends AIS_InteractiveObject
+TopoDS_Compound                          1 ctors, 0 methods, extends TopoDS_Shape
+AIS_ColoredShape                         2 ctors, 13 methods, transient, extends AIS_Shape
+AIS_Line                                 2 ctors, 12 methods, transient, extends AIS_InteractiveObject
+AIS_Plane                                8 ctors, 27 methods, transient, extends AIS_InteractiveObject
+AIS_Point                                1 ctors, 12 methods, transient, extends AIS_InteractiveObject
+AIS_TextLabel                            1 ctors, 29 methods, transient, extends AIS_InteractiveObject
+Prs3d_BasicAspect                        0 ctors, 1 methods, transient, extends Standard_Transient
+Prs3d_ArrowAspect                        2 ctors, 8 methods, transient, extends Prs3d_BasicAspect
+Prs3d_LineAspect                         1 ctors, 4 methods, transient, extends Prs3d_BasicAspect
+Prs3d_PointAspect                        1 ctors, 5 methods, transient, extends Prs3d_BasicAspect
+Prs3d_ShadingAspect                      1 ctors, 15 methods, transient, extends Prs3d_BasicAspect
+Prs3d_TextAspect                         1 ctors, 13 methods, transient, extends Prs3d_BasicAspect
+Prs3d_DatumAspect                        1 ctors, 24 methods, transient, extends Prs3d_BasicAspect
+AIS_Trihedron                            1 ctors, 35 methods, transient, extends AIS_InteractiveObject
 BRepBuilderAPI_Command                   0 ctors, 2 methods
 BRepBuilderAPI_MakeShape                 0 ctors, 3 methods, extends BRepBuilderAPI_Command
 BRepAlgoAPI_Algo                         0 ctors, 1 methods, extends BRepBuilderAPI_MakeShape
@@ -33,27 +62,22 @@ BRepAlgoAPI_Cut                          2 ctors, 0 methods, extends BRepAlgoAPI
 BRepAlgoAPI_Fuse                         2 ctors, 0 methods, extends BRepAlgoAPI_BooleanOperation
 BRepAlgoAPI_Section                      11 ctors, 12 methods, extends BRepAlgoAPI_BooleanOperation
 BRepBndLib                               1 ctors, 6 methods
-BRepBuilderAPI_MakeEdge                  17 ctors, 11 methods, extends BRepBuilderAPI_MakeShape
+BRepBuilderAPI_MakeEdge                  21 ctors, 11 methods, extends BRepBuilderAPI_MakeShape
 BRepBuilderAPI_MakeFace                  13 ctors, 7 methods, extends BRepBuilderAPI_MakeShape
 TopoDS_Edge                              1 ctors, 0 methods, extends TopoDS_Shape
 BRepBuilderAPI_MakePolygon               11 ctors, 9 methods, extends BRepBuilderAPI_MakeShape
 BRepBuilderAPI_MakeVertex                1 ctors, 1 methods, extends BRepBuilderAPI_MakeShape
-Bnd_Box                                  2 ctors, 55 methods
 BRepBuilderAPI_MakeWire                  7 ctors, 7 methods, extends BRepBuilderAPI_MakeShape
 TopoDS_Face                              1 ctors, 0 methods, extends TopoDS_Shape
 BRepBuilderAPI_ModifyShape               0 ctors, 1 methods, extends BRepBuilderAPI_MakeShape
 BRepBuilderAPI_Sewing                    6 ctors, 46 methods, transient, extends Standard_Transient
 BRepBuilderAPI_Transform                 4 ctors, 4 methods, extends BRepBuilderAPI_ModifyShape
-gp_Ax1                                   2 ctors, 27 methods
-gp_Ax2                                   3 ctors, 29 methods
 gp_Circ                                  2 ctors, 31 methods
-gp_Lin                                   3 ctors, 31 methods
 BRepFilletAPI_LocalOperation             0 ctors, 17 methods, extends BRepBuilderAPI_MakeShape
 Geom_Geometry                            0 ctors, 18 methods, transient, extends Standard_Transient
 Geom_Curve                               0 ctors, 21 methods, transient, extends Geom_Geometry
+gp_Elips                                 2 ctors, 36 methods
 Geom_Surface                             0 ctors, 28 methods, transient, extends Geom_Geometry
-gp_Ax3                                   4 ctors, 35 methods
-gp_Pln                                   4 ctors, 39 methods
 BRepFilletAPI_MakeChamfer                1 ctors, 32 methods, extends BRepFilletAPI_LocalOperation
 BRepFilletAPI_MakeFillet                 2 ctors, 44 methods, extends BRepFilletAPI_LocalOperation
 BRepGProp                                1 ctors, 29 methods
@@ -62,7 +86,6 @@ BRepMesh_IncrementalMesh                 5 ctors, 6 methods, transient, extends 
 TopoDS_Wire                              1 ctors, 0 methods, extends TopoDS_Shape
 BRepPrimAPI_MakeSweep                    0 ctors, 2 methods, extends BRepBuilderAPI_MakeShape
 BRepOffsetAPI_MakePipe                   4 ctors, 5 methods, extends BRepPrimAPI_MakeSweep
-TopoDS_Compound                          1 ctors, 0 methods, extends TopoDS_Shape
 BRepOffsetAPI_MakeOffsetShape            1 ctors, 10 methods, extends BRepBuilderAPI_MakeShape
 BRepOffsetAPI_MakeThickSolid             1 ctors, 2 methods, extends BRepOffsetAPI_MakeOffsetShape
 BRepOffsetAPI_ThruSections               4 ctors, 25 methods, extends BRepBuilderAPI_MakeShape
@@ -86,27 +109,40 @@ GC_Root                                  1 ctors, 3 methods
 Geom_BoundedCurve                        0 ctors, 3 methods, transient, extends Geom_Curve
 Geom_TrimmedCurve                        3 ctors, 22 methods, transient, extends Geom_BoundedCurve
 GC_MakeArcOfCircle                       5 ctors, 1 methods, extends GC_Root
+GC_MakeArcOfEllipse                      3 ctors, 1 methods, extends GC_Root
 Geom_Conic                               0 ctors, 14 methods, transient, extends Geom_Curve
 Geom_Circle                              2 ctors, 15 methods, transient, extends Geom_Conic
 GC_MakeCircle                            8 ctors, 1 methods, extends GC_Root
+Geom_Ellipse                             2 ctors, 23 methods, transient, extends Geom_Conic
+GC_MakeEllipse                           3 ctors, 1 methods, extends GC_Root
 Geom_Line                                3 ctors, 21 methods, transient, extends Geom_Curve
 GC_MakeLine                              5 ctors, 1 methods, extends GC_Root
 GC_MakeSegment                           4 ctors, 1 methods, extends GC_Root
 GProp_GProps                             2 ctors, 7 methods
+Geom_AxisPlacement                       0 ctors, 8 methods, transient, extends Geom_Geometry
+Geom_Axis1Placement                      2 ctors, 7 methods, transient, extends Geom_AxisPlacement
+Geom_Axis2Placement                      2 ctors, 10 methods, transient, extends Geom_AxisPlacement
+Geom_Point                               0 ctors, 8 methods, transient, extends Geom_Geometry
+Geom_CartesianPoint                      2 ctors, 13 methods, transient, extends Geom_Point
 Geom_ElementarySurface                   0 ctors, 14 methods, transient, extends Geom_Surface
 Geom_CylindricalSurface                  1 ctors, 18 methods, transient, extends Geom_ElementarySurface
 Geom_Plane                               4 ctors, 20 methods, transient, extends Geom_ElementarySurface
 Geom_SphericalSurface                    1 ctors, 19 methods, transient, extends Geom_ElementarySurface
 XSControl_Reader                         2 ctors, 19 methods
 IGESControl_Reader                       1 ctors, 4 methods, extends XSControl_Reader
-Quantity_Color                           3 ctors, 36 methods
+Prs3d_DimensionAspect                    1 ctors, 28 methods, transient, extends Prs3d_BasicAspect
+PrsDim_Dimension                         0 ctors, 32 methods, transient, extends AIS_InteractiveObject
+TopoDS                                   0 ctors, 8 methods
+PrsDim_AngleDimension                    6 ctors, 23 methods, transient, extends PrsDim_Dimension
+PrsDim_DiameterDimension                 4 ctors, 12 methods, transient, extends PrsDim_Dimension
+PrsDim_LengthDimension                   6 ctors, 18 methods, transient, extends PrsDim_Dimension
+PrsDim_RadiusDimension                   3 ctors, 16 methods, transient, extends PrsDim_Dimension
 STEPControl_Reader                       1 ctors, 6 methods, extends XSControl_Reader
 STEPControl_Writer                       1 ctors, 8 methods
 StlAPI_Reader                            1 ctors, 1 methods
 StlAPI_Writer                            1 ctors, 2 methods
 TopoDS_Iterator                          4 ctors, 6 methods
 TopExp_Explorer                          3 ctors, 10 methods
-TopoDS                                   0 ctors, 8 methods
 gp_Quaternion                            5 ctors, 35 methods
 
 Skipped declarations
@@ -129,14 +165,6 @@ Standard_Transient: int DecrementRefCounter()
     -> excluded by configuration
 Standard_Transient: void Delete() const
     -> excluded by configuration
-TopLoc_Location: TopLoc_Location(const occ::handle<TopLoc_Datum3D> & D)
-    -> parameter 'D': class TopLoc_Datum3D is not bound
-TopLoc_Location: const occ::handle<TopLoc_Datum3D> & FirstDatum() const
-    -> return type: class TopLoc_Datum3D is not bound
-TopLoc_Location: void DumpJson(Standard_OStream & theOStream, int theDepth = ...) const
-    -> excluded by configuration
-TopLoc_Location: void ShallowDump(Standard_OStream & S) const
-    -> parameter 'S': template class (Standard_OStream &)
 gp_XYZ: const double * GetData() const
     -> return type: pointer to const double (const double *)
 gp_XYZ: double * ChangeData()
@@ -148,6 +176,10 @@ gp_XYZ: gp_XYZ Multiplied(const gp_Mat & theMatrix) const
 gp_XYZ: void DumpJson(Standard_OStream & theOStream, int theDepth = ...) const
     -> excluded by configuration
 gp_XYZ: bool InitFromJson(const Standard_SStream & theSStream, int & theStreamPos)
+    -> excluded by configuration
+gp_Pnt: void DumpJson(Standard_OStream & theOStream, int theDepth = ...) const
+    -> excluded by configuration
+gp_Pnt: bool InitFromJson(const Standard_SStream & theSStream, int & theStreamPos)
     -> excluded by configuration
 gp_Trsf: gp_Trsf(const gp_Mat & theMatrix, const gp_XYZ & theTranslation, const double theScale, const gp_TrsfForm theForm)
     -> parameter 'theMatrix': class gp_Mat is not bound
@@ -201,16 +233,360 @@ gp_Dir: void DumpJson(Standard_OStream & theOStream, int theDepth = ...) const
     -> excluded by configuration
 gp_Dir: bool InitFromJson(const Standard_SStream & theSStream, int & theStreamPos)
     -> excluded by configuration
-gp_Pnt: void DumpJson(Standard_OStream & theOStream, int theDepth = ...) const
+gp_Ax1: gp_Ax1(const gp_Pnt & theP, const gp_Dir::D theDir)
+    -> parameter 'theDir': nested or anonymous enum (const gp_Dir::D)
+gp_Ax1: gp_Ax1(const gp_Dir::D theDir)
+    -> parameter 'theDir': nested or anonymous enum (const gp_Dir::D)
+gp_Ax1: void DumpJson(Standard_OStream & theOStream, int theDepth = ...) const
     -> excluded by configuration
-gp_Pnt: bool InitFromJson(const Standard_SStream & theSStream, int & theStreamPos)
+gp_Ax1: bool InitFromJson(const Standard_SStream & theSStream, int & theStreamPos)
     -> excluded by configuration
+gp_Ax2: gp_Ax2(const gp_Pnt & theP, const gp_Dir::D theN, const gp_Dir::D theVx)
+    -> parameter 'theN': nested or anonymous enum (const gp_Dir::D)
+gp_Ax2: gp_Ax2(const gp_Pnt & theP, const gp_Dir::D theV)
+    -> parameter 'theV': nested or anonymous enum (const gp_Dir::D)
+gp_Ax2: gp_Ax2(const gp_Dir::D theV)
+    -> parameter 'theV': nested or anonymous enum (const gp_Dir::D)
+gp_Ax2: void DumpJson(Standard_OStream & theOStream, int theDepth = ...) const
+    -> excluded by configuration
+gp_Ax2: bool InitFromJson(const Standard_SStream & theSStream, int & theStreamPos)
+    -> excluded by configuration
+gp_Ax3: gp_Ax3(const gp_Pnt & theP, const gp_Dir::D theN, const gp_Dir::D theVx)
+    -> parameter 'theN': nested or anonymous enum (const gp_Dir::D)
+gp_Ax3: gp_Ax3(const gp_Pnt & theP, const gp_Dir::D theV)
+    -> parameter 'theV': nested or anonymous enum (const gp_Dir::D)
+gp_Ax3: gp_Ax3(const gp_Dir::D theV)
+    -> parameter 'theV': nested or anonymous enum (const gp_Dir::D)
+gp_Ax3: void DumpJson(Standard_OStream & theOStream, int theDepth = ...) const
+    -> excluded by configuration
+gp_Ax3: bool InitFromJson(const Standard_SStream & theSStream, int & theStreamPos)
+    -> excluded by configuration
+gp_Pln: void DumpJson(Standard_OStream & theOStream, int theDepth = ...) const
+    -> excluded by configuration
+Quantity_Color: Quantity_Color(const NCollection_Vec3<float> & theRgb)
+    -> parameter 'theRgb': template class (const NCollection_Vec3<float> &)
+Quantity_Color: const NCollection_Vec3<float> & Rgb() const
+    -> return type: template class (const NCollection_Vec3<float> &)
+Quantity_Color: bool ColorFromName(const char *const theName, Quantity_NameOfColor & theColor)
+    -> parameter 'theColor': enum output parameter
+Quantity_Color: NCollection_Vec3<float> Convert_sRGB_To_HLS(const NCollection_Vec3<float> & theRgb)
+    -> parameter 'theRgb': template class (const NCollection_Vec3<float> &)
+Quantity_Color: NCollection_Vec3<float> Convert_HLS_To_sRGB(const NCollection_Vec3<float> & theHls)
+    -> parameter 'theHls': template class (const NCollection_Vec3<float> &)
+Quantity_Color: NCollection_Vec3<float> Convert_LinearRGB_To_HLS(const NCollection_Vec3<float> & theRgb)
+    -> parameter 'theRgb': template class (const NCollection_Vec3<float> &)
+Quantity_Color: NCollection_Vec3<float> Convert_HLS_To_LinearRGB(const NCollection_Vec3<float> & theHls)
+    -> parameter 'theHls': template class (const NCollection_Vec3<float> &)
+Quantity_Color: NCollection_Vec3<float> Convert_LinearRGB_To_Lab(const NCollection_Vec3<float> & theRgb)
+    -> parameter 'theRgb': template class (const NCollection_Vec3<float> &)
+Quantity_Color: NCollection_Vec3<float> Convert_Lab_To_Lch(const NCollection_Vec3<float> & theLab)
+    -> parameter 'theLab': template class (const NCollection_Vec3<float> &)
+Quantity_Color: NCollection_Vec3<float> Convert_Lab_To_LinearRGB(const NCollection_Vec3<float> & theLab)
+    -> parameter 'theLab': template class (const NCollection_Vec3<float> &)
+Quantity_Color: NCollection_Vec3<float> Convert_Lch_To_Lab(const NCollection_Vec3<float> & theLch)
+    -> parameter 'theLch': template class (const NCollection_Vec3<float> &)
+Quantity_Color: NCollection_Vec3<float> Convert_LinearRGB_To_sRGB_approx22(const NCollection_Vec3<float> & theRGB)
+    -> parameter 'theRGB': template class (const NCollection_Vec3<float> &)
+Quantity_Color: NCollection_Vec3<float> Convert_sRGB_To_LinearRGB_approx22(const NCollection_Vec3<float> & theRGB)
+    -> parameter 'theRGB': template class (const NCollection_Vec3<float> &)
+Quantity_Color: void DumpJson(Standard_OStream & theOStream, int theDepth = ...) const
+    -> excluded by configuration
+Quantity_Color: bool InitFromJson(const Standard_SStream & theSStream, int & theStreamPos)
+    -> excluded by configuration
+Graphic3d_MaterialAspect: bool MaterialFromName(const char *const theName, Graphic3d_NameOfMaterial & theMat)
+    -> parameter 'theMat': enum output parameter
+Graphic3d_MaterialAspect: const Graphic3d_BSDF & BSDF() const
+    -> return type: class Graphic3d_BSDF is not bound
+Graphic3d_MaterialAspect: void SetBSDF(const Graphic3d_BSDF & theBSDF)
+    -> parameter 'theBSDF': class Graphic3d_BSDF is not bound
+Graphic3d_MaterialAspect: const Graphic3d_PBRMaterial & PBRMaterial() const
+    -> return type: class Graphic3d_PBRMaterial is not bound
+Graphic3d_MaterialAspect: void SetPBRMaterial(const Graphic3d_PBRMaterial & thePBRMaterial)
+    -> parameter 'thePBRMaterial': class Graphic3d_PBRMaterial is not bound
+Graphic3d_MaterialAspect: void DumpJson(Standard_OStream & theOStream, int theDepth = ...) const
+    -> excluded by configuration
+Bnd_Box: Limits Get() const
+    -> return type: nested or namespaced class (Limits)
+Bnd_Box: std::optional<gp_Pnt> Center() const
+    -> return type: template class (std::optional<gp_Pnt>)
+Bnd_Box: void Dump() const
+    -> excluded by configuration
+Bnd_Box: void DumpJson(Standard_OStream & theOStream, int theDepth = ...) const
+    -> excluded by configuration
+Bnd_Box: bool InitFromJson(const Standard_SStream & theSStream, int & theStreamPos)
+    -> excluded by configuration
+Graphic3d_PresentationAttributes: const occ::handle<Standard_Type> & get_type_descriptor()
+    -> return type: class Standard_Type is not bound
+Graphic3d_PresentationAttributes: const occ::handle<Standard_Type> & DynamicType() const
+    -> return type: class Standard_Type is not bound
+Graphic3d_PresentationAttributes: const Quantity_ColorRGBA & ColorRGBA() const
+    -> return type: class Quantity_ColorRGBA is not bound
+Graphic3d_PresentationAttributes: const occ::handle<Graphic3d_AspectFillArea3d> & BasicFillAreaAspect() const
+    -> return type: class Graphic3d_AspectFillArea3d is not bound
+Graphic3d_PresentationAttributes: void SetBasicFillAreaAspect(const occ::handle<Graphic3d_AspectFillArea3d> & theAspect)
+    -> parameter 'theAspect': class Graphic3d_AspectFillArea3d is not bound
+Graphic3d_PresentationAttributes: void DumpJson(Standard_OStream & theOStream, int theDepth = ...) const
+    -> excluded by configuration
+Prs3d_Drawer: const occ::handle<Standard_Type> & get_type_descriptor()
+    -> return type: class Standard_Type is not bound
+Prs3d_Drawer: const occ::handle<Standard_Type> & DynamicType() const
+    -> return type: class Standard_Type is not bound
+Prs3d_Drawer: const occ::handle<Prs3d_IsoAspect> & UIsoAspect() const
+    -> return type: class Prs3d_IsoAspect is not bound
+Prs3d_Drawer: void SetUIsoAspect(const occ::handle<Prs3d_IsoAspect> & theAspect)
+    -> parameter 'theAspect': class Prs3d_IsoAspect is not bound
+Prs3d_Drawer: const occ::handle<Prs3d_IsoAspect> & VIsoAspect() const
+    -> return type: class Prs3d_IsoAspect is not bound
+Prs3d_Drawer: void SetVIsoAspect(const occ::handle<Prs3d_IsoAspect> & theAspect)
+    -> parameter 'theAspect': class Prs3d_IsoAspect is not bound
+Prs3d_Drawer: const occ::handle<Prs3d_PlaneAspect> & PlaneAspect() const
+    -> return type: class Prs3d_PlaneAspect is not bound
+Prs3d_Drawer: void SetPlaneAspect(const occ::handle<Prs3d_PlaneAspect> & theAspect)
+    -> parameter 'theAspect': class Prs3d_PlaneAspect is not bound
+Prs3d_Drawer: bool SetShaderProgram(const occ::handle<Graphic3d_ShaderProgram> & theProgram, const Graphic3d_GroupAspect theAspect, const bool theToOverrideDefaults = ...) [2 args]
+    -> parameter 'theProgram': class Graphic3d_ShaderProgram is not bound
+Prs3d_Drawer: bool SetShaderProgram(const occ::handle<Graphic3d_ShaderProgram> & theProgram, const Graphic3d_GroupAspect theAspect, const bool theToOverrideDefaults = ...)
+    -> parameter 'theProgram': class Graphic3d_ShaderProgram is not bound
+Prs3d_Drawer: void DumpJson(Standard_OStream & theOStream, int theDepth = ...) const
+    -> excluded by configuration
+TopLoc_Location: TopLoc_Location(const occ::handle<TopLoc_Datum3D> & D)
+    -> parameter 'D': class TopLoc_Datum3D is not bound
+TopLoc_Location: const occ::handle<TopLoc_Datum3D> & FirstDatum() const
+    -> return type: class TopLoc_Datum3D is not bound
+TopLoc_Location: void DumpJson(Standard_OStream & theOStream, int theDepth = ...) const
+    -> excluded by configuration
+TopLoc_Location: void ShallowDump(Standard_OStream & S) const
+    -> parameter 'S': template class (Standard_OStream &)
+PrsMgr_PresentableObject: const occ::handle<Standard_Type> & get_type_descriptor()
+    -> return type: class Standard_Type is not bound
+PrsMgr_PresentableObject: const occ::handle<Standard_Type> & DynamicType() const
+    -> return type: class Standard_Type is not bound
+PrsMgr_PresentableObject: NCollection_Sequence<occ::handle<PrsMgr_Presentation>> & Presentations()
+    -> return type: template class (NCollection_Sequence<occ::handle<PrsMgr_Presentation>> &)
+PrsMgr_PresentableObject: const occ::handle<Graphic3d_ViewAffinity> & ViewAffinity() const
+    -> return type: class Graphic3d_ViewAffinity is not bound
+PrsMgr_PresentableObject: const occ::handle<Graphic3d_TransformPers> & TransformPersistence() const
+    -> return type: class Graphic3d_TransformPers is not bound
+PrsMgr_PresentableObject: void SetTransformPersistence(const occ::handle<Graphic3d_TransformPers> & theTrsfPers)
+    -> parameter 'theTrsfPers': class Graphic3d_TransformPers is not bound
+PrsMgr_PresentableObject: const occ::handle<TopLoc_Datum3D> & LocalTransformationGeom() const
+    -> return type: class TopLoc_Datum3D is not bound
+PrsMgr_PresentableObject: void SetLocalTransformation(const occ::handle<TopLoc_Datum3D> & theTrsf)
+    -> parameter 'theTrsf': class TopLoc_Datum3D is not bound
+PrsMgr_PresentableObject: const occ::handle<TopLoc_Datum3D> & TransformationGeom() const
+    -> return type: class TopLoc_Datum3D is not bound
+PrsMgr_PresentableObject: const gp_GTrsf & InversedTransformation() const
+    -> return type: class gp_GTrsf is not bound
+PrsMgr_PresentableObject: const occ::handle<TopLoc_Datum3D> & CombinedParentTransformation() const
+    -> return type: class TopLoc_Datum3D is not bound
+PrsMgr_PresentableObject: void RecomputeTransformation(const occ::handle<Graphic3d_Camera> & theProjector)
+    -> parameter 'theProjector': class Graphic3d_Camera is not bound
+PrsMgr_PresentableObject: const occ::handle<Graphic3d_SequenceOfHClipPlane> & ClipPlanes() const
+    -> return type: class Graphic3d_SequenceOfHClipPlane is not bound
+PrsMgr_PresentableObject: void SetClipPlanes(const occ::handle<Graphic3d_SequenceOfHClipPlane> & thePlanes)
+    -> parameter 'thePlanes': class Graphic3d_SequenceOfHClipPlane is not bound
+PrsMgr_PresentableObject: void AddClipPlane(const occ::handle<Graphic3d_ClipPlane> & thePlane)
+    -> parameter 'thePlane': class Graphic3d_ClipPlane is not bound
+PrsMgr_PresentableObject: void RemoveClipPlane(const occ::handle<Graphic3d_ClipPlane> & thePlane)
+    -> parameter 'thePlane': class Graphic3d_ClipPlane is not bound
+PrsMgr_PresentableObject: const NCollection_List<occ::handle<PrsMgr_PresentableObject>> & Children() const
+    -> return type: template class (const NCollection_List<occ::handle<PrsMgr_PresentableObject>> &)
+PrsMgr_PresentableObject: void DumpJson(Standard_OStream & theOStream, int theDepth = ...) const
+    -> excluded by configuration
+PrsMgr_PresentableObject: void ToBeUpdated(NCollection_List<int> & ListOfMode) const
+    -> parameter 'ListOfMode': template class (NCollection_List<int> &)
+SelectMgr_SelectableObject: const occ::handle<Standard_Type> & get_type_descriptor()
+    -> return type: class Standard_Type is not bound
+SelectMgr_SelectableObject: const occ::handle<Standard_Type> & DynamicType() const
+    -> return type: class Standard_Type is not bound
+SelectMgr_SelectableObject: void ComputeSelection(const occ::handle<SelectMgr_Selection> & theSelection, const int theMode)
+    -> parameter 'theSelection': class SelectMgr_Selection is not bound
+SelectMgr_SelectableObject: void AddSelection(const occ::handle<SelectMgr_Selection> & aSelection, const int aMode)
+    -> parameter 'aSelection': class SelectMgr_Selection is not bound
+SelectMgr_SelectableObject: const occ::handle<SelectMgr_Selection> & Selection(const int theMode) const
+    -> return type: class SelectMgr_Selection is not bound
+SelectMgr_SelectableObject: const NCollection_Sequence<occ::handle<SelectMgr_Selection>> & Selections() const
+    -> return type: template class (const NCollection_Sequence<occ::handle<SelectMgr_Selection>> &)
+SelectMgr_SelectableObject: void UpdateTransformations(const occ::handle<SelectMgr_Selection> & aSelection)
+    -> parameter 'aSelection': class SelectMgr_Selection is not bound
+SelectMgr_SelectableObject: void HilightSelected(const occ::handle<PrsMgr_PresentationManager> & thePrsMgr, const NCollection_Sequence<occ::handle<SelectMgr_EntityOwner>> & theSeq)
+    -> parameter 'thePrsMgr': class PrsMgr_PresentationManager is not bound
+SelectMgr_SelectableObject: void ClearDynamicHighlight(const occ::handle<PrsMgr_PresentationManager> & theMgr)
+    -> parameter 'theMgr': class PrsMgr_PresentationManager is not bound
+SelectMgr_SelectableObject: void HilightOwnerWithColor(const occ::handle<PrsMgr_PresentationManager> & thePM, const occ::handle<Prs3d_Drawer> & theStyle, const occ::handle<SelectMgr_EntityOwner> & theOwner)
+    -> parameter 'thePM': class PrsMgr_PresentationManager is not bound
+SelectMgr_SelectableObject: occ::handle<Prs3d_Presentation> GetHilightPresentation(const occ::handle<PrsMgr_PresentationManager> & thePrsMgr)
+    -> parameter 'thePrsMgr': class PrsMgr_PresentationManager is not bound
+SelectMgr_SelectableObject: occ::handle<Prs3d_Presentation> GetSelectPresentation(const occ::handle<PrsMgr_PresentationManager> & thePrsMgr)
+    -> parameter 'thePrsMgr': class PrsMgr_PresentationManager is not bound
+SelectMgr_SelectableObject: void SetAssemblyOwner(const occ::handle<SelectMgr_EntityOwner> & theOwner, const int theMode = ...) [1 args]
+    -> parameter 'theOwner': class SelectMgr_EntityOwner is not bound
+SelectMgr_SelectableObject: void SetAssemblyOwner(const occ::handle<SelectMgr_EntityOwner> & theOwner, const int theMode = ...)
+    -> parameter 'theOwner': class SelectMgr_EntityOwner is not bound
+SelectMgr_SelectableObject: Bnd_Box BndBoxOfSelected(const occ::handle<NCollection_Shared<NCollection_IndexedMap<occ::handle<SelectMgr_EntityOwner>>>> & theOwners)
+    -> parameter 'theOwners': handle of template or nested class (const occ::handle<NCollection_Shared<NCollection_IndexedMap<occ::handle<SelectMgr_EntityOwner>>>> &)
+SelectMgr_SelectableObject: occ::handle<SelectMgr_EntityOwner> GlobalSelOwner() const
+    -> return type: class SelectMgr_EntityOwner is not bound
+SelectMgr_SelectableObject: const occ::handle<SelectMgr_EntityOwner> & GetAssemblyOwner() const
+    -> return type: class SelectMgr_EntityOwner is not bound
+SelectMgr_SelectableObject: void DumpJson(Standard_OStream & theOStream, int theDepth = ...) const
+    -> excluded by configuration
+AIS_InteractiveObject: const occ::handle<Standard_Type> & get_type_descriptor()
+    -> return type: class Standard_Type is not bound
+AIS_InteractiveObject: const occ::handle<Standard_Type> & DynamicType() const
+    -> return type: class Standard_Type is not bound
+AIS_InteractiveObject: AIS_InteractiveContext * InteractiveContext() const
+    -> return type: class AIS_InteractiveContext is not bound
+AIS_InteractiveObject: void SetContext(const occ::handle<AIS_InteractiveContext> & aCtx)
+    -> parameter 'aCtx': class AIS_InteractiveContext is not bound
+AIS_InteractiveObject: bool ProcessDragging(const occ::handle<AIS_InteractiveContext> & theCtx, const occ::handle<V3d_View> & theView, const occ::handle<SelectMgr_EntityOwner> & theOwner, const NCollection_Vec2<int> & theDragFrom, const NCollection_Vec2<int> & theDragTo, const AIS_DragAction theAction)
+    -> parameter 'theCtx': class AIS_InteractiveContext is not bound
+AIS_InteractiveObject: occ::handle<AIS_InteractiveContext> GetContext() const
+    -> return type: class AIS_InteractiveContext is not bound
+AIS_InteractiveObject: occ::handle<Prs3d_Presentation> Presentation() const
+    -> return type: class Graphic3d_Structure is not bound
+AIS_InteractiveObject: void DumpJson(Standard_OStream & theOStream, int theDepth = ...) const
+    -> excluded by configuration
+AIS_Axis: const occ::handle<Standard_Type> & get_type_descriptor()
+    -> return type: class Standard_Type is not bound
+AIS_Axis: const occ::handle<Standard_Type> & DynamicType() const
+    -> return type: class Standard_Type is not bound
 TopoDS_Shape: const occ::handle<TopoDS_TShape> & TShape() const
     -> return type: class TopoDS_TShape is not bound
 TopoDS_Shape: void TShape(const occ::handle<TopoDS_TShape> & theTShape)
     -> parameter 'theTShape': class TopoDS_TShape is not bound
 TopoDS_Shape: void DumpJson(Standard_OStream & theOStream, int theDepth = ...) const
     -> excluded by configuration
+AIS_Shape: const occ::handle<Standard_Type> & get_type_descriptor()
+    -> return type: class Standard_Type is not bound
+AIS_Shape: const occ::handle<Standard_Type> & DynamicType() const
+    -> return type: class Standard_Type is not bound
+AIS_Shape: void computeHlrPresentation(const occ::handle<Graphic3d_Camera> & theProjector, const occ::handle<Prs3d_Presentation> & thePrs, const TopoDS_Shape & theShape, const occ::handle<Prs3d_Drawer> & theDrawer)
+    -> parameter 'theProjector': class Graphic3d_Camera is not bound
+AIS_Shape: void DumpJson(Standard_OStream & theOStream, int theDepth = ...) const
+    -> excluded by configuration
+AIS_ColoredShape: occ::handle<AIS_ColoredDrawer> CustomAspects(const TopoDS_Shape & theShape)
+    -> return type: class AIS_ColoredDrawer is not bound
+AIS_ColoredShape: const NCollection_DataMap<TopoDS_Shape, occ::handle<AIS_ColoredDrawer>, TopTools_ShapeMapHasher> & CustomAspectsMap() const
+    -> return type: template class (const NCollection_DataMap<TopoDS_Shape, occ::handle<AIS_ColoredDrawer>, TopTools_ShapeMapHasher> &)
+AIS_ColoredShape: NCollection_DataMap<TopoDS_Shape, occ::handle<AIS_ColoredDrawer>, TopTools_ShapeMapHasher> & ChangeCustomAspectsMap()
+    -> return type: template class (NCollection_DataMap<TopoDS_Shape, occ::handle<AIS_ColoredDrawer>, TopTools_ShapeMapHasher> &)
+AIS_ColoredShape: const occ::handle<Standard_Type> & get_type_descriptor()
+    -> return type: class Standard_Type is not bound
+AIS_ColoredShape: const occ::handle<Standard_Type> & DynamicType() const
+    -> return type: class Standard_Type is not bound
+AIS_Line: const occ::handle<Standard_Type> & get_type_descriptor()
+    -> return type: class Standard_Type is not bound
+AIS_Line: const occ::handle<Standard_Type> & DynamicType() const
+    -> return type: class Standard_Type is not bound
+AIS_Line: void Points(occ::handle<Geom_Point> & thePStart, occ::handle<Geom_Point> & thePEnd) const
+    -> parameter 'thePStart': handle output parameter
+AIS_Plane: const occ::handle<Standard_Type> & get_type_descriptor()
+    -> return type: class Standard_Type is not bound
+AIS_Plane: const occ::handle<Standard_Type> & DynamicType() const
+    -> return type: class Standard_Type is not bound
+AIS_Plane: bool PlaneAttributes(occ::handle<Geom_Plane> & aComponent, gp_Pnt & aCenter, gp_Pnt & aPmin, gp_Pnt & aPmax)
+    -> parameter 'aComponent': handle output parameter
+AIS_Plane: void SetContext(const occ::handle<AIS_InteractiveContext> & aCtx)
+    -> parameter 'aCtx': class AIS_InteractiveContext is not bound
+AIS_Plane: void ComputeSelection(const occ::handle<SelectMgr_Selection> & theSelection, const int theMode)
+    -> parameter 'theSelection': class SelectMgr_Selection is not bound
+AIS_Point: const occ::handle<Standard_Type> & get_type_descriptor()
+    -> return type: class Standard_Type is not bound
+AIS_Point: const occ::handle<Standard_Type> & DynamicType() const
+    -> return type: class Standard_Type is not bound
+AIS_TextLabel: const occ::handle<Font_TextFormatter> & TextFormatter() const
+    -> return type: class Font_TextFormatter is not bound
+AIS_TextLabel: void SetTextFormatter(const occ::handle<Font_TextFormatter> & theFormatter)
+    -> parameter 'theFormatter': class Font_TextFormatter is not bound
+AIS_TextLabel: const occ::handle<Standard_Type> & get_type_descriptor()
+    -> return type: class Standard_Type is not bound
+AIS_TextLabel: const occ::handle<Standard_Type> & DynamicType() const
+    -> return type: class Standard_Type is not bound
+Prs3d_BasicAspect: const occ::handle<Standard_Type> & get_type_descriptor()
+    -> return type: class Standard_Type is not bound
+Prs3d_BasicAspect: const occ::handle<Standard_Type> & DynamicType() const
+    -> return type: class Standard_Type is not bound
+Prs3d_BasicAspect: void DumpJson(Standard_OStream & theOStream, int theDepth = ...) const
+    -> excluded by configuration
+Prs3d_ArrowAspect: Prs3d_ArrowAspect(const occ::handle<Graphic3d_AspectLine3d> & theAspect)
+    -> parameter 'theAspect': class Graphic3d_AspectLine3d is not bound
+Prs3d_ArrowAspect: const occ::handle<Standard_Type> & get_type_descriptor()
+    -> return type: class Standard_Type is not bound
+Prs3d_ArrowAspect: const occ::handle<Standard_Type> & DynamicType() const
+    -> return type: class Standard_Type is not bound
+Prs3d_ArrowAspect: const occ::handle<Graphic3d_AspectLine3d> & Aspect() const
+    -> return type: class Graphic3d_AspectLine3d is not bound
+Prs3d_ArrowAspect: void SetAspect(const occ::handle<Graphic3d_AspectLine3d> & theAspect)
+    -> parameter 'theAspect': class Graphic3d_AspectLine3d is not bound
+Prs3d_ArrowAspect: void DumpJson(Standard_OStream & theOStream, int theDepth = ...) const
+    -> excluded by configuration
+Prs3d_LineAspect: Prs3d_LineAspect(const occ::handle<Graphic3d_AspectLine3d> & theAspect)
+    -> parameter 'theAspect': class Graphic3d_AspectLine3d is not bound
+Prs3d_LineAspect: const occ::handle<Standard_Type> & get_type_descriptor()
+    -> return type: class Standard_Type is not bound
+Prs3d_LineAspect: const occ::handle<Standard_Type> & DynamicType() const
+    -> return type: class Standard_Type is not bound
+Prs3d_LineAspect: const occ::handle<Graphic3d_AspectLine3d> & Aspect() const
+    -> return type: class Graphic3d_AspectLine3d is not bound
+Prs3d_LineAspect: void SetAspect(const occ::handle<Graphic3d_AspectLine3d> & theAspect)
+    -> parameter 'theAspect': class Graphic3d_AspectLine3d is not bound
+Prs3d_LineAspect: void DumpJson(Standard_OStream & theOStream, int theDepth = ...) const
+    -> excluded by configuration
+Prs3d_PointAspect: Prs3d_PointAspect(const Quantity_Color & theColor, const int theWidth, const int theHeight, const occ::handle<NCollection_HArray1<uint8_t>> & theTexture)
+    -> parameter 'theTexture': handle of template or nested class (const occ::handle<NCollection_HArray1<uint8_t>> &)
+Prs3d_PointAspect: Prs3d_PointAspect(const occ::handle<Graphic3d_AspectMarker3d> & theAspect)
+    -> parameter 'theAspect': class Graphic3d_AspectMarker3d is not bound
+Prs3d_PointAspect: const occ::handle<Standard_Type> & get_type_descriptor()
+    -> return type: class Standard_Type is not bound
+Prs3d_PointAspect: const occ::handle<Standard_Type> & DynamicType() const
+    -> return type: class Standard_Type is not bound
+Prs3d_PointAspect: const occ::handle<Graphic3d_AspectMarker3d> & Aspect() const
+    -> return type: class Graphic3d_AspectMarker3d is not bound
+Prs3d_PointAspect: void SetAspect(const occ::handle<Graphic3d_AspectMarker3d> & theAspect)
+    -> parameter 'theAspect': class Graphic3d_AspectMarker3d is not bound
+Prs3d_PointAspect: const occ::handle<Graphic3d_MarkerImage> & GetTexture() const
+    -> return type: class Graphic3d_MarkerImage is not bound
+Prs3d_PointAspect: void DumpJson(Standard_OStream & theOStream, int theDepth = ...) const
+    -> excluded by configuration
+Prs3d_ShadingAspect: Prs3d_ShadingAspect(const occ::handle<Graphic3d_AspectFillArea3d> & theAspect)
+    -> parameter 'theAspect': class Graphic3d_AspectFillArea3d is not bound
+Prs3d_ShadingAspect: const occ::handle<Standard_Type> & get_type_descriptor()
+    -> return type: class Standard_Type is not bound
+Prs3d_ShadingAspect: const occ::handle<Standard_Type> & DynamicType() const
+    -> return type: class Standard_Type is not bound
+Prs3d_ShadingAspect: const occ::handle<Graphic3d_AspectFillArea3d> & Aspect() const
+    -> return type: class Graphic3d_AspectFillArea3d is not bound
+Prs3d_ShadingAspect: void SetAspect(const occ::handle<Graphic3d_AspectFillArea3d> & theAspect)
+    -> parameter 'theAspect': class Graphic3d_AspectFillArea3d is not bound
+Prs3d_ShadingAspect: void DumpJson(Standard_OStream & theOStream, int theDepth = ...) const
+    -> excluded by configuration
+Prs3d_TextAspect: Prs3d_TextAspect(const occ::handle<Graphic3d_AspectText3d> & theAspect)
+    -> parameter 'theAspect': class Graphic3d_AspectText3d is not bound
+Prs3d_TextAspect: const occ::handle<Standard_Type> & get_type_descriptor()
+    -> return type: class Standard_Type is not bound
+Prs3d_TextAspect: const occ::handle<Standard_Type> & DynamicType() const
+    -> return type: class Standard_Type is not bound
+Prs3d_TextAspect: const occ::handle<Graphic3d_AspectText3d> & Aspect() const
+    -> return type: class Graphic3d_AspectText3d is not bound
+Prs3d_TextAspect: void SetAspect(const occ::handle<Graphic3d_AspectText3d> & theAspect)
+    -> parameter 'theAspect': class Graphic3d_AspectText3d is not bound
+Prs3d_TextAspect: void DumpJson(Standard_OStream & theOStream, int theDepth = ...) const
+    -> excluded by configuration
+Prs3d_DatumAspect: const occ::handle<Standard_Type> & get_type_descriptor()
+    -> return type: class Standard_Type is not bound
+Prs3d_DatumAspect: const occ::handle<Standard_Type> & DynamicType() const
+    -> return type: class Standard_Type is not bound
+Prs3d_DatumAspect: void DumpJson(Standard_OStream & theOStream, int theDepth = ...) const
+    -> excluded by configuration
+AIS_Trihedron: const occ::handle<Standard_Type> & get_type_descriptor()
+    -> return type: class Standard_Type is not bound
+AIS_Trihedron: const occ::handle<Standard_Type> & DynamicType() const
+    -> return type: class Standard_Type is not bound
+AIS_Trihedron: void HilightSelected(const occ::handle<PrsMgr_PresentationManager> & thePM, const NCollection_Sequence<occ::handle<SelectMgr_EntityOwner>> & theOwners)
+    -> parameter 'thePM': class PrsMgr_PresentationManager is not bound
+AIS_Trihedron: void HilightOwnerWithColor(const occ::handle<PrsMgr_PresentationManager> & thePM, const occ::handle<Prs3d_Drawer> & theStyle, const occ::handle<SelectMgr_EntityOwner> & theOwner)
+    -> parameter 'thePM': class PrsMgr_PresentationManager is not bound
 BRepBuilderAPI_MakeShape: void Build(const Message_ProgressRange & theRange = ...)
     -> parameter 'theRange': class Message_ProgressRange is not bound
 BRepBuilderAPI_MakeShape: const NCollection_List<TopoDS_Shape> & Generated(const TopoDS_Shape & S)
@@ -307,14 +683,6 @@ BRepBndLib: void AddOBB(const TopoDS_Shape & theS, Bnd_OBB & theOBB, const bool 
     -> parameter 'theOBB': class Bnd_OBB is not bound
 BRepBndLib: void AddOBB(const TopoDS_Shape & theS, Bnd_OBB & theOBB, const bool theIsTriangulationUsed = ..., const bool theIsOptimal = ..., const bool theIsShapeToleranceUsed = ...)
     -> parameter 'theOBB': class Bnd_OBB is not bound
-BRepBuilderAPI_MakeEdge: BRepBuilderAPI_MakeEdge(const gp_Elips & L)
-    -> parameter 'L': class gp_Elips is not bound
-BRepBuilderAPI_MakeEdge: BRepBuilderAPI_MakeEdge(const gp_Elips & L, const double p1, const double p2)
-    -> parameter 'L': class gp_Elips is not bound
-BRepBuilderAPI_MakeEdge: BRepBuilderAPI_MakeEdge(const gp_Elips & L, const gp_Pnt & P1, const gp_Pnt & P2)
-    -> parameter 'L': class gp_Elips is not bound
-BRepBuilderAPI_MakeEdge: BRepBuilderAPI_MakeEdge(const gp_Elips & L, const TopoDS_Vertex & V1, const TopoDS_Vertex & V2)
-    -> parameter 'L': class gp_Elips is not bound
 BRepBuilderAPI_MakeEdge: BRepBuilderAPI_MakeEdge(const gp_Hypr & L)
     -> parameter 'L': class gp_Hypr is not bound
 BRepBuilderAPI_MakeEdge: BRepBuilderAPI_MakeEdge(const gp_Hypr & L, const double p1, const double p2)
@@ -387,16 +755,6 @@ BRepBuilderAPI_MakeFace: BRepBuilderAPI_MakeFace(const gp_Torus & C, const TopoD
     -> parameter 'C': class gp_Torus is not bound
 BRepBuilderAPI_MakeFace: BRepBuilderAPI_MakeFace(const gp_Torus & C, const TopoDS_Wire & W, const bool Inside = ...)
     -> parameter 'C': class gp_Torus is not bound
-Bnd_Box: Limits Get() const
-    -> return type: nested or namespaced class (Limits)
-Bnd_Box: std::optional<gp_Pnt> Center() const
-    -> return type: template class (std::optional<gp_Pnt>)
-Bnd_Box: void Dump() const
-    -> excluded by configuration
-Bnd_Box: void DumpJson(Standard_OStream & theOStream, int theDepth = ...) const
-    -> excluded by configuration
-Bnd_Box: bool InitFromJson(const Standard_SStream & theSStream, int & theStreamPos)
-    -> excluded by configuration
 BRepBuilderAPI_MakeWire: void Add(const NCollection_List<TopoDS_Shape> & L)
     -> parameter 'L': template class (const NCollection_List<TopoDS_Shape> &)
 BRepBuilderAPI_ModifyShape: const NCollection_List<TopoDS_Shape> & Modified(const TopoDS_Shape & S)
@@ -417,24 +775,6 @@ BRepBuilderAPI_Sewing: const occ::handle<Standard_Type> & DynamicType() const
     -> return type: class Standard_Type is not bound
 BRepBuilderAPI_Transform: const NCollection_List<TopoDS_Shape> & Modified(const TopoDS_Shape & S)
     -> return type: template class (const NCollection_List<TopoDS_Shape> &)
-gp_Ax1: gp_Ax1(const gp_Pnt & theP, const gp_Dir::D theDir)
-    -> parameter 'theDir': nested or anonymous enum (const gp_Dir::D)
-gp_Ax1: gp_Ax1(const gp_Dir::D theDir)
-    -> parameter 'theDir': nested or anonymous enum (const gp_Dir::D)
-gp_Ax1: void DumpJson(Standard_OStream & theOStream, int theDepth = ...) const
-    -> excluded by configuration
-gp_Ax1: bool InitFromJson(const Standard_SStream & theSStream, int & theStreamPos)
-    -> excluded by configuration
-gp_Ax2: gp_Ax2(const gp_Pnt & theP, const gp_Dir::D theN, const gp_Dir::D theVx)
-    -> parameter 'theN': nested or anonymous enum (const gp_Dir::D)
-gp_Ax2: gp_Ax2(const gp_Pnt & theP, const gp_Dir::D theV)
-    -> parameter 'theV': nested or anonymous enum (const gp_Dir::D)
-gp_Ax2: gp_Ax2(const gp_Dir::D theV)
-    -> parameter 'theV': nested or anonymous enum (const gp_Dir::D)
-gp_Ax2: void DumpJson(Standard_OStream & theOStream, int theDepth = ...) const
-    -> excluded by configuration
-gp_Ax2: bool InitFromJson(const Standard_SStream & theSStream, int & theStreamPos)
-    -> excluded by configuration
 BRepFilletAPI_LocalOperation: occ::handle<NCollection_HArray1<ChFiDS_CircSection>> Sect(const int IC, const int IS) const
     -> return type: handle of template or nested class (occ::handle<NCollection_HArray1<ChFiDS_CircSection>>)
 Geom_Geometry: void DumpJson(Standard_OStream & theOStream, int theDepth = ...) const
@@ -469,18 +809,6 @@ Geom_Surface: const occ::handle<Standard_Type> & get_type_descriptor()
     -> return type: class Standard_Type is not bound
 Geom_Surface: const occ::handle<Standard_Type> & DynamicType() const
     -> return type: class Standard_Type is not bound
-gp_Ax3: gp_Ax3(const gp_Pnt & theP, const gp_Dir::D theN, const gp_Dir::D theVx)
-    -> parameter 'theN': nested or anonymous enum (const gp_Dir::D)
-gp_Ax3: gp_Ax3(const gp_Pnt & theP, const gp_Dir::D theV)
-    -> parameter 'theV': nested or anonymous enum (const gp_Dir::D)
-gp_Ax3: gp_Ax3(const gp_Dir::D theV)
-    -> parameter 'theV': nested or anonymous enum (const gp_Dir::D)
-gp_Ax3: void DumpJson(Standard_OStream & theOStream, int theDepth = ...) const
-    -> excluded by configuration
-gp_Ax3: bool InitFromJson(const Standard_SStream & theSStream, int & theStreamPos)
-    -> excluded by configuration
-gp_Pln: void DumpJson(Standard_OStream & theOStream, int theDepth = ...) const
-    -> excluded by configuration
 BRepFilletAPI_MakeChamfer: void Build(const Message_ProgressRange & theRange = ...)
     -> parameter 'theRange': class Message_ProgressRange is not bound
 BRepFilletAPI_MakeChamfer: occ::handle<TopOpeBRepBuild_HBuilder> Builder() const
@@ -781,6 +1109,18 @@ Geom_Circle: const occ::handle<Standard_Type> & get_type_descriptor()
     -> return type: class Standard_Type is not bound
 Geom_Circle: const occ::handle<Standard_Type> & DynamicType() const
     -> return type: class Standard_Type is not bound
+Geom_Ellipse: Geom_Curve::ResD1 EvalD1(const double U) const
+    -> return type: nested or namespaced class (Geom_Curve::ResD1)
+Geom_Ellipse: Geom_Curve::ResD2 EvalD2(const double U) const
+    -> return type: nested or namespaced class (Geom_Curve::ResD2)
+Geom_Ellipse: Geom_Curve::ResD3 EvalD3(const double U) const
+    -> return type: nested or namespaced class (Geom_Curve::ResD3)
+Geom_Ellipse: void DumpJson(Standard_OStream & theOStream, int theDepth = ...) const
+    -> excluded by configuration
+Geom_Ellipse: const occ::handle<Standard_Type> & get_type_descriptor()
+    -> return type: class Standard_Type is not bound
+Geom_Ellipse: const occ::handle<Standard_Type> & DynamicType() const
+    -> return type: class Standard_Type is not bound
 Geom_Line: Geom_Curve::ResD1 EvalD1(const double U) const
     -> return type: nested or namespaced class (Geom_Curve::ResD1)
 Geom_Line: Geom_Curve::ResD2 EvalD2(const double U) const
@@ -797,6 +1137,26 @@ GProp_GProps: gp_Mat MatrixOfInertia() const
     -> return type: class gp_Mat is not bound
 GProp_GProps: GProp_PrincipalProps PrincipalProperties() const
     -> return type: class GProp_PrincipalProps is not bound
+Geom_AxisPlacement: const occ::handle<Standard_Type> & get_type_descriptor()
+    -> return type: class Standard_Type is not bound
+Geom_AxisPlacement: const occ::handle<Standard_Type> & DynamicType() const
+    -> return type: class Standard_Type is not bound
+Geom_Axis1Placement: const occ::handle<Standard_Type> & get_type_descriptor()
+    -> return type: class Standard_Type is not bound
+Geom_Axis1Placement: const occ::handle<Standard_Type> & DynamicType() const
+    -> return type: class Standard_Type is not bound
+Geom_Axis2Placement: const occ::handle<Standard_Type> & get_type_descriptor()
+    -> return type: class Standard_Type is not bound
+Geom_Axis2Placement: const occ::handle<Standard_Type> & DynamicType() const
+    -> return type: class Standard_Type is not bound
+Geom_Point: const occ::handle<Standard_Type> & get_type_descriptor()
+    -> return type: class Standard_Type is not bound
+Geom_Point: const occ::handle<Standard_Type> & DynamicType() const
+    -> return type: class Standard_Type is not bound
+Geom_CartesianPoint: const occ::handle<Standard_Type> & get_type_descriptor()
+    -> return type: class Standard_Type is not bound
+Geom_CartesianPoint: const occ::handle<Standard_Type> & DynamicType() const
+    -> return type: class Standard_Type is not bound
 Geom_ElementarySurface: void DumpJson(Standard_OStream & theOStream, int theDepth = ...) const
     -> excluded by configuration
 Geom_ElementarySurface: const occ::handle<Standard_Type> & get_type_descriptor()
@@ -919,36 +1279,54 @@ IGESControl_Reader: IGESControl_Reader(const occ::handle<XSControl_WorkSession> 
     -> parameter 'WS': class XSControl_WorkSession is not bound
 IGESControl_Reader: occ::handle<IGESData_IGESModel> IGESModel() const
     -> return type: class IGESData_IGESModel is not bound
-Quantity_Color: Quantity_Color(const NCollection_Vec3<float> & theRgb)
-    -> parameter 'theRgb': template class (const NCollection_Vec3<float> &)
-Quantity_Color: const NCollection_Vec3<float> & Rgb() const
-    -> return type: template class (const NCollection_Vec3<float> &)
-Quantity_Color: bool ColorFromName(const char *const theName, Quantity_NameOfColor & theColor)
-    -> parameter 'theColor': enum output parameter
-Quantity_Color: NCollection_Vec3<float> Convert_sRGB_To_HLS(const NCollection_Vec3<float> & theRgb)
-    -> parameter 'theRgb': template class (const NCollection_Vec3<float> &)
-Quantity_Color: NCollection_Vec3<float> Convert_HLS_To_sRGB(const NCollection_Vec3<float> & theHls)
-    -> parameter 'theHls': template class (const NCollection_Vec3<float> &)
-Quantity_Color: NCollection_Vec3<float> Convert_LinearRGB_To_HLS(const NCollection_Vec3<float> & theRgb)
-    -> parameter 'theRgb': template class (const NCollection_Vec3<float> &)
-Quantity_Color: NCollection_Vec3<float> Convert_HLS_To_LinearRGB(const NCollection_Vec3<float> & theHls)
-    -> parameter 'theHls': template class (const NCollection_Vec3<float> &)
-Quantity_Color: NCollection_Vec3<float> Convert_LinearRGB_To_Lab(const NCollection_Vec3<float> & theRgb)
-    -> parameter 'theRgb': template class (const NCollection_Vec3<float> &)
-Quantity_Color: NCollection_Vec3<float> Convert_Lab_To_Lch(const NCollection_Vec3<float> & theLab)
-    -> parameter 'theLab': template class (const NCollection_Vec3<float> &)
-Quantity_Color: NCollection_Vec3<float> Convert_Lab_To_LinearRGB(const NCollection_Vec3<float> & theLab)
-    -> parameter 'theLab': template class (const NCollection_Vec3<float> &)
-Quantity_Color: NCollection_Vec3<float> Convert_Lch_To_Lab(const NCollection_Vec3<float> & theLch)
-    -> parameter 'theLch': template class (const NCollection_Vec3<float> &)
-Quantity_Color: NCollection_Vec3<float> Convert_LinearRGB_To_sRGB_approx22(const NCollection_Vec3<float> & theRGB)
-    -> parameter 'theRGB': template class (const NCollection_Vec3<float> &)
-Quantity_Color: NCollection_Vec3<float> Convert_sRGB_To_LinearRGB_approx22(const NCollection_Vec3<float> & theRGB)
-    -> parameter 'theRGB': template class (const NCollection_Vec3<float> &)
-Quantity_Color: void DumpJson(Standard_OStream & theOStream, int theDepth = ...) const
+Prs3d_DimensionAspect: const occ::handle<Standard_Type> & get_type_descriptor()
+    -> return type: class Standard_Type is not bound
+Prs3d_DimensionAspect: const occ::handle<Standard_Type> & DynamicType() const
+    -> return type: class Standard_Type is not bound
+Prs3d_DimensionAspect: void DumpJson(Standard_OStream & theOStream, int theDepth = ...) const
     -> excluded by configuration
-Quantity_Color: bool InitFromJson(const Standard_SStream & theSStream, int & theStreamPos)
-    -> excluded by configuration
+PrsDim_Dimension: PrsDim_Dimension(const PrsDim_KindOfDimension theType)
+    -> abstract class
+PrsDim_Dimension: const occ::handle<Standard_Type> & get_type_descriptor()
+    -> return type: class Standard_Type is not bound
+PrsDim_Dimension: const occ::handle<Standard_Type> & DynamicType() const
+    -> return type: class Standard_Type is not bound
+PrsDim_Dimension: void SetBRepFontCache(const occ::handle<StdPrs_BRepFontCache> & theCache)
+    -> parameter 'theCache': class StdPrs_BRepFontCache is not bound
+PrsDim_Dimension: const occ::handle<StdPrs_BRepFontCache> & BRepFontCache() const
+    -> return type: class StdPrs_BRepFontCache is not bound
+TopoDS: TopoDS_Vertex & Vertex(TopoDS_Shape & theShape)
+    -> same Java signature as const TopoDS_Vertex & Vertex(const TopoDS_Shape & theShape)
+TopoDS: TopoDS_Edge & Edge(TopoDS_Shape & theShape)
+    -> same Java signature as const TopoDS_Edge & Edge(const TopoDS_Shape & theShape)
+TopoDS: TopoDS_Wire & Wire(TopoDS_Shape & theShape)
+    -> same Java signature as const TopoDS_Wire & Wire(const TopoDS_Shape & theShape)
+TopoDS: TopoDS_Face & Face(TopoDS_Shape & theShape)
+    -> same Java signature as const TopoDS_Face & Face(const TopoDS_Shape & theShape)
+TopoDS: TopoDS_Shell & Shell(TopoDS_Shape & theShape)
+    -> same Java signature as const TopoDS_Shell & Shell(const TopoDS_Shape & theShape)
+TopoDS: TopoDS_Solid & Solid(TopoDS_Shape & theShape)
+    -> same Java signature as const TopoDS_Solid & Solid(const TopoDS_Shape & theShape)
+TopoDS: TopoDS_CompSolid & CompSolid(TopoDS_Shape & theShape)
+    -> same Java signature as const TopoDS_CompSolid & CompSolid(const TopoDS_Shape & theShape)
+TopoDS: TopoDS_Compound & Compound(TopoDS_Shape & theShape)
+    -> same Java signature as const TopoDS_Compound & Compound(const TopoDS_Shape & theShape)
+PrsDim_AngleDimension: const occ::handle<Standard_Type> & get_type_descriptor()
+    -> return type: class Standard_Type is not bound
+PrsDim_AngleDimension: const occ::handle<Standard_Type> & DynamicType() const
+    -> return type: class Standard_Type is not bound
+PrsDim_DiameterDimension: const occ::handle<Standard_Type> & get_type_descriptor()
+    -> return type: class Standard_Type is not bound
+PrsDim_DiameterDimension: const occ::handle<Standard_Type> & DynamicType() const
+    -> return type: class Standard_Type is not bound
+PrsDim_LengthDimension: const occ::handle<Standard_Type> & get_type_descriptor()
+    -> return type: class Standard_Type is not bound
+PrsDim_LengthDimension: const occ::handle<Standard_Type> & DynamicType() const
+    -> return type: class Standard_Type is not bound
+PrsDim_RadiusDimension: const occ::handle<Standard_Type> & get_type_descriptor()
+    -> return type: class Standard_Type is not bound
+PrsDim_RadiusDimension: const occ::handle<Standard_Type> & DynamicType() const
+    -> return type: class Standard_Type is not bound
 STEPControl_Reader: STEPControl_Reader(const occ::handle<XSControl_WorkSession> & WS, const bool scratch = ...) [1 args]
     -> parameter 'WS': class XSControl_WorkSession is not bound
 STEPControl_Reader: STEPControl_Reader(const occ::handle<XSControl_WorkSession> & WS, const bool scratch = ...)
@@ -1019,22 +1397,6 @@ TopExp_Explorer: NCollection_ForwardRangeIterator<TopExp_Explorer> begin()
     -> return type: template class (NCollection_ForwardRangeIterator<TopExp_Explorer>)
 TopExp_Explorer: NCollection_ForwardRangeSentinel end() const
     -> return type: class NCollection_ForwardRangeSentinel is not bound
-TopoDS: TopoDS_Vertex & Vertex(TopoDS_Shape & theShape)
-    -> same Java signature as const TopoDS_Vertex & Vertex(const TopoDS_Shape & theShape)
-TopoDS: TopoDS_Edge & Edge(TopoDS_Shape & theShape)
-    -> same Java signature as const TopoDS_Edge & Edge(const TopoDS_Shape & theShape)
-TopoDS: TopoDS_Wire & Wire(TopoDS_Shape & theShape)
-    -> same Java signature as const TopoDS_Wire & Wire(const TopoDS_Shape & theShape)
-TopoDS: TopoDS_Face & Face(TopoDS_Shape & theShape)
-    -> same Java signature as const TopoDS_Face & Face(const TopoDS_Shape & theShape)
-TopoDS: TopoDS_Shell & Shell(TopoDS_Shape & theShape)
-    -> same Java signature as const TopoDS_Shell & Shell(const TopoDS_Shape & theShape)
-TopoDS: TopoDS_Solid & Solid(TopoDS_Shape & theShape)
-    -> same Java signature as const TopoDS_Solid & Solid(const TopoDS_Shape & theShape)
-TopoDS: TopoDS_CompSolid & CompSolid(TopoDS_Shape & theShape)
-    -> same Java signature as const TopoDS_CompSolid & CompSolid(const TopoDS_Shape & theShape)
-TopoDS: TopoDS_Compound & Compound(TopoDS_Shape & theShape)
-    -> same Java signature as const TopoDS_Compound & Compound(const TopoDS_Shape & theShape)
 gp_Quaternion: gp_Quaternion(const gp_Mat & theMat)
     -> parameter 'theMat': class gp_Mat is not bound
 gp_Quaternion: void SetMatrix(const gp_Mat & theMat)

@@ -22,6 +22,7 @@
 #include <Standard_Failure.hxx>
 #include <Standard_Transient.hxx>
 #include <TCollection_AsciiString.hxx>
+#include <TCollection_ExtendedString.hxx>
 #include <gp.hxx>
 #include <gp_Ax1.hxx>
 #include <gp_Ax2.hxx>
@@ -30,6 +31,7 @@
 #include <gp_Circ.hxx>
 #include <gp_Dir.hxx>
 #include <gp_Dir2d.hxx>
+#include <gp_Elips.hxx>
 #include <gp_EulerSequence.hxx>
 #include <gp_Lin.hxx>
 #include <gp_Pln.hxx>
@@ -846,6 +848,498 @@ OCCJFX_API void occ_gp_XYZ__SetLinearForm_5(occ_gp_XYZ* self, const occ_gp_XYZ* 
   {
     occjfx::handle_exception();
   }
+}
+
+// ==== gp_Pnt ==========================================================================
+
+OCCJFX_API occ_gp_Pnt* occ_gp_Pnt__new(void)
+{
+  try
+  {
+    gp_Pnt* occjfx_obj = new gp_Pnt();
+    return reinterpret_cast<occ_gp_Pnt*>(occjfx_obj);
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return nullptr;
+}
+
+OCCJFX_API occ_gp_Pnt* occ_gp_Pnt__new_1(const occ_gp_XYZ* theCoord)
+{
+  try
+  {
+    gp_Pnt* occjfx_obj = new gp_Pnt(*reinterpret_cast<const gp_XYZ*>(theCoord));
+    return reinterpret_cast<occ_gp_Pnt*>(occjfx_obj);
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return nullptr;
+}
+
+OCCJFX_API occ_gp_Pnt* occ_gp_Pnt__new_2(double theXp, double theYp, double theZp)
+{
+  try
+  {
+    gp_Pnt* occjfx_obj = new gp_Pnt(static_cast<double>(theXp), static_cast<double>(theYp), static_cast<double>(theZp));
+    return reinterpret_cast<occ_gp_Pnt*>(occjfx_obj);
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return nullptr;
+}
+
+OCCJFX_API void occ_gp_Pnt__delete(occ_gp_Pnt* self)
+{
+  if (self == nullptr)
+  {
+    return;
+  }
+  try
+  {
+    delete reinterpret_cast<gp_Pnt*>(self);
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+}
+
+OCCJFX_API void occ_gp_Pnt__SetCoord(occ_gp_Pnt* self, int32_t theIndex, double theXi)
+{
+  try
+  {
+    reinterpret_cast<gp_Pnt*>(self)->SetCoord(static_cast<int>(theIndex), static_cast<double>(theXi));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+}
+
+OCCJFX_API void occ_gp_Pnt__SetCoord_1(occ_gp_Pnt* self, double theXp, double theYp, double theZp)
+{
+  try
+  {
+    reinterpret_cast<gp_Pnt*>(self)->SetCoord(static_cast<double>(theXp), static_cast<double>(theYp), static_cast<double>(theZp));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+}
+
+OCCJFX_API void occ_gp_Pnt__SetX(occ_gp_Pnt* self, double theX)
+{
+  try
+  {
+    reinterpret_cast<gp_Pnt*>(self)->SetX(static_cast<double>(theX));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+}
+
+OCCJFX_API void occ_gp_Pnt__SetY(occ_gp_Pnt* self, double theY)
+{
+  try
+  {
+    reinterpret_cast<gp_Pnt*>(self)->SetY(static_cast<double>(theY));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+}
+
+OCCJFX_API void occ_gp_Pnt__SetZ(occ_gp_Pnt* self, double theZ)
+{
+  try
+  {
+    reinterpret_cast<gp_Pnt*>(self)->SetZ(static_cast<double>(theZ));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+}
+
+OCCJFX_API void occ_gp_Pnt__SetXYZ(occ_gp_Pnt* self, const occ_gp_XYZ* theCoord)
+{
+  try
+  {
+    reinterpret_cast<gp_Pnt*>(self)->SetXYZ(*reinterpret_cast<const gp_XYZ*>(theCoord));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+}
+
+OCCJFX_API double occ_gp_Pnt__Coord(const occ_gp_Pnt* self, int32_t theIndex)
+{
+  try
+  {
+    return static_cast<double>(reinterpret_cast<const gp_Pnt*>(self)->Coord(static_cast<int>(theIndex)));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return {};
+}
+
+OCCJFX_API void occ_gp_Pnt__Coord_1(const occ_gp_Pnt* self, double* theXp, double* theYp, double* theZp)
+{
+  try
+  {
+    double occjfx_t_theXp = static_cast<double>(*theXp);
+    double occjfx_t_theYp = static_cast<double>(*theYp);
+    double occjfx_t_theZp = static_cast<double>(*theZp);
+    reinterpret_cast<const gp_Pnt*>(self)->Coord(occjfx_t_theXp, occjfx_t_theYp, occjfx_t_theZp);
+    *theXp = static_cast<double>(occjfx_t_theXp);
+    *theYp = static_cast<double>(occjfx_t_theYp);
+    *theZp = static_cast<double>(occjfx_t_theZp);
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+}
+
+OCCJFX_API double occ_gp_Pnt__X(const occ_gp_Pnt* self)
+{
+  try
+  {
+    return static_cast<double>(reinterpret_cast<const gp_Pnt*>(self)->X());
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return {};
+}
+
+OCCJFX_API double occ_gp_Pnt__Y(const occ_gp_Pnt* self)
+{
+  try
+  {
+    return static_cast<double>(reinterpret_cast<const gp_Pnt*>(self)->Y());
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return {};
+}
+
+OCCJFX_API double occ_gp_Pnt__Z(const occ_gp_Pnt* self)
+{
+  try
+  {
+    return static_cast<double>(reinterpret_cast<const gp_Pnt*>(self)->Z());
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return {};
+}
+
+OCCJFX_API occ_gp_XYZ* occ_gp_Pnt__XYZ(const occ_gp_Pnt* self)
+{
+  try
+  {
+    return reinterpret_cast<occ_gp_XYZ*>(new gp_XYZ(reinterpret_cast<const gp_Pnt*>(self)->XYZ()));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return {};
+}
+
+OCCJFX_API occ_gp_XYZ* occ_gp_Pnt__Coord_2(const occ_gp_Pnt* self)
+{
+  try
+  {
+    return reinterpret_cast<occ_gp_XYZ*>(new gp_XYZ(reinterpret_cast<const gp_Pnt*>(self)->Coord()));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return {};
+}
+
+OCCJFX_API occ_gp_XYZ* occ_gp_Pnt__ChangeCoord(occ_gp_Pnt* self)
+{
+  try
+  {
+    return reinterpret_cast<occ_gp_XYZ*>(const_cast<gp_XYZ*>(&(reinterpret_cast<gp_Pnt*>(self)->ChangeCoord())));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return {};
+}
+
+OCCJFX_API void occ_gp_Pnt__BaryCenter(occ_gp_Pnt* self, double theAlpha, const occ_gp_Pnt* theP, double theBeta)
+{
+  try
+  {
+    reinterpret_cast<gp_Pnt*>(self)->BaryCenter(static_cast<double>(theAlpha), *reinterpret_cast<const gp_Pnt*>(theP), static_cast<double>(theBeta));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+}
+
+OCCJFX_API bool occ_gp_Pnt__IsEqual(const occ_gp_Pnt* self, const occ_gp_Pnt* theOther, double theLinearTolerance)
+{
+  try
+  {
+    return static_cast<bool>(reinterpret_cast<const gp_Pnt*>(self)->IsEqual(*reinterpret_cast<const gp_Pnt*>(theOther), static_cast<double>(theLinearTolerance)));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return {};
+}
+
+OCCJFX_API double occ_gp_Pnt__Distance(const occ_gp_Pnt* self, const occ_gp_Pnt* theOther)
+{
+  try
+  {
+    return static_cast<double>(reinterpret_cast<const gp_Pnt*>(self)->Distance(*reinterpret_cast<const gp_Pnt*>(theOther)));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return {};
+}
+
+OCCJFX_API double occ_gp_Pnt__SquareDistance(const occ_gp_Pnt* self, const occ_gp_Pnt* theOther)
+{
+  try
+  {
+    return static_cast<double>(reinterpret_cast<const gp_Pnt*>(self)->SquareDistance(*reinterpret_cast<const gp_Pnt*>(theOther)));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return {};
+}
+
+OCCJFX_API void occ_gp_Pnt__Mirror(occ_gp_Pnt* self, const occ_gp_Pnt* theP)
+{
+  try
+  {
+    reinterpret_cast<gp_Pnt*>(self)->Mirror(*reinterpret_cast<const gp_Pnt*>(theP));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+}
+
+OCCJFX_API occ_gp_Pnt* occ_gp_Pnt__Mirrored(const occ_gp_Pnt* self, const occ_gp_Pnt* theP)
+{
+  try
+  {
+    return reinterpret_cast<occ_gp_Pnt*>(new gp_Pnt(reinterpret_cast<const gp_Pnt*>(self)->Mirrored(*reinterpret_cast<const gp_Pnt*>(theP))));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return {};
+}
+
+OCCJFX_API void occ_gp_Pnt__Mirror_1(occ_gp_Pnt* self, const occ_gp_Ax1* theA1)
+{
+  try
+  {
+    reinterpret_cast<gp_Pnt*>(self)->Mirror(*reinterpret_cast<const gp_Ax1*>(theA1));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+}
+
+OCCJFX_API occ_gp_Pnt* occ_gp_Pnt__Mirrored_1(const occ_gp_Pnt* self, const occ_gp_Ax1* theA1)
+{
+  try
+  {
+    return reinterpret_cast<occ_gp_Pnt*>(new gp_Pnt(reinterpret_cast<const gp_Pnt*>(self)->Mirrored(*reinterpret_cast<const gp_Ax1*>(theA1))));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return {};
+}
+
+OCCJFX_API void occ_gp_Pnt__Mirror_2(occ_gp_Pnt* self, const occ_gp_Ax2* theA2)
+{
+  try
+  {
+    reinterpret_cast<gp_Pnt*>(self)->Mirror(*reinterpret_cast<const gp_Ax2*>(theA2));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+}
+
+OCCJFX_API occ_gp_Pnt* occ_gp_Pnt__Mirrored_2(const occ_gp_Pnt* self, const occ_gp_Ax2* theA2)
+{
+  try
+  {
+    return reinterpret_cast<occ_gp_Pnt*>(new gp_Pnt(reinterpret_cast<const gp_Pnt*>(self)->Mirrored(*reinterpret_cast<const gp_Ax2*>(theA2))));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return {};
+}
+
+OCCJFX_API void occ_gp_Pnt__Rotate(occ_gp_Pnt* self, const occ_gp_Ax1* theA1, double theAng)
+{
+  try
+  {
+    reinterpret_cast<gp_Pnt*>(self)->Rotate(*reinterpret_cast<const gp_Ax1*>(theA1), static_cast<double>(theAng));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+}
+
+OCCJFX_API occ_gp_Pnt* occ_gp_Pnt__Rotated(const occ_gp_Pnt* self, const occ_gp_Ax1* theA1, double theAng)
+{
+  try
+  {
+    return reinterpret_cast<occ_gp_Pnt*>(new gp_Pnt(reinterpret_cast<const gp_Pnt*>(self)->Rotated(*reinterpret_cast<const gp_Ax1*>(theA1), static_cast<double>(theAng))));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return {};
+}
+
+OCCJFX_API void occ_gp_Pnt__Scale(occ_gp_Pnt* self, const occ_gp_Pnt* theP, double theS)
+{
+  try
+  {
+    reinterpret_cast<gp_Pnt*>(self)->Scale(*reinterpret_cast<const gp_Pnt*>(theP), static_cast<double>(theS));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+}
+
+OCCJFX_API occ_gp_Pnt* occ_gp_Pnt__Scaled(const occ_gp_Pnt* self, const occ_gp_Pnt* theP, double theS)
+{
+  try
+  {
+    return reinterpret_cast<occ_gp_Pnt*>(new gp_Pnt(reinterpret_cast<const gp_Pnt*>(self)->Scaled(*reinterpret_cast<const gp_Pnt*>(theP), static_cast<double>(theS))));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return {};
+}
+
+OCCJFX_API void occ_gp_Pnt__Transform(occ_gp_Pnt* self, const occ_gp_Trsf* theT)
+{
+  try
+  {
+    reinterpret_cast<gp_Pnt*>(self)->Transform(*reinterpret_cast<const gp_Trsf*>(theT));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+}
+
+OCCJFX_API occ_gp_Pnt* occ_gp_Pnt__Transformed(const occ_gp_Pnt* self, const occ_gp_Trsf* theT)
+{
+  try
+  {
+    return reinterpret_cast<occ_gp_Pnt*>(new gp_Pnt(reinterpret_cast<const gp_Pnt*>(self)->Transformed(*reinterpret_cast<const gp_Trsf*>(theT))));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return {};
+}
+
+OCCJFX_API void occ_gp_Pnt__Translate(occ_gp_Pnt* self, const occ_gp_Vec* theV)
+{
+  try
+  {
+    reinterpret_cast<gp_Pnt*>(self)->Translate(*reinterpret_cast<const gp_Vec*>(theV));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+}
+
+OCCJFX_API occ_gp_Pnt* occ_gp_Pnt__Translated(const occ_gp_Pnt* self, const occ_gp_Vec* theV)
+{
+  try
+  {
+    return reinterpret_cast<occ_gp_Pnt*>(new gp_Pnt(reinterpret_cast<const gp_Pnt*>(self)->Translated(*reinterpret_cast<const gp_Vec*>(theV))));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return {};
+}
+
+OCCJFX_API void occ_gp_Pnt__Translate_1(occ_gp_Pnt* self, const occ_gp_Pnt* theP1, const occ_gp_Pnt* theP2)
+{
+  try
+  {
+    reinterpret_cast<gp_Pnt*>(self)->Translate(*reinterpret_cast<const gp_Pnt*>(theP1), *reinterpret_cast<const gp_Pnt*>(theP2));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+}
+
+OCCJFX_API occ_gp_Pnt* occ_gp_Pnt__Translated_1(const occ_gp_Pnt* self, const occ_gp_Pnt* theP1, const occ_gp_Pnt* theP2)
+{
+  try
+  {
+    return reinterpret_cast<occ_gp_Pnt*>(new gp_Pnt(reinterpret_cast<const gp_Pnt*>(self)->Translated(*reinterpret_cast<const gp_Pnt*>(theP1), *reinterpret_cast<const gp_Pnt*>(theP2))));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return {};
 }
 
 // ==== gp_Trsf ==========================================================================
@@ -4954,498 +5448,6 @@ OCCJFX_API occ_gp_Dir* occ_gp_Dir__Transformed(const occ_gp_Dir* self, const occ
   return {};
 }
 
-// ==== gp_Pnt ==========================================================================
-
-OCCJFX_API occ_gp_Pnt* occ_gp_Pnt__new(void)
-{
-  try
-  {
-    gp_Pnt* occjfx_obj = new gp_Pnt();
-    return reinterpret_cast<occ_gp_Pnt*>(occjfx_obj);
-  }
-  catch (...)
-  {
-    occjfx::handle_exception();
-  }
-  return nullptr;
-}
-
-OCCJFX_API occ_gp_Pnt* occ_gp_Pnt__new_1(const occ_gp_XYZ* theCoord)
-{
-  try
-  {
-    gp_Pnt* occjfx_obj = new gp_Pnt(*reinterpret_cast<const gp_XYZ*>(theCoord));
-    return reinterpret_cast<occ_gp_Pnt*>(occjfx_obj);
-  }
-  catch (...)
-  {
-    occjfx::handle_exception();
-  }
-  return nullptr;
-}
-
-OCCJFX_API occ_gp_Pnt* occ_gp_Pnt__new_2(double theXp, double theYp, double theZp)
-{
-  try
-  {
-    gp_Pnt* occjfx_obj = new gp_Pnt(static_cast<double>(theXp), static_cast<double>(theYp), static_cast<double>(theZp));
-    return reinterpret_cast<occ_gp_Pnt*>(occjfx_obj);
-  }
-  catch (...)
-  {
-    occjfx::handle_exception();
-  }
-  return nullptr;
-}
-
-OCCJFX_API void occ_gp_Pnt__delete(occ_gp_Pnt* self)
-{
-  if (self == nullptr)
-  {
-    return;
-  }
-  try
-  {
-    delete reinterpret_cast<gp_Pnt*>(self);
-  }
-  catch (...)
-  {
-    occjfx::handle_exception();
-  }
-}
-
-OCCJFX_API void occ_gp_Pnt__SetCoord(occ_gp_Pnt* self, int32_t theIndex, double theXi)
-{
-  try
-  {
-    reinterpret_cast<gp_Pnt*>(self)->SetCoord(static_cast<int>(theIndex), static_cast<double>(theXi));
-  }
-  catch (...)
-  {
-    occjfx::handle_exception();
-  }
-}
-
-OCCJFX_API void occ_gp_Pnt__SetCoord_1(occ_gp_Pnt* self, double theXp, double theYp, double theZp)
-{
-  try
-  {
-    reinterpret_cast<gp_Pnt*>(self)->SetCoord(static_cast<double>(theXp), static_cast<double>(theYp), static_cast<double>(theZp));
-  }
-  catch (...)
-  {
-    occjfx::handle_exception();
-  }
-}
-
-OCCJFX_API void occ_gp_Pnt__SetX(occ_gp_Pnt* self, double theX)
-{
-  try
-  {
-    reinterpret_cast<gp_Pnt*>(self)->SetX(static_cast<double>(theX));
-  }
-  catch (...)
-  {
-    occjfx::handle_exception();
-  }
-}
-
-OCCJFX_API void occ_gp_Pnt__SetY(occ_gp_Pnt* self, double theY)
-{
-  try
-  {
-    reinterpret_cast<gp_Pnt*>(self)->SetY(static_cast<double>(theY));
-  }
-  catch (...)
-  {
-    occjfx::handle_exception();
-  }
-}
-
-OCCJFX_API void occ_gp_Pnt__SetZ(occ_gp_Pnt* self, double theZ)
-{
-  try
-  {
-    reinterpret_cast<gp_Pnt*>(self)->SetZ(static_cast<double>(theZ));
-  }
-  catch (...)
-  {
-    occjfx::handle_exception();
-  }
-}
-
-OCCJFX_API void occ_gp_Pnt__SetXYZ(occ_gp_Pnt* self, const occ_gp_XYZ* theCoord)
-{
-  try
-  {
-    reinterpret_cast<gp_Pnt*>(self)->SetXYZ(*reinterpret_cast<const gp_XYZ*>(theCoord));
-  }
-  catch (...)
-  {
-    occjfx::handle_exception();
-  }
-}
-
-OCCJFX_API double occ_gp_Pnt__Coord(const occ_gp_Pnt* self, int32_t theIndex)
-{
-  try
-  {
-    return static_cast<double>(reinterpret_cast<const gp_Pnt*>(self)->Coord(static_cast<int>(theIndex)));
-  }
-  catch (...)
-  {
-    occjfx::handle_exception();
-  }
-  return {};
-}
-
-OCCJFX_API void occ_gp_Pnt__Coord_1(const occ_gp_Pnt* self, double* theXp, double* theYp, double* theZp)
-{
-  try
-  {
-    double occjfx_t_theXp = static_cast<double>(*theXp);
-    double occjfx_t_theYp = static_cast<double>(*theYp);
-    double occjfx_t_theZp = static_cast<double>(*theZp);
-    reinterpret_cast<const gp_Pnt*>(self)->Coord(occjfx_t_theXp, occjfx_t_theYp, occjfx_t_theZp);
-    *theXp = static_cast<double>(occjfx_t_theXp);
-    *theYp = static_cast<double>(occjfx_t_theYp);
-    *theZp = static_cast<double>(occjfx_t_theZp);
-  }
-  catch (...)
-  {
-    occjfx::handle_exception();
-  }
-}
-
-OCCJFX_API double occ_gp_Pnt__X(const occ_gp_Pnt* self)
-{
-  try
-  {
-    return static_cast<double>(reinterpret_cast<const gp_Pnt*>(self)->X());
-  }
-  catch (...)
-  {
-    occjfx::handle_exception();
-  }
-  return {};
-}
-
-OCCJFX_API double occ_gp_Pnt__Y(const occ_gp_Pnt* self)
-{
-  try
-  {
-    return static_cast<double>(reinterpret_cast<const gp_Pnt*>(self)->Y());
-  }
-  catch (...)
-  {
-    occjfx::handle_exception();
-  }
-  return {};
-}
-
-OCCJFX_API double occ_gp_Pnt__Z(const occ_gp_Pnt* self)
-{
-  try
-  {
-    return static_cast<double>(reinterpret_cast<const gp_Pnt*>(self)->Z());
-  }
-  catch (...)
-  {
-    occjfx::handle_exception();
-  }
-  return {};
-}
-
-OCCJFX_API occ_gp_XYZ* occ_gp_Pnt__XYZ(const occ_gp_Pnt* self)
-{
-  try
-  {
-    return reinterpret_cast<occ_gp_XYZ*>(new gp_XYZ(reinterpret_cast<const gp_Pnt*>(self)->XYZ()));
-  }
-  catch (...)
-  {
-    occjfx::handle_exception();
-  }
-  return {};
-}
-
-OCCJFX_API occ_gp_XYZ* occ_gp_Pnt__Coord_2(const occ_gp_Pnt* self)
-{
-  try
-  {
-    return reinterpret_cast<occ_gp_XYZ*>(new gp_XYZ(reinterpret_cast<const gp_Pnt*>(self)->Coord()));
-  }
-  catch (...)
-  {
-    occjfx::handle_exception();
-  }
-  return {};
-}
-
-OCCJFX_API occ_gp_XYZ* occ_gp_Pnt__ChangeCoord(occ_gp_Pnt* self)
-{
-  try
-  {
-    return reinterpret_cast<occ_gp_XYZ*>(const_cast<gp_XYZ*>(&(reinterpret_cast<gp_Pnt*>(self)->ChangeCoord())));
-  }
-  catch (...)
-  {
-    occjfx::handle_exception();
-  }
-  return {};
-}
-
-OCCJFX_API void occ_gp_Pnt__BaryCenter(occ_gp_Pnt* self, double theAlpha, const occ_gp_Pnt* theP, double theBeta)
-{
-  try
-  {
-    reinterpret_cast<gp_Pnt*>(self)->BaryCenter(static_cast<double>(theAlpha), *reinterpret_cast<const gp_Pnt*>(theP), static_cast<double>(theBeta));
-  }
-  catch (...)
-  {
-    occjfx::handle_exception();
-  }
-}
-
-OCCJFX_API bool occ_gp_Pnt__IsEqual(const occ_gp_Pnt* self, const occ_gp_Pnt* theOther, double theLinearTolerance)
-{
-  try
-  {
-    return static_cast<bool>(reinterpret_cast<const gp_Pnt*>(self)->IsEqual(*reinterpret_cast<const gp_Pnt*>(theOther), static_cast<double>(theLinearTolerance)));
-  }
-  catch (...)
-  {
-    occjfx::handle_exception();
-  }
-  return {};
-}
-
-OCCJFX_API double occ_gp_Pnt__Distance(const occ_gp_Pnt* self, const occ_gp_Pnt* theOther)
-{
-  try
-  {
-    return static_cast<double>(reinterpret_cast<const gp_Pnt*>(self)->Distance(*reinterpret_cast<const gp_Pnt*>(theOther)));
-  }
-  catch (...)
-  {
-    occjfx::handle_exception();
-  }
-  return {};
-}
-
-OCCJFX_API double occ_gp_Pnt__SquareDistance(const occ_gp_Pnt* self, const occ_gp_Pnt* theOther)
-{
-  try
-  {
-    return static_cast<double>(reinterpret_cast<const gp_Pnt*>(self)->SquareDistance(*reinterpret_cast<const gp_Pnt*>(theOther)));
-  }
-  catch (...)
-  {
-    occjfx::handle_exception();
-  }
-  return {};
-}
-
-OCCJFX_API void occ_gp_Pnt__Mirror(occ_gp_Pnt* self, const occ_gp_Pnt* theP)
-{
-  try
-  {
-    reinterpret_cast<gp_Pnt*>(self)->Mirror(*reinterpret_cast<const gp_Pnt*>(theP));
-  }
-  catch (...)
-  {
-    occjfx::handle_exception();
-  }
-}
-
-OCCJFX_API occ_gp_Pnt* occ_gp_Pnt__Mirrored(const occ_gp_Pnt* self, const occ_gp_Pnt* theP)
-{
-  try
-  {
-    return reinterpret_cast<occ_gp_Pnt*>(new gp_Pnt(reinterpret_cast<const gp_Pnt*>(self)->Mirrored(*reinterpret_cast<const gp_Pnt*>(theP))));
-  }
-  catch (...)
-  {
-    occjfx::handle_exception();
-  }
-  return {};
-}
-
-OCCJFX_API void occ_gp_Pnt__Mirror_1(occ_gp_Pnt* self, const occ_gp_Ax1* theA1)
-{
-  try
-  {
-    reinterpret_cast<gp_Pnt*>(self)->Mirror(*reinterpret_cast<const gp_Ax1*>(theA1));
-  }
-  catch (...)
-  {
-    occjfx::handle_exception();
-  }
-}
-
-OCCJFX_API occ_gp_Pnt* occ_gp_Pnt__Mirrored_1(const occ_gp_Pnt* self, const occ_gp_Ax1* theA1)
-{
-  try
-  {
-    return reinterpret_cast<occ_gp_Pnt*>(new gp_Pnt(reinterpret_cast<const gp_Pnt*>(self)->Mirrored(*reinterpret_cast<const gp_Ax1*>(theA1))));
-  }
-  catch (...)
-  {
-    occjfx::handle_exception();
-  }
-  return {};
-}
-
-OCCJFX_API void occ_gp_Pnt__Mirror_2(occ_gp_Pnt* self, const occ_gp_Ax2* theA2)
-{
-  try
-  {
-    reinterpret_cast<gp_Pnt*>(self)->Mirror(*reinterpret_cast<const gp_Ax2*>(theA2));
-  }
-  catch (...)
-  {
-    occjfx::handle_exception();
-  }
-}
-
-OCCJFX_API occ_gp_Pnt* occ_gp_Pnt__Mirrored_2(const occ_gp_Pnt* self, const occ_gp_Ax2* theA2)
-{
-  try
-  {
-    return reinterpret_cast<occ_gp_Pnt*>(new gp_Pnt(reinterpret_cast<const gp_Pnt*>(self)->Mirrored(*reinterpret_cast<const gp_Ax2*>(theA2))));
-  }
-  catch (...)
-  {
-    occjfx::handle_exception();
-  }
-  return {};
-}
-
-OCCJFX_API void occ_gp_Pnt__Rotate(occ_gp_Pnt* self, const occ_gp_Ax1* theA1, double theAng)
-{
-  try
-  {
-    reinterpret_cast<gp_Pnt*>(self)->Rotate(*reinterpret_cast<const gp_Ax1*>(theA1), static_cast<double>(theAng));
-  }
-  catch (...)
-  {
-    occjfx::handle_exception();
-  }
-}
-
-OCCJFX_API occ_gp_Pnt* occ_gp_Pnt__Rotated(const occ_gp_Pnt* self, const occ_gp_Ax1* theA1, double theAng)
-{
-  try
-  {
-    return reinterpret_cast<occ_gp_Pnt*>(new gp_Pnt(reinterpret_cast<const gp_Pnt*>(self)->Rotated(*reinterpret_cast<const gp_Ax1*>(theA1), static_cast<double>(theAng))));
-  }
-  catch (...)
-  {
-    occjfx::handle_exception();
-  }
-  return {};
-}
-
-OCCJFX_API void occ_gp_Pnt__Scale(occ_gp_Pnt* self, const occ_gp_Pnt* theP, double theS)
-{
-  try
-  {
-    reinterpret_cast<gp_Pnt*>(self)->Scale(*reinterpret_cast<const gp_Pnt*>(theP), static_cast<double>(theS));
-  }
-  catch (...)
-  {
-    occjfx::handle_exception();
-  }
-}
-
-OCCJFX_API occ_gp_Pnt* occ_gp_Pnt__Scaled(const occ_gp_Pnt* self, const occ_gp_Pnt* theP, double theS)
-{
-  try
-  {
-    return reinterpret_cast<occ_gp_Pnt*>(new gp_Pnt(reinterpret_cast<const gp_Pnt*>(self)->Scaled(*reinterpret_cast<const gp_Pnt*>(theP), static_cast<double>(theS))));
-  }
-  catch (...)
-  {
-    occjfx::handle_exception();
-  }
-  return {};
-}
-
-OCCJFX_API void occ_gp_Pnt__Transform(occ_gp_Pnt* self, const occ_gp_Trsf* theT)
-{
-  try
-  {
-    reinterpret_cast<gp_Pnt*>(self)->Transform(*reinterpret_cast<const gp_Trsf*>(theT));
-  }
-  catch (...)
-  {
-    occjfx::handle_exception();
-  }
-}
-
-OCCJFX_API occ_gp_Pnt* occ_gp_Pnt__Transformed(const occ_gp_Pnt* self, const occ_gp_Trsf* theT)
-{
-  try
-  {
-    return reinterpret_cast<occ_gp_Pnt*>(new gp_Pnt(reinterpret_cast<const gp_Pnt*>(self)->Transformed(*reinterpret_cast<const gp_Trsf*>(theT))));
-  }
-  catch (...)
-  {
-    occjfx::handle_exception();
-  }
-  return {};
-}
-
-OCCJFX_API void occ_gp_Pnt__Translate(occ_gp_Pnt* self, const occ_gp_Vec* theV)
-{
-  try
-  {
-    reinterpret_cast<gp_Pnt*>(self)->Translate(*reinterpret_cast<const gp_Vec*>(theV));
-  }
-  catch (...)
-  {
-    occjfx::handle_exception();
-  }
-}
-
-OCCJFX_API occ_gp_Pnt* occ_gp_Pnt__Translated(const occ_gp_Pnt* self, const occ_gp_Vec* theV)
-{
-  try
-  {
-    return reinterpret_cast<occ_gp_Pnt*>(new gp_Pnt(reinterpret_cast<const gp_Pnt*>(self)->Translated(*reinterpret_cast<const gp_Vec*>(theV))));
-  }
-  catch (...)
-  {
-    occjfx::handle_exception();
-  }
-  return {};
-}
-
-OCCJFX_API void occ_gp_Pnt__Translate_1(occ_gp_Pnt* self, const occ_gp_Pnt* theP1, const occ_gp_Pnt* theP2)
-{
-  try
-  {
-    reinterpret_cast<gp_Pnt*>(self)->Translate(*reinterpret_cast<const gp_Pnt*>(theP1), *reinterpret_cast<const gp_Pnt*>(theP2));
-  }
-  catch (...)
-  {
-    occjfx::handle_exception();
-  }
-}
-
-OCCJFX_API occ_gp_Pnt* occ_gp_Pnt__Translated_1(const occ_gp_Pnt* self, const occ_gp_Pnt* theP1, const occ_gp_Pnt* theP2)
-{
-  try
-  {
-    return reinterpret_cast<occ_gp_Pnt*>(new gp_Pnt(reinterpret_cast<const gp_Pnt*>(self)->Translated(*reinterpret_cast<const gp_Pnt*>(theP1), *reinterpret_cast<const gp_Pnt*>(theP2))));
-  }
-  catch (...)
-  {
-    occjfx::handle_exception();
-  }
-  return {};
-}
-
 // ==== gp_Ax1 ==========================================================================
 
 OCCJFX_API occ_gp_Ax1* occ_gp_Ax1__new(void)
@@ -6256,894 +6258,6 @@ OCCJFX_API occ_gp_Ax2* occ_gp_Ax2__Translated_1(const occ_gp_Ax2* self, const oc
   return {};
 }
 
-// ==== gp_Circ ==========================================================================
-
-OCCJFX_API occ_gp_Circ* occ_gp_Circ__new(void)
-{
-  try
-  {
-    gp_Circ* occjfx_obj = new gp_Circ();
-    return reinterpret_cast<occ_gp_Circ*>(occjfx_obj);
-  }
-  catch (...)
-  {
-    occjfx::handle_exception();
-  }
-  return nullptr;
-}
-
-OCCJFX_API occ_gp_Circ* occ_gp_Circ__new_1(const occ_gp_Ax2* theA2, double theRadius)
-{
-  try
-  {
-    gp_Circ* occjfx_obj = new gp_Circ(*reinterpret_cast<const gp_Ax2*>(theA2), static_cast<double>(theRadius));
-    return reinterpret_cast<occ_gp_Circ*>(occjfx_obj);
-  }
-  catch (...)
-  {
-    occjfx::handle_exception();
-  }
-  return nullptr;
-}
-
-OCCJFX_API void occ_gp_Circ__delete(occ_gp_Circ* self)
-{
-  if (self == nullptr)
-  {
-    return;
-  }
-  try
-  {
-    delete reinterpret_cast<gp_Circ*>(self);
-  }
-  catch (...)
-  {
-    occjfx::handle_exception();
-  }
-}
-
-OCCJFX_API void occ_gp_Circ__SetAxis(occ_gp_Circ* self, const occ_gp_Ax1* theA1)
-{
-  try
-  {
-    reinterpret_cast<gp_Circ*>(self)->SetAxis(*reinterpret_cast<const gp_Ax1*>(theA1));
-  }
-  catch (...)
-  {
-    occjfx::handle_exception();
-  }
-}
-
-OCCJFX_API void occ_gp_Circ__SetLocation(occ_gp_Circ* self, const occ_gp_Pnt* theP)
-{
-  try
-  {
-    reinterpret_cast<gp_Circ*>(self)->SetLocation(*reinterpret_cast<const gp_Pnt*>(theP));
-  }
-  catch (...)
-  {
-    occjfx::handle_exception();
-  }
-}
-
-OCCJFX_API void occ_gp_Circ__SetPosition(occ_gp_Circ* self, const occ_gp_Ax2* theA2)
-{
-  try
-  {
-    reinterpret_cast<gp_Circ*>(self)->SetPosition(*reinterpret_cast<const gp_Ax2*>(theA2));
-  }
-  catch (...)
-  {
-    occjfx::handle_exception();
-  }
-}
-
-OCCJFX_API void occ_gp_Circ__SetRadius(occ_gp_Circ* self, double theRadius)
-{
-  try
-  {
-    reinterpret_cast<gp_Circ*>(self)->SetRadius(static_cast<double>(theRadius));
-  }
-  catch (...)
-  {
-    occjfx::handle_exception();
-  }
-}
-
-OCCJFX_API double occ_gp_Circ__Area(const occ_gp_Circ* self)
-{
-  try
-  {
-    return static_cast<double>(reinterpret_cast<const gp_Circ*>(self)->Area());
-  }
-  catch (...)
-  {
-    occjfx::handle_exception();
-  }
-  return {};
-}
-
-OCCJFX_API occ_gp_Ax1* occ_gp_Circ__Axis(const occ_gp_Circ* self)
-{
-  try
-  {
-    return reinterpret_cast<occ_gp_Ax1*>(new gp_Ax1(reinterpret_cast<const gp_Circ*>(self)->Axis()));
-  }
-  catch (...)
-  {
-    occjfx::handle_exception();
-  }
-  return {};
-}
-
-OCCJFX_API double occ_gp_Circ__Length(const occ_gp_Circ* self)
-{
-  try
-  {
-    return static_cast<double>(reinterpret_cast<const gp_Circ*>(self)->Length());
-  }
-  catch (...)
-  {
-    occjfx::handle_exception();
-  }
-  return {};
-}
-
-OCCJFX_API occ_gp_Pnt* occ_gp_Circ__Location(const occ_gp_Circ* self)
-{
-  try
-  {
-    return reinterpret_cast<occ_gp_Pnt*>(new gp_Pnt(reinterpret_cast<const gp_Circ*>(self)->Location()));
-  }
-  catch (...)
-  {
-    occjfx::handle_exception();
-  }
-  return {};
-}
-
-OCCJFX_API occ_gp_Ax2* occ_gp_Circ__Position(const occ_gp_Circ* self)
-{
-  try
-  {
-    return reinterpret_cast<occ_gp_Ax2*>(new gp_Ax2(reinterpret_cast<const gp_Circ*>(self)->Position()));
-  }
-  catch (...)
-  {
-    occjfx::handle_exception();
-  }
-  return {};
-}
-
-OCCJFX_API double occ_gp_Circ__Radius(const occ_gp_Circ* self)
-{
-  try
-  {
-    return static_cast<double>(reinterpret_cast<const gp_Circ*>(self)->Radius());
-  }
-  catch (...)
-  {
-    occjfx::handle_exception();
-  }
-  return {};
-}
-
-OCCJFX_API occ_gp_Ax1* occ_gp_Circ__XAxis(const occ_gp_Circ* self)
-{
-  try
-  {
-    return reinterpret_cast<occ_gp_Ax1*>(new gp_Ax1(reinterpret_cast<const gp_Circ*>(self)->XAxis()));
-  }
-  catch (...)
-  {
-    occjfx::handle_exception();
-  }
-  return {};
-}
-
-OCCJFX_API occ_gp_Ax1* occ_gp_Circ__YAxis(const occ_gp_Circ* self)
-{
-  try
-  {
-    return reinterpret_cast<occ_gp_Ax1*>(new gp_Ax1(reinterpret_cast<const gp_Circ*>(self)->YAxis()));
-  }
-  catch (...)
-  {
-    occjfx::handle_exception();
-  }
-  return {};
-}
-
-OCCJFX_API double occ_gp_Circ__Distance(const occ_gp_Circ* self, const occ_gp_Pnt* theP)
-{
-  try
-  {
-    return static_cast<double>(reinterpret_cast<const gp_Circ*>(self)->Distance(*reinterpret_cast<const gp_Pnt*>(theP)));
-  }
-  catch (...)
-  {
-    occjfx::handle_exception();
-  }
-  return {};
-}
-
-OCCJFX_API double occ_gp_Circ__SquareDistance(const occ_gp_Circ* self, const occ_gp_Pnt* theP)
-{
-  try
-  {
-    return static_cast<double>(reinterpret_cast<const gp_Circ*>(self)->SquareDistance(*reinterpret_cast<const gp_Pnt*>(theP)));
-  }
-  catch (...)
-  {
-    occjfx::handle_exception();
-  }
-  return {};
-}
-
-OCCJFX_API bool occ_gp_Circ__Contains(const occ_gp_Circ* self, const occ_gp_Pnt* theP, double theLinearTolerance)
-{
-  try
-  {
-    return static_cast<bool>(reinterpret_cast<const gp_Circ*>(self)->Contains(*reinterpret_cast<const gp_Pnt*>(theP), static_cast<double>(theLinearTolerance)));
-  }
-  catch (...)
-  {
-    occjfx::handle_exception();
-  }
-  return {};
-}
-
-OCCJFX_API void occ_gp_Circ__Mirror(occ_gp_Circ* self, const occ_gp_Pnt* theP)
-{
-  try
-  {
-    reinterpret_cast<gp_Circ*>(self)->Mirror(*reinterpret_cast<const gp_Pnt*>(theP));
-  }
-  catch (...)
-  {
-    occjfx::handle_exception();
-  }
-}
-
-OCCJFX_API occ_gp_Circ* occ_gp_Circ__Mirrored(const occ_gp_Circ* self, const occ_gp_Pnt* theP)
-{
-  try
-  {
-    return reinterpret_cast<occ_gp_Circ*>(new gp_Circ(reinterpret_cast<const gp_Circ*>(self)->Mirrored(*reinterpret_cast<const gp_Pnt*>(theP))));
-  }
-  catch (...)
-  {
-    occjfx::handle_exception();
-  }
-  return {};
-}
-
-OCCJFX_API void occ_gp_Circ__Mirror_1(occ_gp_Circ* self, const occ_gp_Ax1* theA1)
-{
-  try
-  {
-    reinterpret_cast<gp_Circ*>(self)->Mirror(*reinterpret_cast<const gp_Ax1*>(theA1));
-  }
-  catch (...)
-  {
-    occjfx::handle_exception();
-  }
-}
-
-OCCJFX_API occ_gp_Circ* occ_gp_Circ__Mirrored_1(const occ_gp_Circ* self, const occ_gp_Ax1* theA1)
-{
-  try
-  {
-    return reinterpret_cast<occ_gp_Circ*>(new gp_Circ(reinterpret_cast<const gp_Circ*>(self)->Mirrored(*reinterpret_cast<const gp_Ax1*>(theA1))));
-  }
-  catch (...)
-  {
-    occjfx::handle_exception();
-  }
-  return {};
-}
-
-OCCJFX_API void occ_gp_Circ__Mirror_2(occ_gp_Circ* self, const occ_gp_Ax2* theA2)
-{
-  try
-  {
-    reinterpret_cast<gp_Circ*>(self)->Mirror(*reinterpret_cast<const gp_Ax2*>(theA2));
-  }
-  catch (...)
-  {
-    occjfx::handle_exception();
-  }
-}
-
-OCCJFX_API occ_gp_Circ* occ_gp_Circ__Mirrored_2(const occ_gp_Circ* self, const occ_gp_Ax2* theA2)
-{
-  try
-  {
-    return reinterpret_cast<occ_gp_Circ*>(new gp_Circ(reinterpret_cast<const gp_Circ*>(self)->Mirrored(*reinterpret_cast<const gp_Ax2*>(theA2))));
-  }
-  catch (...)
-  {
-    occjfx::handle_exception();
-  }
-  return {};
-}
-
-OCCJFX_API void occ_gp_Circ__Rotate(occ_gp_Circ* self, const occ_gp_Ax1* theA1, double theAng)
-{
-  try
-  {
-    reinterpret_cast<gp_Circ*>(self)->Rotate(*reinterpret_cast<const gp_Ax1*>(theA1), static_cast<double>(theAng));
-  }
-  catch (...)
-  {
-    occjfx::handle_exception();
-  }
-}
-
-OCCJFX_API occ_gp_Circ* occ_gp_Circ__Rotated(const occ_gp_Circ* self, const occ_gp_Ax1* theA1, double theAng)
-{
-  try
-  {
-    return reinterpret_cast<occ_gp_Circ*>(new gp_Circ(reinterpret_cast<const gp_Circ*>(self)->Rotated(*reinterpret_cast<const gp_Ax1*>(theA1), static_cast<double>(theAng))));
-  }
-  catch (...)
-  {
-    occjfx::handle_exception();
-  }
-  return {};
-}
-
-OCCJFX_API void occ_gp_Circ__Scale(occ_gp_Circ* self, const occ_gp_Pnt* theP, double theS)
-{
-  try
-  {
-    reinterpret_cast<gp_Circ*>(self)->Scale(*reinterpret_cast<const gp_Pnt*>(theP), static_cast<double>(theS));
-  }
-  catch (...)
-  {
-    occjfx::handle_exception();
-  }
-}
-
-OCCJFX_API occ_gp_Circ* occ_gp_Circ__Scaled(const occ_gp_Circ* self, const occ_gp_Pnt* theP, double theS)
-{
-  try
-  {
-    return reinterpret_cast<occ_gp_Circ*>(new gp_Circ(reinterpret_cast<const gp_Circ*>(self)->Scaled(*reinterpret_cast<const gp_Pnt*>(theP), static_cast<double>(theS))));
-  }
-  catch (...)
-  {
-    occjfx::handle_exception();
-  }
-  return {};
-}
-
-OCCJFX_API void occ_gp_Circ__Transform(occ_gp_Circ* self, const occ_gp_Trsf* theT)
-{
-  try
-  {
-    reinterpret_cast<gp_Circ*>(self)->Transform(*reinterpret_cast<const gp_Trsf*>(theT));
-  }
-  catch (...)
-  {
-    occjfx::handle_exception();
-  }
-}
-
-OCCJFX_API occ_gp_Circ* occ_gp_Circ__Transformed(const occ_gp_Circ* self, const occ_gp_Trsf* theT)
-{
-  try
-  {
-    return reinterpret_cast<occ_gp_Circ*>(new gp_Circ(reinterpret_cast<const gp_Circ*>(self)->Transformed(*reinterpret_cast<const gp_Trsf*>(theT))));
-  }
-  catch (...)
-  {
-    occjfx::handle_exception();
-  }
-  return {};
-}
-
-OCCJFX_API void occ_gp_Circ__Translate(occ_gp_Circ* self, const occ_gp_Vec* theV)
-{
-  try
-  {
-    reinterpret_cast<gp_Circ*>(self)->Translate(*reinterpret_cast<const gp_Vec*>(theV));
-  }
-  catch (...)
-  {
-    occjfx::handle_exception();
-  }
-}
-
-OCCJFX_API occ_gp_Circ* occ_gp_Circ__Translated(const occ_gp_Circ* self, const occ_gp_Vec* theV)
-{
-  try
-  {
-    return reinterpret_cast<occ_gp_Circ*>(new gp_Circ(reinterpret_cast<const gp_Circ*>(self)->Translated(*reinterpret_cast<const gp_Vec*>(theV))));
-  }
-  catch (...)
-  {
-    occjfx::handle_exception();
-  }
-  return {};
-}
-
-OCCJFX_API void occ_gp_Circ__Translate_1(occ_gp_Circ* self, const occ_gp_Pnt* theP1, const occ_gp_Pnt* theP2)
-{
-  try
-  {
-    reinterpret_cast<gp_Circ*>(self)->Translate(*reinterpret_cast<const gp_Pnt*>(theP1), *reinterpret_cast<const gp_Pnt*>(theP2));
-  }
-  catch (...)
-  {
-    occjfx::handle_exception();
-  }
-}
-
-OCCJFX_API occ_gp_Circ* occ_gp_Circ__Translated_1(const occ_gp_Circ* self, const occ_gp_Pnt* theP1, const occ_gp_Pnt* theP2)
-{
-  try
-  {
-    return reinterpret_cast<occ_gp_Circ*>(new gp_Circ(reinterpret_cast<const gp_Circ*>(self)->Translated(*reinterpret_cast<const gp_Pnt*>(theP1), *reinterpret_cast<const gp_Pnt*>(theP2))));
-  }
-  catch (...)
-  {
-    occjfx::handle_exception();
-  }
-  return {};
-}
-
-// ==== gp_Lin ==========================================================================
-
-OCCJFX_API occ_gp_Lin* occ_gp_Lin__new(void)
-{
-  try
-  {
-    gp_Lin* occjfx_obj = new gp_Lin();
-    return reinterpret_cast<occ_gp_Lin*>(occjfx_obj);
-  }
-  catch (...)
-  {
-    occjfx::handle_exception();
-  }
-  return nullptr;
-}
-
-OCCJFX_API occ_gp_Lin* occ_gp_Lin__new_1(const occ_gp_Ax1* theA1)
-{
-  try
-  {
-    gp_Lin* occjfx_obj = new gp_Lin(*reinterpret_cast<const gp_Ax1*>(theA1));
-    return reinterpret_cast<occ_gp_Lin*>(occjfx_obj);
-  }
-  catch (...)
-  {
-    occjfx::handle_exception();
-  }
-  return nullptr;
-}
-
-OCCJFX_API occ_gp_Lin* occ_gp_Lin__new_2(const occ_gp_Pnt* theP, const occ_gp_Dir* theV)
-{
-  try
-  {
-    gp_Lin* occjfx_obj = new gp_Lin(*reinterpret_cast<const gp_Pnt*>(theP), *reinterpret_cast<const gp_Dir*>(theV));
-    return reinterpret_cast<occ_gp_Lin*>(occjfx_obj);
-  }
-  catch (...)
-  {
-    occjfx::handle_exception();
-  }
-  return nullptr;
-}
-
-OCCJFX_API void occ_gp_Lin__delete(occ_gp_Lin* self)
-{
-  if (self == nullptr)
-  {
-    return;
-  }
-  try
-  {
-    delete reinterpret_cast<gp_Lin*>(self);
-  }
-  catch (...)
-  {
-    occjfx::handle_exception();
-  }
-}
-
-OCCJFX_API void occ_gp_Lin__Reverse(occ_gp_Lin* self)
-{
-  try
-  {
-    reinterpret_cast<gp_Lin*>(self)->Reverse();
-  }
-  catch (...)
-  {
-    occjfx::handle_exception();
-  }
-}
-
-OCCJFX_API occ_gp_Lin* occ_gp_Lin__Reversed(const occ_gp_Lin* self)
-{
-  try
-  {
-    return reinterpret_cast<occ_gp_Lin*>(new gp_Lin(reinterpret_cast<const gp_Lin*>(self)->Reversed()));
-  }
-  catch (...)
-  {
-    occjfx::handle_exception();
-  }
-  return {};
-}
-
-OCCJFX_API void occ_gp_Lin__SetDirection(occ_gp_Lin* self, const occ_gp_Dir* theV)
-{
-  try
-  {
-    reinterpret_cast<gp_Lin*>(self)->SetDirection(*reinterpret_cast<const gp_Dir*>(theV));
-  }
-  catch (...)
-  {
-    occjfx::handle_exception();
-  }
-}
-
-OCCJFX_API void occ_gp_Lin__SetLocation(occ_gp_Lin* self, const occ_gp_Pnt* theP)
-{
-  try
-  {
-    reinterpret_cast<gp_Lin*>(self)->SetLocation(*reinterpret_cast<const gp_Pnt*>(theP));
-  }
-  catch (...)
-  {
-    occjfx::handle_exception();
-  }
-}
-
-OCCJFX_API void occ_gp_Lin__SetPosition(occ_gp_Lin* self, const occ_gp_Ax1* theA1)
-{
-  try
-  {
-    reinterpret_cast<gp_Lin*>(self)->SetPosition(*reinterpret_cast<const gp_Ax1*>(theA1));
-  }
-  catch (...)
-  {
-    occjfx::handle_exception();
-  }
-}
-
-OCCJFX_API occ_gp_Dir* occ_gp_Lin__Direction(const occ_gp_Lin* self)
-{
-  try
-  {
-    return reinterpret_cast<occ_gp_Dir*>(new gp_Dir(reinterpret_cast<const gp_Lin*>(self)->Direction()));
-  }
-  catch (...)
-  {
-    occjfx::handle_exception();
-  }
-  return {};
-}
-
-OCCJFX_API occ_gp_Pnt* occ_gp_Lin__Location(const occ_gp_Lin* self)
-{
-  try
-  {
-    return reinterpret_cast<occ_gp_Pnt*>(new gp_Pnt(reinterpret_cast<const gp_Lin*>(self)->Location()));
-  }
-  catch (...)
-  {
-    occjfx::handle_exception();
-  }
-  return {};
-}
-
-OCCJFX_API occ_gp_Ax1* occ_gp_Lin__Position(const occ_gp_Lin* self)
-{
-  try
-  {
-    return reinterpret_cast<occ_gp_Ax1*>(new gp_Ax1(reinterpret_cast<const gp_Lin*>(self)->Position()));
-  }
-  catch (...)
-  {
-    occjfx::handle_exception();
-  }
-  return {};
-}
-
-OCCJFX_API double occ_gp_Lin__Angle(const occ_gp_Lin* self, const occ_gp_Lin* theOther)
-{
-  try
-  {
-    return static_cast<double>(reinterpret_cast<const gp_Lin*>(self)->Angle(*reinterpret_cast<const gp_Lin*>(theOther)));
-  }
-  catch (...)
-  {
-    occjfx::handle_exception();
-  }
-  return {};
-}
-
-OCCJFX_API bool occ_gp_Lin__Contains(const occ_gp_Lin* self, const occ_gp_Pnt* theP, double theLinearTolerance)
-{
-  try
-  {
-    return static_cast<bool>(reinterpret_cast<const gp_Lin*>(self)->Contains(*reinterpret_cast<const gp_Pnt*>(theP), static_cast<double>(theLinearTolerance)));
-  }
-  catch (...)
-  {
-    occjfx::handle_exception();
-  }
-  return {};
-}
-
-OCCJFX_API double occ_gp_Lin__Distance(const occ_gp_Lin* self, const occ_gp_Pnt* theP)
-{
-  try
-  {
-    return static_cast<double>(reinterpret_cast<const gp_Lin*>(self)->Distance(*reinterpret_cast<const gp_Pnt*>(theP)));
-  }
-  catch (...)
-  {
-    occjfx::handle_exception();
-  }
-  return {};
-}
-
-OCCJFX_API double occ_gp_Lin__Distance_1(const occ_gp_Lin* self, const occ_gp_Lin* theOther)
-{
-  try
-  {
-    return static_cast<double>(reinterpret_cast<const gp_Lin*>(self)->Distance(*reinterpret_cast<const gp_Lin*>(theOther)));
-  }
-  catch (...)
-  {
-    occjfx::handle_exception();
-  }
-  return {};
-}
-
-OCCJFX_API double occ_gp_Lin__SquareDistance(const occ_gp_Lin* self, const occ_gp_Pnt* theP)
-{
-  try
-  {
-    return static_cast<double>(reinterpret_cast<const gp_Lin*>(self)->SquareDistance(*reinterpret_cast<const gp_Pnt*>(theP)));
-  }
-  catch (...)
-  {
-    occjfx::handle_exception();
-  }
-  return {};
-}
-
-OCCJFX_API double occ_gp_Lin__SquareDistance_1(const occ_gp_Lin* self, const occ_gp_Lin* theOther)
-{
-  try
-  {
-    return static_cast<double>(reinterpret_cast<const gp_Lin*>(self)->SquareDistance(*reinterpret_cast<const gp_Lin*>(theOther)));
-  }
-  catch (...)
-  {
-    occjfx::handle_exception();
-  }
-  return {};
-}
-
-OCCJFX_API occ_gp_Lin* occ_gp_Lin__Normal(const occ_gp_Lin* self, const occ_gp_Pnt* theP)
-{
-  try
-  {
-    return reinterpret_cast<occ_gp_Lin*>(new gp_Lin(reinterpret_cast<const gp_Lin*>(self)->Normal(*reinterpret_cast<const gp_Pnt*>(theP))));
-  }
-  catch (...)
-  {
-    occjfx::handle_exception();
-  }
-  return {};
-}
-
-OCCJFX_API void occ_gp_Lin__Mirror(occ_gp_Lin* self, const occ_gp_Pnt* theP)
-{
-  try
-  {
-    reinterpret_cast<gp_Lin*>(self)->Mirror(*reinterpret_cast<const gp_Pnt*>(theP));
-  }
-  catch (...)
-  {
-    occjfx::handle_exception();
-  }
-}
-
-OCCJFX_API occ_gp_Lin* occ_gp_Lin__Mirrored(const occ_gp_Lin* self, const occ_gp_Pnt* theP)
-{
-  try
-  {
-    return reinterpret_cast<occ_gp_Lin*>(new gp_Lin(reinterpret_cast<const gp_Lin*>(self)->Mirrored(*reinterpret_cast<const gp_Pnt*>(theP))));
-  }
-  catch (...)
-  {
-    occjfx::handle_exception();
-  }
-  return {};
-}
-
-OCCJFX_API void occ_gp_Lin__Mirror_1(occ_gp_Lin* self, const occ_gp_Ax1* theA1)
-{
-  try
-  {
-    reinterpret_cast<gp_Lin*>(self)->Mirror(*reinterpret_cast<const gp_Ax1*>(theA1));
-  }
-  catch (...)
-  {
-    occjfx::handle_exception();
-  }
-}
-
-OCCJFX_API occ_gp_Lin* occ_gp_Lin__Mirrored_1(const occ_gp_Lin* self, const occ_gp_Ax1* theA1)
-{
-  try
-  {
-    return reinterpret_cast<occ_gp_Lin*>(new gp_Lin(reinterpret_cast<const gp_Lin*>(self)->Mirrored(*reinterpret_cast<const gp_Ax1*>(theA1))));
-  }
-  catch (...)
-  {
-    occjfx::handle_exception();
-  }
-  return {};
-}
-
-OCCJFX_API void occ_gp_Lin__Mirror_2(occ_gp_Lin* self, const occ_gp_Ax2* theA2)
-{
-  try
-  {
-    reinterpret_cast<gp_Lin*>(self)->Mirror(*reinterpret_cast<const gp_Ax2*>(theA2));
-  }
-  catch (...)
-  {
-    occjfx::handle_exception();
-  }
-}
-
-OCCJFX_API occ_gp_Lin* occ_gp_Lin__Mirrored_2(const occ_gp_Lin* self, const occ_gp_Ax2* theA2)
-{
-  try
-  {
-    return reinterpret_cast<occ_gp_Lin*>(new gp_Lin(reinterpret_cast<const gp_Lin*>(self)->Mirrored(*reinterpret_cast<const gp_Ax2*>(theA2))));
-  }
-  catch (...)
-  {
-    occjfx::handle_exception();
-  }
-  return {};
-}
-
-OCCJFX_API void occ_gp_Lin__Rotate(occ_gp_Lin* self, const occ_gp_Ax1* theA1, double theAng)
-{
-  try
-  {
-    reinterpret_cast<gp_Lin*>(self)->Rotate(*reinterpret_cast<const gp_Ax1*>(theA1), static_cast<double>(theAng));
-  }
-  catch (...)
-  {
-    occjfx::handle_exception();
-  }
-}
-
-OCCJFX_API occ_gp_Lin* occ_gp_Lin__Rotated(const occ_gp_Lin* self, const occ_gp_Ax1* theA1, double theAng)
-{
-  try
-  {
-    return reinterpret_cast<occ_gp_Lin*>(new gp_Lin(reinterpret_cast<const gp_Lin*>(self)->Rotated(*reinterpret_cast<const gp_Ax1*>(theA1), static_cast<double>(theAng))));
-  }
-  catch (...)
-  {
-    occjfx::handle_exception();
-  }
-  return {};
-}
-
-OCCJFX_API void occ_gp_Lin__Scale(occ_gp_Lin* self, const occ_gp_Pnt* theP, double theS)
-{
-  try
-  {
-    reinterpret_cast<gp_Lin*>(self)->Scale(*reinterpret_cast<const gp_Pnt*>(theP), static_cast<double>(theS));
-  }
-  catch (...)
-  {
-    occjfx::handle_exception();
-  }
-}
-
-OCCJFX_API occ_gp_Lin* occ_gp_Lin__Scaled(const occ_gp_Lin* self, const occ_gp_Pnt* theP, double theS)
-{
-  try
-  {
-    return reinterpret_cast<occ_gp_Lin*>(new gp_Lin(reinterpret_cast<const gp_Lin*>(self)->Scaled(*reinterpret_cast<const gp_Pnt*>(theP), static_cast<double>(theS))));
-  }
-  catch (...)
-  {
-    occjfx::handle_exception();
-  }
-  return {};
-}
-
-OCCJFX_API void occ_gp_Lin__Transform(occ_gp_Lin* self, const occ_gp_Trsf* theT)
-{
-  try
-  {
-    reinterpret_cast<gp_Lin*>(self)->Transform(*reinterpret_cast<const gp_Trsf*>(theT));
-  }
-  catch (...)
-  {
-    occjfx::handle_exception();
-  }
-}
-
-OCCJFX_API occ_gp_Lin* occ_gp_Lin__Transformed(const occ_gp_Lin* self, const occ_gp_Trsf* theT)
-{
-  try
-  {
-    return reinterpret_cast<occ_gp_Lin*>(new gp_Lin(reinterpret_cast<const gp_Lin*>(self)->Transformed(*reinterpret_cast<const gp_Trsf*>(theT))));
-  }
-  catch (...)
-  {
-    occjfx::handle_exception();
-  }
-  return {};
-}
-
-OCCJFX_API void occ_gp_Lin__Translate(occ_gp_Lin* self, const occ_gp_Vec* theV)
-{
-  try
-  {
-    reinterpret_cast<gp_Lin*>(self)->Translate(*reinterpret_cast<const gp_Vec*>(theV));
-  }
-  catch (...)
-  {
-    occjfx::handle_exception();
-  }
-}
-
-OCCJFX_API occ_gp_Lin* occ_gp_Lin__Translated(const occ_gp_Lin* self, const occ_gp_Vec* theV)
-{
-  try
-  {
-    return reinterpret_cast<occ_gp_Lin*>(new gp_Lin(reinterpret_cast<const gp_Lin*>(self)->Translated(*reinterpret_cast<const gp_Vec*>(theV))));
-  }
-  catch (...)
-  {
-    occjfx::handle_exception();
-  }
-  return {};
-}
-
-OCCJFX_API void occ_gp_Lin__Translate_1(occ_gp_Lin* self, const occ_gp_Pnt* theP1, const occ_gp_Pnt* theP2)
-{
-  try
-  {
-    reinterpret_cast<gp_Lin*>(self)->Translate(*reinterpret_cast<const gp_Pnt*>(theP1), *reinterpret_cast<const gp_Pnt*>(theP2));
-  }
-  catch (...)
-  {
-    occjfx::handle_exception();
-  }
-}
-
-OCCJFX_API occ_gp_Lin* occ_gp_Lin__Translated_1(const occ_gp_Lin* self, const occ_gp_Pnt* theP1, const occ_gp_Pnt* theP2)
-{
-  try
-  {
-    return reinterpret_cast<occ_gp_Lin*>(new gp_Lin(reinterpret_cast<const gp_Lin*>(self)->Translated(*reinterpret_cast<const gp_Pnt*>(theP1), *reinterpret_cast<const gp_Pnt*>(theP2))));
-  }
-  catch (...)
-  {
-    occjfx::handle_exception();
-  }
-  return {};
-}
-
 // ==== gp_Ax3 ==========================================================================
 
 OCCJFX_API occ_gp_Ax3* occ_gp_Ax3__new(void)
@@ -7649,6 +6763,457 @@ OCCJFX_API occ_gp_Ax3* occ_gp_Ax3__Translated_1(const occ_gp_Ax3* self, const oc
   try
   {
     return reinterpret_cast<occ_gp_Ax3*>(new gp_Ax3(reinterpret_cast<const gp_Ax3*>(self)->Translated(*reinterpret_cast<const gp_Pnt*>(theP1), *reinterpret_cast<const gp_Pnt*>(theP2))));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return {};
+}
+
+// ==== gp_Lin ==========================================================================
+
+OCCJFX_API occ_gp_Lin* occ_gp_Lin__new(void)
+{
+  try
+  {
+    gp_Lin* occjfx_obj = new gp_Lin();
+    return reinterpret_cast<occ_gp_Lin*>(occjfx_obj);
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return nullptr;
+}
+
+OCCJFX_API occ_gp_Lin* occ_gp_Lin__new_1(const occ_gp_Ax1* theA1)
+{
+  try
+  {
+    gp_Lin* occjfx_obj = new gp_Lin(*reinterpret_cast<const gp_Ax1*>(theA1));
+    return reinterpret_cast<occ_gp_Lin*>(occjfx_obj);
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return nullptr;
+}
+
+OCCJFX_API occ_gp_Lin* occ_gp_Lin__new_2(const occ_gp_Pnt* theP, const occ_gp_Dir* theV)
+{
+  try
+  {
+    gp_Lin* occjfx_obj = new gp_Lin(*reinterpret_cast<const gp_Pnt*>(theP), *reinterpret_cast<const gp_Dir*>(theV));
+    return reinterpret_cast<occ_gp_Lin*>(occjfx_obj);
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return nullptr;
+}
+
+OCCJFX_API void occ_gp_Lin__delete(occ_gp_Lin* self)
+{
+  if (self == nullptr)
+  {
+    return;
+  }
+  try
+  {
+    delete reinterpret_cast<gp_Lin*>(self);
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+}
+
+OCCJFX_API void occ_gp_Lin__Reverse(occ_gp_Lin* self)
+{
+  try
+  {
+    reinterpret_cast<gp_Lin*>(self)->Reverse();
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+}
+
+OCCJFX_API occ_gp_Lin* occ_gp_Lin__Reversed(const occ_gp_Lin* self)
+{
+  try
+  {
+    return reinterpret_cast<occ_gp_Lin*>(new gp_Lin(reinterpret_cast<const gp_Lin*>(self)->Reversed()));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return {};
+}
+
+OCCJFX_API void occ_gp_Lin__SetDirection(occ_gp_Lin* self, const occ_gp_Dir* theV)
+{
+  try
+  {
+    reinterpret_cast<gp_Lin*>(self)->SetDirection(*reinterpret_cast<const gp_Dir*>(theV));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+}
+
+OCCJFX_API void occ_gp_Lin__SetLocation(occ_gp_Lin* self, const occ_gp_Pnt* theP)
+{
+  try
+  {
+    reinterpret_cast<gp_Lin*>(self)->SetLocation(*reinterpret_cast<const gp_Pnt*>(theP));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+}
+
+OCCJFX_API void occ_gp_Lin__SetPosition(occ_gp_Lin* self, const occ_gp_Ax1* theA1)
+{
+  try
+  {
+    reinterpret_cast<gp_Lin*>(self)->SetPosition(*reinterpret_cast<const gp_Ax1*>(theA1));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+}
+
+OCCJFX_API occ_gp_Dir* occ_gp_Lin__Direction(const occ_gp_Lin* self)
+{
+  try
+  {
+    return reinterpret_cast<occ_gp_Dir*>(new gp_Dir(reinterpret_cast<const gp_Lin*>(self)->Direction()));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return {};
+}
+
+OCCJFX_API occ_gp_Pnt* occ_gp_Lin__Location(const occ_gp_Lin* self)
+{
+  try
+  {
+    return reinterpret_cast<occ_gp_Pnt*>(new gp_Pnt(reinterpret_cast<const gp_Lin*>(self)->Location()));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return {};
+}
+
+OCCJFX_API occ_gp_Ax1* occ_gp_Lin__Position(const occ_gp_Lin* self)
+{
+  try
+  {
+    return reinterpret_cast<occ_gp_Ax1*>(new gp_Ax1(reinterpret_cast<const gp_Lin*>(self)->Position()));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return {};
+}
+
+OCCJFX_API double occ_gp_Lin__Angle(const occ_gp_Lin* self, const occ_gp_Lin* theOther)
+{
+  try
+  {
+    return static_cast<double>(reinterpret_cast<const gp_Lin*>(self)->Angle(*reinterpret_cast<const gp_Lin*>(theOther)));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return {};
+}
+
+OCCJFX_API bool occ_gp_Lin__Contains(const occ_gp_Lin* self, const occ_gp_Pnt* theP, double theLinearTolerance)
+{
+  try
+  {
+    return static_cast<bool>(reinterpret_cast<const gp_Lin*>(self)->Contains(*reinterpret_cast<const gp_Pnt*>(theP), static_cast<double>(theLinearTolerance)));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return {};
+}
+
+OCCJFX_API double occ_gp_Lin__Distance(const occ_gp_Lin* self, const occ_gp_Pnt* theP)
+{
+  try
+  {
+    return static_cast<double>(reinterpret_cast<const gp_Lin*>(self)->Distance(*reinterpret_cast<const gp_Pnt*>(theP)));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return {};
+}
+
+OCCJFX_API double occ_gp_Lin__Distance_1(const occ_gp_Lin* self, const occ_gp_Lin* theOther)
+{
+  try
+  {
+    return static_cast<double>(reinterpret_cast<const gp_Lin*>(self)->Distance(*reinterpret_cast<const gp_Lin*>(theOther)));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return {};
+}
+
+OCCJFX_API double occ_gp_Lin__SquareDistance(const occ_gp_Lin* self, const occ_gp_Pnt* theP)
+{
+  try
+  {
+    return static_cast<double>(reinterpret_cast<const gp_Lin*>(self)->SquareDistance(*reinterpret_cast<const gp_Pnt*>(theP)));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return {};
+}
+
+OCCJFX_API double occ_gp_Lin__SquareDistance_1(const occ_gp_Lin* self, const occ_gp_Lin* theOther)
+{
+  try
+  {
+    return static_cast<double>(reinterpret_cast<const gp_Lin*>(self)->SquareDistance(*reinterpret_cast<const gp_Lin*>(theOther)));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return {};
+}
+
+OCCJFX_API occ_gp_Lin* occ_gp_Lin__Normal(const occ_gp_Lin* self, const occ_gp_Pnt* theP)
+{
+  try
+  {
+    return reinterpret_cast<occ_gp_Lin*>(new gp_Lin(reinterpret_cast<const gp_Lin*>(self)->Normal(*reinterpret_cast<const gp_Pnt*>(theP))));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return {};
+}
+
+OCCJFX_API void occ_gp_Lin__Mirror(occ_gp_Lin* self, const occ_gp_Pnt* theP)
+{
+  try
+  {
+    reinterpret_cast<gp_Lin*>(self)->Mirror(*reinterpret_cast<const gp_Pnt*>(theP));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+}
+
+OCCJFX_API occ_gp_Lin* occ_gp_Lin__Mirrored(const occ_gp_Lin* self, const occ_gp_Pnt* theP)
+{
+  try
+  {
+    return reinterpret_cast<occ_gp_Lin*>(new gp_Lin(reinterpret_cast<const gp_Lin*>(self)->Mirrored(*reinterpret_cast<const gp_Pnt*>(theP))));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return {};
+}
+
+OCCJFX_API void occ_gp_Lin__Mirror_1(occ_gp_Lin* self, const occ_gp_Ax1* theA1)
+{
+  try
+  {
+    reinterpret_cast<gp_Lin*>(self)->Mirror(*reinterpret_cast<const gp_Ax1*>(theA1));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+}
+
+OCCJFX_API occ_gp_Lin* occ_gp_Lin__Mirrored_1(const occ_gp_Lin* self, const occ_gp_Ax1* theA1)
+{
+  try
+  {
+    return reinterpret_cast<occ_gp_Lin*>(new gp_Lin(reinterpret_cast<const gp_Lin*>(self)->Mirrored(*reinterpret_cast<const gp_Ax1*>(theA1))));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return {};
+}
+
+OCCJFX_API void occ_gp_Lin__Mirror_2(occ_gp_Lin* self, const occ_gp_Ax2* theA2)
+{
+  try
+  {
+    reinterpret_cast<gp_Lin*>(self)->Mirror(*reinterpret_cast<const gp_Ax2*>(theA2));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+}
+
+OCCJFX_API occ_gp_Lin* occ_gp_Lin__Mirrored_2(const occ_gp_Lin* self, const occ_gp_Ax2* theA2)
+{
+  try
+  {
+    return reinterpret_cast<occ_gp_Lin*>(new gp_Lin(reinterpret_cast<const gp_Lin*>(self)->Mirrored(*reinterpret_cast<const gp_Ax2*>(theA2))));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return {};
+}
+
+OCCJFX_API void occ_gp_Lin__Rotate(occ_gp_Lin* self, const occ_gp_Ax1* theA1, double theAng)
+{
+  try
+  {
+    reinterpret_cast<gp_Lin*>(self)->Rotate(*reinterpret_cast<const gp_Ax1*>(theA1), static_cast<double>(theAng));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+}
+
+OCCJFX_API occ_gp_Lin* occ_gp_Lin__Rotated(const occ_gp_Lin* self, const occ_gp_Ax1* theA1, double theAng)
+{
+  try
+  {
+    return reinterpret_cast<occ_gp_Lin*>(new gp_Lin(reinterpret_cast<const gp_Lin*>(self)->Rotated(*reinterpret_cast<const gp_Ax1*>(theA1), static_cast<double>(theAng))));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return {};
+}
+
+OCCJFX_API void occ_gp_Lin__Scale(occ_gp_Lin* self, const occ_gp_Pnt* theP, double theS)
+{
+  try
+  {
+    reinterpret_cast<gp_Lin*>(self)->Scale(*reinterpret_cast<const gp_Pnt*>(theP), static_cast<double>(theS));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+}
+
+OCCJFX_API occ_gp_Lin* occ_gp_Lin__Scaled(const occ_gp_Lin* self, const occ_gp_Pnt* theP, double theS)
+{
+  try
+  {
+    return reinterpret_cast<occ_gp_Lin*>(new gp_Lin(reinterpret_cast<const gp_Lin*>(self)->Scaled(*reinterpret_cast<const gp_Pnt*>(theP), static_cast<double>(theS))));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return {};
+}
+
+OCCJFX_API void occ_gp_Lin__Transform(occ_gp_Lin* self, const occ_gp_Trsf* theT)
+{
+  try
+  {
+    reinterpret_cast<gp_Lin*>(self)->Transform(*reinterpret_cast<const gp_Trsf*>(theT));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+}
+
+OCCJFX_API occ_gp_Lin* occ_gp_Lin__Transformed(const occ_gp_Lin* self, const occ_gp_Trsf* theT)
+{
+  try
+  {
+    return reinterpret_cast<occ_gp_Lin*>(new gp_Lin(reinterpret_cast<const gp_Lin*>(self)->Transformed(*reinterpret_cast<const gp_Trsf*>(theT))));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return {};
+}
+
+OCCJFX_API void occ_gp_Lin__Translate(occ_gp_Lin* self, const occ_gp_Vec* theV)
+{
+  try
+  {
+    reinterpret_cast<gp_Lin*>(self)->Translate(*reinterpret_cast<const gp_Vec*>(theV));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+}
+
+OCCJFX_API occ_gp_Lin* occ_gp_Lin__Translated(const occ_gp_Lin* self, const occ_gp_Vec* theV)
+{
+  try
+  {
+    return reinterpret_cast<occ_gp_Lin*>(new gp_Lin(reinterpret_cast<const gp_Lin*>(self)->Translated(*reinterpret_cast<const gp_Vec*>(theV))));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return {};
+}
+
+OCCJFX_API void occ_gp_Lin__Translate_1(occ_gp_Lin* self, const occ_gp_Pnt* theP1, const occ_gp_Pnt* theP2)
+{
+  try
+  {
+    reinterpret_cast<gp_Lin*>(self)->Translate(*reinterpret_cast<const gp_Pnt*>(theP1), *reinterpret_cast<const gp_Pnt*>(theP2));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+}
+
+OCCJFX_API occ_gp_Lin* occ_gp_Lin__Translated_1(const occ_gp_Lin* self, const occ_gp_Pnt* theP1, const occ_gp_Pnt* theP2)
+{
+  try
+  {
+    return reinterpret_cast<occ_gp_Lin*>(new gp_Lin(reinterpret_cast<const gp_Lin*>(self)->Translated(*reinterpret_cast<const gp_Pnt*>(theP1), *reinterpret_cast<const gp_Pnt*>(theP2))));
   }
   catch (...)
   {
@@ -8224,6 +7789,944 @@ OCCJFX_API occ_gp_Pln* occ_gp_Pln__Translated_1(const occ_gp_Pln* self, const oc
   try
   {
     return reinterpret_cast<occ_gp_Pln*>(new gp_Pln(reinterpret_cast<const gp_Pln*>(self)->Translated(*reinterpret_cast<const gp_Pnt*>(theP1), *reinterpret_cast<const gp_Pnt*>(theP2))));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return {};
+}
+
+// ==== gp_Circ ==========================================================================
+
+OCCJFX_API occ_gp_Circ* occ_gp_Circ__new(void)
+{
+  try
+  {
+    gp_Circ* occjfx_obj = new gp_Circ();
+    return reinterpret_cast<occ_gp_Circ*>(occjfx_obj);
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return nullptr;
+}
+
+OCCJFX_API occ_gp_Circ* occ_gp_Circ__new_1(const occ_gp_Ax2* theA2, double theRadius)
+{
+  try
+  {
+    gp_Circ* occjfx_obj = new gp_Circ(*reinterpret_cast<const gp_Ax2*>(theA2), static_cast<double>(theRadius));
+    return reinterpret_cast<occ_gp_Circ*>(occjfx_obj);
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return nullptr;
+}
+
+OCCJFX_API void occ_gp_Circ__delete(occ_gp_Circ* self)
+{
+  if (self == nullptr)
+  {
+    return;
+  }
+  try
+  {
+    delete reinterpret_cast<gp_Circ*>(self);
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+}
+
+OCCJFX_API void occ_gp_Circ__SetAxis(occ_gp_Circ* self, const occ_gp_Ax1* theA1)
+{
+  try
+  {
+    reinterpret_cast<gp_Circ*>(self)->SetAxis(*reinterpret_cast<const gp_Ax1*>(theA1));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+}
+
+OCCJFX_API void occ_gp_Circ__SetLocation(occ_gp_Circ* self, const occ_gp_Pnt* theP)
+{
+  try
+  {
+    reinterpret_cast<gp_Circ*>(self)->SetLocation(*reinterpret_cast<const gp_Pnt*>(theP));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+}
+
+OCCJFX_API void occ_gp_Circ__SetPosition(occ_gp_Circ* self, const occ_gp_Ax2* theA2)
+{
+  try
+  {
+    reinterpret_cast<gp_Circ*>(self)->SetPosition(*reinterpret_cast<const gp_Ax2*>(theA2));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+}
+
+OCCJFX_API void occ_gp_Circ__SetRadius(occ_gp_Circ* self, double theRadius)
+{
+  try
+  {
+    reinterpret_cast<gp_Circ*>(self)->SetRadius(static_cast<double>(theRadius));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+}
+
+OCCJFX_API double occ_gp_Circ__Area(const occ_gp_Circ* self)
+{
+  try
+  {
+    return static_cast<double>(reinterpret_cast<const gp_Circ*>(self)->Area());
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return {};
+}
+
+OCCJFX_API occ_gp_Ax1* occ_gp_Circ__Axis(const occ_gp_Circ* self)
+{
+  try
+  {
+    return reinterpret_cast<occ_gp_Ax1*>(new gp_Ax1(reinterpret_cast<const gp_Circ*>(self)->Axis()));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return {};
+}
+
+OCCJFX_API double occ_gp_Circ__Length(const occ_gp_Circ* self)
+{
+  try
+  {
+    return static_cast<double>(reinterpret_cast<const gp_Circ*>(self)->Length());
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return {};
+}
+
+OCCJFX_API occ_gp_Pnt* occ_gp_Circ__Location(const occ_gp_Circ* self)
+{
+  try
+  {
+    return reinterpret_cast<occ_gp_Pnt*>(new gp_Pnt(reinterpret_cast<const gp_Circ*>(self)->Location()));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return {};
+}
+
+OCCJFX_API occ_gp_Ax2* occ_gp_Circ__Position(const occ_gp_Circ* self)
+{
+  try
+  {
+    return reinterpret_cast<occ_gp_Ax2*>(new gp_Ax2(reinterpret_cast<const gp_Circ*>(self)->Position()));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return {};
+}
+
+OCCJFX_API double occ_gp_Circ__Radius(const occ_gp_Circ* self)
+{
+  try
+  {
+    return static_cast<double>(reinterpret_cast<const gp_Circ*>(self)->Radius());
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return {};
+}
+
+OCCJFX_API occ_gp_Ax1* occ_gp_Circ__XAxis(const occ_gp_Circ* self)
+{
+  try
+  {
+    return reinterpret_cast<occ_gp_Ax1*>(new gp_Ax1(reinterpret_cast<const gp_Circ*>(self)->XAxis()));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return {};
+}
+
+OCCJFX_API occ_gp_Ax1* occ_gp_Circ__YAxis(const occ_gp_Circ* self)
+{
+  try
+  {
+    return reinterpret_cast<occ_gp_Ax1*>(new gp_Ax1(reinterpret_cast<const gp_Circ*>(self)->YAxis()));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return {};
+}
+
+OCCJFX_API double occ_gp_Circ__Distance(const occ_gp_Circ* self, const occ_gp_Pnt* theP)
+{
+  try
+  {
+    return static_cast<double>(reinterpret_cast<const gp_Circ*>(self)->Distance(*reinterpret_cast<const gp_Pnt*>(theP)));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return {};
+}
+
+OCCJFX_API double occ_gp_Circ__SquareDistance(const occ_gp_Circ* self, const occ_gp_Pnt* theP)
+{
+  try
+  {
+    return static_cast<double>(reinterpret_cast<const gp_Circ*>(self)->SquareDistance(*reinterpret_cast<const gp_Pnt*>(theP)));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return {};
+}
+
+OCCJFX_API bool occ_gp_Circ__Contains(const occ_gp_Circ* self, const occ_gp_Pnt* theP, double theLinearTolerance)
+{
+  try
+  {
+    return static_cast<bool>(reinterpret_cast<const gp_Circ*>(self)->Contains(*reinterpret_cast<const gp_Pnt*>(theP), static_cast<double>(theLinearTolerance)));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return {};
+}
+
+OCCJFX_API void occ_gp_Circ__Mirror(occ_gp_Circ* self, const occ_gp_Pnt* theP)
+{
+  try
+  {
+    reinterpret_cast<gp_Circ*>(self)->Mirror(*reinterpret_cast<const gp_Pnt*>(theP));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+}
+
+OCCJFX_API occ_gp_Circ* occ_gp_Circ__Mirrored(const occ_gp_Circ* self, const occ_gp_Pnt* theP)
+{
+  try
+  {
+    return reinterpret_cast<occ_gp_Circ*>(new gp_Circ(reinterpret_cast<const gp_Circ*>(self)->Mirrored(*reinterpret_cast<const gp_Pnt*>(theP))));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return {};
+}
+
+OCCJFX_API void occ_gp_Circ__Mirror_1(occ_gp_Circ* self, const occ_gp_Ax1* theA1)
+{
+  try
+  {
+    reinterpret_cast<gp_Circ*>(self)->Mirror(*reinterpret_cast<const gp_Ax1*>(theA1));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+}
+
+OCCJFX_API occ_gp_Circ* occ_gp_Circ__Mirrored_1(const occ_gp_Circ* self, const occ_gp_Ax1* theA1)
+{
+  try
+  {
+    return reinterpret_cast<occ_gp_Circ*>(new gp_Circ(reinterpret_cast<const gp_Circ*>(self)->Mirrored(*reinterpret_cast<const gp_Ax1*>(theA1))));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return {};
+}
+
+OCCJFX_API void occ_gp_Circ__Mirror_2(occ_gp_Circ* self, const occ_gp_Ax2* theA2)
+{
+  try
+  {
+    reinterpret_cast<gp_Circ*>(self)->Mirror(*reinterpret_cast<const gp_Ax2*>(theA2));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+}
+
+OCCJFX_API occ_gp_Circ* occ_gp_Circ__Mirrored_2(const occ_gp_Circ* self, const occ_gp_Ax2* theA2)
+{
+  try
+  {
+    return reinterpret_cast<occ_gp_Circ*>(new gp_Circ(reinterpret_cast<const gp_Circ*>(self)->Mirrored(*reinterpret_cast<const gp_Ax2*>(theA2))));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return {};
+}
+
+OCCJFX_API void occ_gp_Circ__Rotate(occ_gp_Circ* self, const occ_gp_Ax1* theA1, double theAng)
+{
+  try
+  {
+    reinterpret_cast<gp_Circ*>(self)->Rotate(*reinterpret_cast<const gp_Ax1*>(theA1), static_cast<double>(theAng));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+}
+
+OCCJFX_API occ_gp_Circ* occ_gp_Circ__Rotated(const occ_gp_Circ* self, const occ_gp_Ax1* theA1, double theAng)
+{
+  try
+  {
+    return reinterpret_cast<occ_gp_Circ*>(new gp_Circ(reinterpret_cast<const gp_Circ*>(self)->Rotated(*reinterpret_cast<const gp_Ax1*>(theA1), static_cast<double>(theAng))));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return {};
+}
+
+OCCJFX_API void occ_gp_Circ__Scale(occ_gp_Circ* self, const occ_gp_Pnt* theP, double theS)
+{
+  try
+  {
+    reinterpret_cast<gp_Circ*>(self)->Scale(*reinterpret_cast<const gp_Pnt*>(theP), static_cast<double>(theS));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+}
+
+OCCJFX_API occ_gp_Circ* occ_gp_Circ__Scaled(const occ_gp_Circ* self, const occ_gp_Pnt* theP, double theS)
+{
+  try
+  {
+    return reinterpret_cast<occ_gp_Circ*>(new gp_Circ(reinterpret_cast<const gp_Circ*>(self)->Scaled(*reinterpret_cast<const gp_Pnt*>(theP), static_cast<double>(theS))));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return {};
+}
+
+OCCJFX_API void occ_gp_Circ__Transform(occ_gp_Circ* self, const occ_gp_Trsf* theT)
+{
+  try
+  {
+    reinterpret_cast<gp_Circ*>(self)->Transform(*reinterpret_cast<const gp_Trsf*>(theT));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+}
+
+OCCJFX_API occ_gp_Circ* occ_gp_Circ__Transformed(const occ_gp_Circ* self, const occ_gp_Trsf* theT)
+{
+  try
+  {
+    return reinterpret_cast<occ_gp_Circ*>(new gp_Circ(reinterpret_cast<const gp_Circ*>(self)->Transformed(*reinterpret_cast<const gp_Trsf*>(theT))));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return {};
+}
+
+OCCJFX_API void occ_gp_Circ__Translate(occ_gp_Circ* self, const occ_gp_Vec* theV)
+{
+  try
+  {
+    reinterpret_cast<gp_Circ*>(self)->Translate(*reinterpret_cast<const gp_Vec*>(theV));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+}
+
+OCCJFX_API occ_gp_Circ* occ_gp_Circ__Translated(const occ_gp_Circ* self, const occ_gp_Vec* theV)
+{
+  try
+  {
+    return reinterpret_cast<occ_gp_Circ*>(new gp_Circ(reinterpret_cast<const gp_Circ*>(self)->Translated(*reinterpret_cast<const gp_Vec*>(theV))));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return {};
+}
+
+OCCJFX_API void occ_gp_Circ__Translate_1(occ_gp_Circ* self, const occ_gp_Pnt* theP1, const occ_gp_Pnt* theP2)
+{
+  try
+  {
+    reinterpret_cast<gp_Circ*>(self)->Translate(*reinterpret_cast<const gp_Pnt*>(theP1), *reinterpret_cast<const gp_Pnt*>(theP2));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+}
+
+OCCJFX_API occ_gp_Circ* occ_gp_Circ__Translated_1(const occ_gp_Circ* self, const occ_gp_Pnt* theP1, const occ_gp_Pnt* theP2)
+{
+  try
+  {
+    return reinterpret_cast<occ_gp_Circ*>(new gp_Circ(reinterpret_cast<const gp_Circ*>(self)->Translated(*reinterpret_cast<const gp_Pnt*>(theP1), *reinterpret_cast<const gp_Pnt*>(theP2))));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return {};
+}
+
+// ==== gp_Elips ==========================================================================
+
+OCCJFX_API occ_gp_Elips* occ_gp_Elips__new(void)
+{
+  try
+  {
+    gp_Elips* occjfx_obj = new gp_Elips();
+    return reinterpret_cast<occ_gp_Elips*>(occjfx_obj);
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return nullptr;
+}
+
+OCCJFX_API occ_gp_Elips* occ_gp_Elips__new_1(const occ_gp_Ax2* theA2, double theMajorRadius, double theMinorRadius)
+{
+  try
+  {
+    gp_Elips* occjfx_obj = new gp_Elips(*reinterpret_cast<const gp_Ax2*>(theA2), static_cast<double>(theMajorRadius), static_cast<double>(theMinorRadius));
+    return reinterpret_cast<occ_gp_Elips*>(occjfx_obj);
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return nullptr;
+}
+
+OCCJFX_API void occ_gp_Elips__delete(occ_gp_Elips* self)
+{
+  if (self == nullptr)
+  {
+    return;
+  }
+  try
+  {
+    delete reinterpret_cast<gp_Elips*>(self);
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+}
+
+OCCJFX_API void occ_gp_Elips__SetAxis(occ_gp_Elips* self, const occ_gp_Ax1* theA1)
+{
+  try
+  {
+    reinterpret_cast<gp_Elips*>(self)->SetAxis(*reinterpret_cast<const gp_Ax1*>(theA1));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+}
+
+OCCJFX_API void occ_gp_Elips__SetLocation(occ_gp_Elips* self, const occ_gp_Pnt* theP)
+{
+  try
+  {
+    reinterpret_cast<gp_Elips*>(self)->SetLocation(*reinterpret_cast<const gp_Pnt*>(theP));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+}
+
+OCCJFX_API void occ_gp_Elips__SetMajorRadius(occ_gp_Elips* self, double theMajorRadius)
+{
+  try
+  {
+    reinterpret_cast<gp_Elips*>(self)->SetMajorRadius(static_cast<double>(theMajorRadius));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+}
+
+OCCJFX_API void occ_gp_Elips__SetMinorRadius(occ_gp_Elips* self, double theMinorRadius)
+{
+  try
+  {
+    reinterpret_cast<gp_Elips*>(self)->SetMinorRadius(static_cast<double>(theMinorRadius));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+}
+
+OCCJFX_API void occ_gp_Elips__SetPosition(occ_gp_Elips* self, const occ_gp_Ax2* theA2)
+{
+  try
+  {
+    reinterpret_cast<gp_Elips*>(self)->SetPosition(*reinterpret_cast<const gp_Ax2*>(theA2));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+}
+
+OCCJFX_API double occ_gp_Elips__Area(const occ_gp_Elips* self)
+{
+  try
+  {
+    return static_cast<double>(reinterpret_cast<const gp_Elips*>(self)->Area());
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return {};
+}
+
+OCCJFX_API occ_gp_Ax1* occ_gp_Elips__Axis(const occ_gp_Elips* self)
+{
+  try
+  {
+    return reinterpret_cast<occ_gp_Ax1*>(new gp_Ax1(reinterpret_cast<const gp_Elips*>(self)->Axis()));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return {};
+}
+
+OCCJFX_API occ_gp_Ax1* occ_gp_Elips__Directrix1(const occ_gp_Elips* self)
+{
+  try
+  {
+    return reinterpret_cast<occ_gp_Ax1*>(new gp_Ax1(reinterpret_cast<const gp_Elips*>(self)->Directrix1()));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return {};
+}
+
+OCCJFX_API occ_gp_Ax1* occ_gp_Elips__Directrix2(const occ_gp_Elips* self)
+{
+  try
+  {
+    return reinterpret_cast<occ_gp_Ax1*>(new gp_Ax1(reinterpret_cast<const gp_Elips*>(self)->Directrix2()));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return {};
+}
+
+OCCJFX_API double occ_gp_Elips__Eccentricity(const occ_gp_Elips* self)
+{
+  try
+  {
+    return static_cast<double>(reinterpret_cast<const gp_Elips*>(self)->Eccentricity());
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return {};
+}
+
+OCCJFX_API double occ_gp_Elips__Focal(const occ_gp_Elips* self)
+{
+  try
+  {
+    return static_cast<double>(reinterpret_cast<const gp_Elips*>(self)->Focal());
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return {};
+}
+
+OCCJFX_API occ_gp_Pnt* occ_gp_Elips__Focus1(const occ_gp_Elips* self)
+{
+  try
+  {
+    return reinterpret_cast<occ_gp_Pnt*>(new gp_Pnt(reinterpret_cast<const gp_Elips*>(self)->Focus1()));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return {};
+}
+
+OCCJFX_API occ_gp_Pnt* occ_gp_Elips__Focus2(const occ_gp_Elips* self)
+{
+  try
+  {
+    return reinterpret_cast<occ_gp_Pnt*>(new gp_Pnt(reinterpret_cast<const gp_Elips*>(self)->Focus2()));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return {};
+}
+
+OCCJFX_API occ_gp_Pnt* occ_gp_Elips__Location(const occ_gp_Elips* self)
+{
+  try
+  {
+    return reinterpret_cast<occ_gp_Pnt*>(new gp_Pnt(reinterpret_cast<const gp_Elips*>(self)->Location()));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return {};
+}
+
+OCCJFX_API double occ_gp_Elips__MajorRadius(const occ_gp_Elips* self)
+{
+  try
+  {
+    return static_cast<double>(reinterpret_cast<const gp_Elips*>(self)->MajorRadius());
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return {};
+}
+
+OCCJFX_API double occ_gp_Elips__MinorRadius(const occ_gp_Elips* self)
+{
+  try
+  {
+    return static_cast<double>(reinterpret_cast<const gp_Elips*>(self)->MinorRadius());
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return {};
+}
+
+OCCJFX_API double occ_gp_Elips__Parameter(const occ_gp_Elips* self)
+{
+  try
+  {
+    return static_cast<double>(reinterpret_cast<const gp_Elips*>(self)->Parameter());
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return {};
+}
+
+OCCJFX_API occ_gp_Ax2* occ_gp_Elips__Position(const occ_gp_Elips* self)
+{
+  try
+  {
+    return reinterpret_cast<occ_gp_Ax2*>(new gp_Ax2(reinterpret_cast<const gp_Elips*>(self)->Position()));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return {};
+}
+
+OCCJFX_API occ_gp_Ax1* occ_gp_Elips__XAxis(const occ_gp_Elips* self)
+{
+  try
+  {
+    return reinterpret_cast<occ_gp_Ax1*>(new gp_Ax1(reinterpret_cast<const gp_Elips*>(self)->XAxis()));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return {};
+}
+
+OCCJFX_API occ_gp_Ax1* occ_gp_Elips__YAxis(const occ_gp_Elips* self)
+{
+  try
+  {
+    return reinterpret_cast<occ_gp_Ax1*>(new gp_Ax1(reinterpret_cast<const gp_Elips*>(self)->YAxis()));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return {};
+}
+
+OCCJFX_API void occ_gp_Elips__Mirror(occ_gp_Elips* self, const occ_gp_Pnt* theP)
+{
+  try
+  {
+    reinterpret_cast<gp_Elips*>(self)->Mirror(*reinterpret_cast<const gp_Pnt*>(theP));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+}
+
+OCCJFX_API occ_gp_Elips* occ_gp_Elips__Mirrored(const occ_gp_Elips* self, const occ_gp_Pnt* theP)
+{
+  try
+  {
+    return reinterpret_cast<occ_gp_Elips*>(new gp_Elips(reinterpret_cast<const gp_Elips*>(self)->Mirrored(*reinterpret_cast<const gp_Pnt*>(theP))));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return {};
+}
+
+OCCJFX_API void occ_gp_Elips__Mirror_1(occ_gp_Elips* self, const occ_gp_Ax1* theA1)
+{
+  try
+  {
+    reinterpret_cast<gp_Elips*>(self)->Mirror(*reinterpret_cast<const gp_Ax1*>(theA1));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+}
+
+OCCJFX_API occ_gp_Elips* occ_gp_Elips__Mirrored_1(const occ_gp_Elips* self, const occ_gp_Ax1* theA1)
+{
+  try
+  {
+    return reinterpret_cast<occ_gp_Elips*>(new gp_Elips(reinterpret_cast<const gp_Elips*>(self)->Mirrored(*reinterpret_cast<const gp_Ax1*>(theA1))));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return {};
+}
+
+OCCJFX_API void occ_gp_Elips__Mirror_2(occ_gp_Elips* self, const occ_gp_Ax2* theA2)
+{
+  try
+  {
+    reinterpret_cast<gp_Elips*>(self)->Mirror(*reinterpret_cast<const gp_Ax2*>(theA2));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+}
+
+OCCJFX_API occ_gp_Elips* occ_gp_Elips__Mirrored_2(const occ_gp_Elips* self, const occ_gp_Ax2* theA2)
+{
+  try
+  {
+    return reinterpret_cast<occ_gp_Elips*>(new gp_Elips(reinterpret_cast<const gp_Elips*>(self)->Mirrored(*reinterpret_cast<const gp_Ax2*>(theA2))));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return {};
+}
+
+OCCJFX_API void occ_gp_Elips__Rotate(occ_gp_Elips* self, const occ_gp_Ax1* theA1, double theAng)
+{
+  try
+  {
+    reinterpret_cast<gp_Elips*>(self)->Rotate(*reinterpret_cast<const gp_Ax1*>(theA1), static_cast<double>(theAng));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+}
+
+OCCJFX_API occ_gp_Elips* occ_gp_Elips__Rotated(const occ_gp_Elips* self, const occ_gp_Ax1* theA1, double theAng)
+{
+  try
+  {
+    return reinterpret_cast<occ_gp_Elips*>(new gp_Elips(reinterpret_cast<const gp_Elips*>(self)->Rotated(*reinterpret_cast<const gp_Ax1*>(theA1), static_cast<double>(theAng))));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return {};
+}
+
+OCCJFX_API void occ_gp_Elips__Scale(occ_gp_Elips* self, const occ_gp_Pnt* theP, double theS)
+{
+  try
+  {
+    reinterpret_cast<gp_Elips*>(self)->Scale(*reinterpret_cast<const gp_Pnt*>(theP), static_cast<double>(theS));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+}
+
+OCCJFX_API occ_gp_Elips* occ_gp_Elips__Scaled(const occ_gp_Elips* self, const occ_gp_Pnt* theP, double theS)
+{
+  try
+  {
+    return reinterpret_cast<occ_gp_Elips*>(new gp_Elips(reinterpret_cast<const gp_Elips*>(self)->Scaled(*reinterpret_cast<const gp_Pnt*>(theP), static_cast<double>(theS))));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return {};
+}
+
+OCCJFX_API void occ_gp_Elips__Transform(occ_gp_Elips* self, const occ_gp_Trsf* theT)
+{
+  try
+  {
+    reinterpret_cast<gp_Elips*>(self)->Transform(*reinterpret_cast<const gp_Trsf*>(theT));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+}
+
+OCCJFX_API occ_gp_Elips* occ_gp_Elips__Transformed(const occ_gp_Elips* self, const occ_gp_Trsf* theT)
+{
+  try
+  {
+    return reinterpret_cast<occ_gp_Elips*>(new gp_Elips(reinterpret_cast<const gp_Elips*>(self)->Transformed(*reinterpret_cast<const gp_Trsf*>(theT))));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return {};
+}
+
+OCCJFX_API void occ_gp_Elips__Translate(occ_gp_Elips* self, const occ_gp_Vec* theV)
+{
+  try
+  {
+    reinterpret_cast<gp_Elips*>(self)->Translate(*reinterpret_cast<const gp_Vec*>(theV));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+}
+
+OCCJFX_API occ_gp_Elips* occ_gp_Elips__Translated(const occ_gp_Elips* self, const occ_gp_Vec* theV)
+{
+  try
+  {
+    return reinterpret_cast<occ_gp_Elips*>(new gp_Elips(reinterpret_cast<const gp_Elips*>(self)->Translated(*reinterpret_cast<const gp_Vec*>(theV))));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return {};
+}
+
+OCCJFX_API void occ_gp_Elips__Translate_1(occ_gp_Elips* self, const occ_gp_Pnt* theP1, const occ_gp_Pnt* theP2)
+{
+  try
+  {
+    reinterpret_cast<gp_Elips*>(self)->Translate(*reinterpret_cast<const gp_Pnt*>(theP1), *reinterpret_cast<const gp_Pnt*>(theP2));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+}
+
+OCCJFX_API occ_gp_Elips* occ_gp_Elips__Translated_1(const occ_gp_Elips* self, const occ_gp_Pnt* theP1, const occ_gp_Pnt* theP2)
+{
+  try
+  {
+    return reinterpret_cast<occ_gp_Elips*>(new gp_Elips(reinterpret_cast<const gp_Elips*>(self)->Translated(*reinterpret_cast<const gp_Pnt*>(theP1), *reinterpret_cast<const gp_Pnt*>(theP2))));
   }
   catch (...)
   {

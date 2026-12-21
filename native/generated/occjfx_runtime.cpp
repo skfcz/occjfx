@@ -18,6 +18,27 @@
 #include "occjfx_runtime.h"
 
 #include <Standard_Failure.hxx>
+#include <Graphic3d_PresentationAttributes.hxx>
+#include <Prs3d_Drawer.hxx>
+#include <PrsMgr_PresentableObject.hxx>
+#include <SelectMgr_SelectableObject.hxx>
+#include <AIS_InteractiveObject.hxx>
+#include <AIS_Axis.hxx>
+#include <AIS_Shape.hxx>
+#include <TopoDS_Compound.hxx>
+#include <AIS_ColoredShape.hxx>
+#include <AIS_Line.hxx>
+#include <AIS_Plane.hxx>
+#include <AIS_Point.hxx>
+#include <AIS_TextLabel.hxx>
+#include <Prs3d_BasicAspect.hxx>
+#include <Prs3d_ArrowAspect.hxx>
+#include <Prs3d_LineAspect.hxx>
+#include <Prs3d_PointAspect.hxx>
+#include <Prs3d_ShadingAspect.hxx>
+#include <Prs3d_TextAspect.hxx>
+#include <Prs3d_DatumAspect.hxx>
+#include <AIS_Trihedron.hxx>
 #include <BRepBuilderAPI_MakeShape.hxx>
 #include <BRepAlgoAPI_Algo.hxx>
 #include <TopoDS_Vertex.hxx>
@@ -48,7 +69,6 @@
 #include <TopoDS_Wire.hxx>
 #include <BRepPrimAPI_MakeSweep.hxx>
 #include <BRepOffsetAPI_MakePipe.hxx>
-#include <TopoDS_Compound.hxx>
 #include <BRepOffsetAPI_MakeOffsetShape.hxx>
 #include <BRepOffsetAPI_MakeThickSolid.hxx>
 #include <BRepOffsetAPI_ThruSections.hxx>
@@ -68,17 +88,31 @@
 #include <Geom_BoundedCurve.hxx>
 #include <Geom_TrimmedCurve.hxx>
 #include <GC_MakeArcOfCircle.hxx>
+#include <GC_MakeArcOfEllipse.hxx>
 #include <Geom_Conic.hxx>
 #include <Geom_Circle.hxx>
 #include <GC_MakeCircle.hxx>
+#include <Geom_Ellipse.hxx>
+#include <GC_MakeEllipse.hxx>
 #include <Geom_Line.hxx>
 #include <GC_MakeLine.hxx>
 #include <GC_MakeSegment.hxx>
+#include <Geom_AxisPlacement.hxx>
+#include <Geom_Axis1Placement.hxx>
+#include <Geom_Axis2Placement.hxx>
+#include <Geom_Point.hxx>
+#include <Geom_CartesianPoint.hxx>
 #include <Geom_ElementarySurface.hxx>
 #include <Geom_CylindricalSurface.hxx>
 #include <Geom_Plane.hxx>
 #include <Geom_SphericalSurface.hxx>
 #include <IGESControl_Reader.hxx>
+#include <Prs3d_DimensionAspect.hxx>
+#include <PrsDim_Dimension.hxx>
+#include <PrsDim_AngleDimension.hxx>
+#include <PrsDim_DiameterDimension.hxx>
+#include <PrsDim_LengthDimension.hxx>
+#include <PrsDim_RadiusDimension.hxx>
 #include <STEPControl_Reader.hxx>
 
 #include <cstdint>
@@ -175,6 +209,111 @@ OCCJFX_API int32_t occjfx_layout_check(void)
   std::string aNames;
   // a fake, suitably aligned address: static_cast only applies the (constant) base offset
   const uintptr_t anAddr = 0x10000;
+  if (reinterpret_cast<uintptr_t>(static_cast<Standard_Transient*>(reinterpret_cast<Graphic3d_PresentationAttributes*>(anAddr))) != anAddr)
+  {
+    ++aViolations;
+    aNames += " Graphic3d_PresentationAttributes->Standard_Transient";
+  }
+  if (reinterpret_cast<uintptr_t>(static_cast<Graphic3d_PresentationAttributes*>(reinterpret_cast<Prs3d_Drawer*>(anAddr))) != anAddr)
+  {
+    ++aViolations;
+    aNames += " Prs3d_Drawer->Graphic3d_PresentationAttributes";
+  }
+  if (reinterpret_cast<uintptr_t>(static_cast<Standard_Transient*>(reinterpret_cast<PrsMgr_PresentableObject*>(anAddr))) != anAddr)
+  {
+    ++aViolations;
+    aNames += " PrsMgr_PresentableObject->Standard_Transient";
+  }
+  if (reinterpret_cast<uintptr_t>(static_cast<PrsMgr_PresentableObject*>(reinterpret_cast<SelectMgr_SelectableObject*>(anAddr))) != anAddr)
+  {
+    ++aViolations;
+    aNames += " SelectMgr_SelectableObject->PrsMgr_PresentableObject";
+  }
+  if (reinterpret_cast<uintptr_t>(static_cast<SelectMgr_SelectableObject*>(reinterpret_cast<AIS_InteractiveObject*>(anAddr))) != anAddr)
+  {
+    ++aViolations;
+    aNames += " AIS_InteractiveObject->SelectMgr_SelectableObject";
+  }
+  if (reinterpret_cast<uintptr_t>(static_cast<AIS_InteractiveObject*>(reinterpret_cast<AIS_Axis*>(anAddr))) != anAddr)
+  {
+    ++aViolations;
+    aNames += " AIS_Axis->AIS_InteractiveObject";
+  }
+  if (reinterpret_cast<uintptr_t>(static_cast<AIS_InteractiveObject*>(reinterpret_cast<AIS_Shape*>(anAddr))) != anAddr)
+  {
+    ++aViolations;
+    aNames += " AIS_Shape->AIS_InteractiveObject";
+  }
+  if (reinterpret_cast<uintptr_t>(static_cast<TopoDS_Shape*>(reinterpret_cast<TopoDS_Compound*>(anAddr))) != anAddr)
+  {
+    ++aViolations;
+    aNames += " TopoDS_Compound->TopoDS_Shape";
+  }
+  if (reinterpret_cast<uintptr_t>(static_cast<AIS_Shape*>(reinterpret_cast<AIS_ColoredShape*>(anAddr))) != anAddr)
+  {
+    ++aViolations;
+    aNames += " AIS_ColoredShape->AIS_Shape";
+  }
+  if (reinterpret_cast<uintptr_t>(static_cast<AIS_InteractiveObject*>(reinterpret_cast<AIS_Line*>(anAddr))) != anAddr)
+  {
+    ++aViolations;
+    aNames += " AIS_Line->AIS_InteractiveObject";
+  }
+  if (reinterpret_cast<uintptr_t>(static_cast<AIS_InteractiveObject*>(reinterpret_cast<AIS_Plane*>(anAddr))) != anAddr)
+  {
+    ++aViolations;
+    aNames += " AIS_Plane->AIS_InteractiveObject";
+  }
+  if (reinterpret_cast<uintptr_t>(static_cast<AIS_InteractiveObject*>(reinterpret_cast<AIS_Point*>(anAddr))) != anAddr)
+  {
+    ++aViolations;
+    aNames += " AIS_Point->AIS_InteractiveObject";
+  }
+  if (reinterpret_cast<uintptr_t>(static_cast<AIS_InteractiveObject*>(reinterpret_cast<AIS_TextLabel*>(anAddr))) != anAddr)
+  {
+    ++aViolations;
+    aNames += " AIS_TextLabel->AIS_InteractiveObject";
+  }
+  if (reinterpret_cast<uintptr_t>(static_cast<Standard_Transient*>(reinterpret_cast<Prs3d_BasicAspect*>(anAddr))) != anAddr)
+  {
+    ++aViolations;
+    aNames += " Prs3d_BasicAspect->Standard_Transient";
+  }
+  if (reinterpret_cast<uintptr_t>(static_cast<Prs3d_BasicAspect*>(reinterpret_cast<Prs3d_ArrowAspect*>(anAddr))) != anAddr)
+  {
+    ++aViolations;
+    aNames += " Prs3d_ArrowAspect->Prs3d_BasicAspect";
+  }
+  if (reinterpret_cast<uintptr_t>(static_cast<Prs3d_BasicAspect*>(reinterpret_cast<Prs3d_LineAspect*>(anAddr))) != anAddr)
+  {
+    ++aViolations;
+    aNames += " Prs3d_LineAspect->Prs3d_BasicAspect";
+  }
+  if (reinterpret_cast<uintptr_t>(static_cast<Prs3d_BasicAspect*>(reinterpret_cast<Prs3d_PointAspect*>(anAddr))) != anAddr)
+  {
+    ++aViolations;
+    aNames += " Prs3d_PointAspect->Prs3d_BasicAspect";
+  }
+  if (reinterpret_cast<uintptr_t>(static_cast<Prs3d_BasicAspect*>(reinterpret_cast<Prs3d_ShadingAspect*>(anAddr))) != anAddr)
+  {
+    ++aViolations;
+    aNames += " Prs3d_ShadingAspect->Prs3d_BasicAspect";
+  }
+  if (reinterpret_cast<uintptr_t>(static_cast<Prs3d_BasicAspect*>(reinterpret_cast<Prs3d_TextAspect*>(anAddr))) != anAddr)
+  {
+    ++aViolations;
+    aNames += " Prs3d_TextAspect->Prs3d_BasicAspect";
+  }
+  if (reinterpret_cast<uintptr_t>(static_cast<Prs3d_BasicAspect*>(reinterpret_cast<Prs3d_DatumAspect*>(anAddr))) != anAddr)
+  {
+    ++aViolations;
+    aNames += " Prs3d_DatumAspect->Prs3d_BasicAspect";
+  }
+  if (reinterpret_cast<uintptr_t>(static_cast<AIS_InteractiveObject*>(reinterpret_cast<AIS_Trihedron*>(anAddr))) != anAddr)
+  {
+    ++aViolations;
+    aNames += " AIS_Trihedron->AIS_InteractiveObject";
+  }
   if (reinterpret_cast<uintptr_t>(static_cast<BRepBuilderAPI_Command*>(reinterpret_cast<BRepBuilderAPI_MakeShape*>(anAddr))) != anAddr)
   {
     ++aViolations;
@@ -325,11 +464,6 @@ OCCJFX_API int32_t occjfx_layout_check(void)
     ++aViolations;
     aNames += " BRepOffsetAPI_MakePipe->BRepPrimAPI_MakeSweep";
   }
-  if (reinterpret_cast<uintptr_t>(static_cast<TopoDS_Shape*>(reinterpret_cast<TopoDS_Compound*>(anAddr))) != anAddr)
-  {
-    ++aViolations;
-    aNames += " TopoDS_Compound->TopoDS_Shape";
-  }
   if (reinterpret_cast<uintptr_t>(static_cast<BRepBuilderAPI_MakeShape*>(reinterpret_cast<BRepOffsetAPI_MakeOffsetShape*>(anAddr))) != anAddr)
   {
     ++aViolations;
@@ -425,6 +559,11 @@ OCCJFX_API int32_t occjfx_layout_check(void)
     ++aViolations;
     aNames += " GC_MakeArcOfCircle->GC_Root";
   }
+  if (reinterpret_cast<uintptr_t>(static_cast<GC_Root*>(reinterpret_cast<GC_MakeArcOfEllipse*>(anAddr))) != anAddr)
+  {
+    ++aViolations;
+    aNames += " GC_MakeArcOfEllipse->GC_Root";
+  }
   if (reinterpret_cast<uintptr_t>(static_cast<Geom_Curve*>(reinterpret_cast<Geom_Conic*>(anAddr))) != anAddr)
   {
     ++aViolations;
@@ -440,6 +579,16 @@ OCCJFX_API int32_t occjfx_layout_check(void)
     ++aViolations;
     aNames += " GC_MakeCircle->GC_Root";
   }
+  if (reinterpret_cast<uintptr_t>(static_cast<Geom_Conic*>(reinterpret_cast<Geom_Ellipse*>(anAddr))) != anAddr)
+  {
+    ++aViolations;
+    aNames += " Geom_Ellipse->Geom_Conic";
+  }
+  if (reinterpret_cast<uintptr_t>(static_cast<GC_Root*>(reinterpret_cast<GC_MakeEllipse*>(anAddr))) != anAddr)
+  {
+    ++aViolations;
+    aNames += " GC_MakeEllipse->GC_Root";
+  }
   if (reinterpret_cast<uintptr_t>(static_cast<Geom_Curve*>(reinterpret_cast<Geom_Line*>(anAddr))) != anAddr)
   {
     ++aViolations;
@@ -454,6 +603,31 @@ OCCJFX_API int32_t occjfx_layout_check(void)
   {
     ++aViolations;
     aNames += " GC_MakeSegment->GC_Root";
+  }
+  if (reinterpret_cast<uintptr_t>(static_cast<Geom_Geometry*>(reinterpret_cast<Geom_AxisPlacement*>(anAddr))) != anAddr)
+  {
+    ++aViolations;
+    aNames += " Geom_AxisPlacement->Geom_Geometry";
+  }
+  if (reinterpret_cast<uintptr_t>(static_cast<Geom_AxisPlacement*>(reinterpret_cast<Geom_Axis1Placement*>(anAddr))) != anAddr)
+  {
+    ++aViolations;
+    aNames += " Geom_Axis1Placement->Geom_AxisPlacement";
+  }
+  if (reinterpret_cast<uintptr_t>(static_cast<Geom_AxisPlacement*>(reinterpret_cast<Geom_Axis2Placement*>(anAddr))) != anAddr)
+  {
+    ++aViolations;
+    aNames += " Geom_Axis2Placement->Geom_AxisPlacement";
+  }
+  if (reinterpret_cast<uintptr_t>(static_cast<Geom_Geometry*>(reinterpret_cast<Geom_Point*>(anAddr))) != anAddr)
+  {
+    ++aViolations;
+    aNames += " Geom_Point->Geom_Geometry";
+  }
+  if (reinterpret_cast<uintptr_t>(static_cast<Geom_Point*>(reinterpret_cast<Geom_CartesianPoint*>(anAddr))) != anAddr)
+  {
+    ++aViolations;
+    aNames += " Geom_CartesianPoint->Geom_Point";
   }
   if (reinterpret_cast<uintptr_t>(static_cast<Geom_Surface*>(reinterpret_cast<Geom_ElementarySurface*>(anAddr))) != anAddr)
   {
@@ -480,6 +654,36 @@ OCCJFX_API int32_t occjfx_layout_check(void)
     ++aViolations;
     aNames += " IGESControl_Reader->XSControl_Reader";
   }
+  if (reinterpret_cast<uintptr_t>(static_cast<Prs3d_BasicAspect*>(reinterpret_cast<Prs3d_DimensionAspect*>(anAddr))) != anAddr)
+  {
+    ++aViolations;
+    aNames += " Prs3d_DimensionAspect->Prs3d_BasicAspect";
+  }
+  if (reinterpret_cast<uintptr_t>(static_cast<AIS_InteractiveObject*>(reinterpret_cast<PrsDim_Dimension*>(anAddr))) != anAddr)
+  {
+    ++aViolations;
+    aNames += " PrsDim_Dimension->AIS_InteractiveObject";
+  }
+  if (reinterpret_cast<uintptr_t>(static_cast<PrsDim_Dimension*>(reinterpret_cast<PrsDim_AngleDimension*>(anAddr))) != anAddr)
+  {
+    ++aViolations;
+    aNames += " PrsDim_AngleDimension->PrsDim_Dimension";
+  }
+  if (reinterpret_cast<uintptr_t>(static_cast<PrsDim_Dimension*>(reinterpret_cast<PrsDim_DiameterDimension*>(anAddr))) != anAddr)
+  {
+    ++aViolations;
+    aNames += " PrsDim_DiameterDimension->PrsDim_Dimension";
+  }
+  if (reinterpret_cast<uintptr_t>(static_cast<PrsDim_Dimension*>(reinterpret_cast<PrsDim_LengthDimension*>(anAddr))) != anAddr)
+  {
+    ++aViolations;
+    aNames += " PrsDim_LengthDimension->PrsDim_Dimension";
+  }
+  if (reinterpret_cast<uintptr_t>(static_cast<PrsDim_Dimension*>(reinterpret_cast<PrsDim_RadiusDimension*>(anAddr))) != anAddr)
+  {
+    ++aViolations;
+    aNames += " PrsDim_RadiusDimension->PrsDim_Dimension";
+  }
   if (reinterpret_cast<uintptr_t>(static_cast<XSControl_Reader*>(reinterpret_cast<STEPControl_Reader*>(anAddr))) != anAddr)
   {
     ++aViolations;
@@ -494,12 +698,12 @@ OCCJFX_API int32_t occjfx_layout_check(void)
 
 OCCJFX_API int32_t occjfx_class_count(void)
 {
-  return 101;
+  return 137;
 }
 
 OCCJFX_API int32_t occjfx_function_count(void)
 {
-  return 1787;
+  return 2664;
 }
 
 } // extern "C"

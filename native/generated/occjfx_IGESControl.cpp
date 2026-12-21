@@ -22,6 +22,7 @@
 #include <Standard_Failure.hxx>
 #include <Standard_Transient.hxx>
 #include <TCollection_AsciiString.hxx>
+#include <TCollection_ExtendedString.hxx>
 #include <IFSelect_PrintCount.hxx>
 #include <IFSelect_PrintFail.hxx>
 #include <IGESControl_Reader.hxx>

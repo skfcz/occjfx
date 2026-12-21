@@ -7,7 +7,7 @@ public final class TypeRef {
 
     /** Fundamental category of the (de-referenced, canonical) type. */
     public enum Kind {
-        VOID, PRIMITIVE, ENUM, CLASS, HANDLE, CSTRING, ASCII_STRING, UNSUPPORTED
+        VOID, PRIMITIVE, ENUM, CLASS, HANDLE, CSTRING, ASCII_STRING, EXTENDED_STRING, UNSUPPORTED
     }
 
     /** How the type is passed: by value, by (const) reference or by (const) pointer. */

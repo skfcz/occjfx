@@ -22,6 +22,7 @@
 #include <Standard_Failure.hxx>
 #include <Standard_Transient.hxx>
 #include <TCollection_AsciiString.hxx>
+#include <TCollection_ExtendedString.hxx>
 #include <TopAbs_Orientation.hxx>
 #include <TopAbs_ShapeEnum.hxx>
 #include <TopLoc_Location.hxx>
@@ -626,6 +627,38 @@ OCCJFX_API occ_TopoDS_Shape* occ_TopoDS_Shape__EmptyCopied(const occ_TopoDS_Shap
   return {};
 }
 
+// ==== TopoDS_Compound ==========================================================================
+
+OCCJFX_API occ_TopoDS_Compound* occ_TopoDS_Compound__new(void)
+{
+  try
+  {
+    TopoDS_Compound* occjfx_obj = new TopoDS_Compound();
+    return reinterpret_cast<occ_TopoDS_Compound*>(occjfx_obj);
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return nullptr;
+}
+
+OCCJFX_API void occ_TopoDS_Compound__delete(occ_TopoDS_Compound* self)
+{
+  if (self == nullptr)
+  {
+    return;
+  }
+  try
+  {
+    delete reinterpret_cast<TopoDS_Compound*>(self);
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+}
+
 // ==== TopoDS_Vertex ==========================================================================
 
 OCCJFX_API occ_TopoDS_Vertex* occ_TopoDS_Vertex__new(void)
@@ -747,38 +780,6 @@ OCCJFX_API void occ_TopoDS_Wire__delete(occ_TopoDS_Wire* self)
   try
   {
     delete reinterpret_cast<TopoDS_Wire*>(self);
-  }
-  catch (...)
-  {
-    occjfx::handle_exception();
-  }
-}
-
-// ==== TopoDS_Compound ==========================================================================
-
-OCCJFX_API occ_TopoDS_Compound* occ_TopoDS_Compound__new(void)
-{
-  try
-  {
-    TopoDS_Compound* occjfx_obj = new TopoDS_Compound();
-    return reinterpret_cast<occ_TopoDS_Compound*>(occjfx_obj);
-  }
-  catch (...)
-  {
-    occjfx::handle_exception();
-  }
-  return nullptr;
-}
-
-OCCJFX_API void occ_TopoDS_Compound__delete(occ_TopoDS_Compound* self)
-{
-  if (self == nullptr)
-  {
-    return;
-  }
-  try
-  {
-    delete reinterpret_cast<TopoDS_Compound*>(self);
   }
   catch (...)
   {
@@ -998,6 +999,112 @@ OCCJFX_API void occ_TopoDS_CompSolid__delete(occ_TopoDS_CompSolid* self)
   }
 }
 
+// ==== TopoDS ==========================================================================
+
+OCCJFX_API occ_TopoDS_Vertex* occ_TopoDS__Vertex(const occ_TopoDS_Shape* theShape)
+{
+  try
+  {
+    return reinterpret_cast<occ_TopoDS_Vertex*>(new TopoDS_Vertex(TopoDS::Vertex(*reinterpret_cast<const TopoDS_Shape*>(theShape))));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return {};
+}
+
+OCCJFX_API occ_TopoDS_Edge* occ_TopoDS__Edge(const occ_TopoDS_Shape* theShape)
+{
+  try
+  {
+    return reinterpret_cast<occ_TopoDS_Edge*>(new TopoDS_Edge(TopoDS::Edge(*reinterpret_cast<const TopoDS_Shape*>(theShape))));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return {};
+}
+
+OCCJFX_API occ_TopoDS_Wire* occ_TopoDS__Wire(const occ_TopoDS_Shape* theShape)
+{
+  try
+  {
+    return reinterpret_cast<occ_TopoDS_Wire*>(new TopoDS_Wire(TopoDS::Wire(*reinterpret_cast<const TopoDS_Shape*>(theShape))));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return {};
+}
+
+OCCJFX_API occ_TopoDS_Face* occ_TopoDS__Face(const occ_TopoDS_Shape* theShape)
+{
+  try
+  {
+    return reinterpret_cast<occ_TopoDS_Face*>(new TopoDS_Face(TopoDS::Face(*reinterpret_cast<const TopoDS_Shape*>(theShape))));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return {};
+}
+
+OCCJFX_API occ_TopoDS_Shell* occ_TopoDS__Shell(const occ_TopoDS_Shape* theShape)
+{
+  try
+  {
+    return reinterpret_cast<occ_TopoDS_Shell*>(new TopoDS_Shell(TopoDS::Shell(*reinterpret_cast<const TopoDS_Shape*>(theShape))));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return {};
+}
+
+OCCJFX_API occ_TopoDS_Solid* occ_TopoDS__Solid(const occ_TopoDS_Shape* theShape)
+{
+  try
+  {
+    return reinterpret_cast<occ_TopoDS_Solid*>(new TopoDS_Solid(TopoDS::Solid(*reinterpret_cast<const TopoDS_Shape*>(theShape))));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return {};
+}
+
+OCCJFX_API occ_TopoDS_CompSolid* occ_TopoDS__CompSolid(const occ_TopoDS_Shape* theShape)
+{
+  try
+  {
+    return reinterpret_cast<occ_TopoDS_CompSolid*>(new TopoDS_CompSolid(TopoDS::CompSolid(*reinterpret_cast<const TopoDS_Shape*>(theShape))));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return {};
+}
+
+OCCJFX_API occ_TopoDS_Compound* occ_TopoDS__Compound(const occ_TopoDS_Shape* theShape)
+{
+  try
+  {
+    return reinterpret_cast<occ_TopoDS_Compound*>(new TopoDS_Compound(TopoDS::Compound(*reinterpret_cast<const TopoDS_Shape*>(theShape))));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return {};
+}
+
 // ==== TopoDS_Iterator ==========================================================================
 
 OCCJFX_API occ_TopoDS_Iterator* occ_TopoDS_Iterator__new(void)
@@ -1138,112 +1245,6 @@ OCCJFX_API occ_TopoDS_Shape* occ_TopoDS_Iterator__Value(const occ_TopoDS_Iterato
   try
   {
     return reinterpret_cast<occ_TopoDS_Shape*>(new TopoDS_Shape(reinterpret_cast<const TopoDS_Iterator*>(self)->Value()));
-  }
-  catch (...)
-  {
-    occjfx::handle_exception();
-  }
-  return {};
-}
-
-// ==== TopoDS ==========================================================================
-
-OCCJFX_API occ_TopoDS_Vertex* occ_TopoDS__Vertex(const occ_TopoDS_Shape* theShape)
-{
-  try
-  {
-    return reinterpret_cast<occ_TopoDS_Vertex*>(new TopoDS_Vertex(TopoDS::Vertex(*reinterpret_cast<const TopoDS_Shape*>(theShape))));
-  }
-  catch (...)
-  {
-    occjfx::handle_exception();
-  }
-  return {};
-}
-
-OCCJFX_API occ_TopoDS_Edge* occ_TopoDS__Edge(const occ_TopoDS_Shape* theShape)
-{
-  try
-  {
-    return reinterpret_cast<occ_TopoDS_Edge*>(new TopoDS_Edge(TopoDS::Edge(*reinterpret_cast<const TopoDS_Shape*>(theShape))));
-  }
-  catch (...)
-  {
-    occjfx::handle_exception();
-  }
-  return {};
-}
-
-OCCJFX_API occ_TopoDS_Wire* occ_TopoDS__Wire(const occ_TopoDS_Shape* theShape)
-{
-  try
-  {
-    return reinterpret_cast<occ_TopoDS_Wire*>(new TopoDS_Wire(TopoDS::Wire(*reinterpret_cast<const TopoDS_Shape*>(theShape))));
-  }
-  catch (...)
-  {
-    occjfx::handle_exception();
-  }
-  return {};
-}
-
-OCCJFX_API occ_TopoDS_Face* occ_TopoDS__Face(const occ_TopoDS_Shape* theShape)
-{
-  try
-  {
-    return reinterpret_cast<occ_TopoDS_Face*>(new TopoDS_Face(TopoDS::Face(*reinterpret_cast<const TopoDS_Shape*>(theShape))));
-  }
-  catch (...)
-  {
-    occjfx::handle_exception();
-  }
-  return {};
-}
-
-OCCJFX_API occ_TopoDS_Shell* occ_TopoDS__Shell(const occ_TopoDS_Shape* theShape)
-{
-  try
-  {
-    return reinterpret_cast<occ_TopoDS_Shell*>(new TopoDS_Shell(TopoDS::Shell(*reinterpret_cast<const TopoDS_Shape*>(theShape))));
-  }
-  catch (...)
-  {
-    occjfx::handle_exception();
-  }
-  return {};
-}
-
-OCCJFX_API occ_TopoDS_Solid* occ_TopoDS__Solid(const occ_TopoDS_Shape* theShape)
-{
-  try
-  {
-    return reinterpret_cast<occ_TopoDS_Solid*>(new TopoDS_Solid(TopoDS::Solid(*reinterpret_cast<const TopoDS_Shape*>(theShape))));
-  }
-  catch (...)
-  {
-    occjfx::handle_exception();
-  }
-  return {};
-}
-
-OCCJFX_API occ_TopoDS_CompSolid* occ_TopoDS__CompSolid(const occ_TopoDS_Shape* theShape)
-{
-  try
-  {
-    return reinterpret_cast<occ_TopoDS_CompSolid*>(new TopoDS_CompSolid(TopoDS::CompSolid(*reinterpret_cast<const TopoDS_Shape*>(theShape))));
-  }
-  catch (...)
-  {
-    occjfx::handle_exception();
-  }
-  return {};
-}
-
-OCCJFX_API occ_TopoDS_Compound* occ_TopoDS__Compound(const occ_TopoDS_Shape* theShape)
-{
-  try
-  {
-    return reinterpret_cast<occ_TopoDS_Compound*>(new TopoDS_Compound(TopoDS::Compound(*reinterpret_cast<const TopoDS_Shape*>(theShape))));
   }
   catch (...)
   {

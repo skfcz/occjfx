@@ -1112,6 +1112,191 @@ OCCJFX_API occ_Geom_Geometry* occ_Geom_Circle__Copy(const occ_Geom_Circle* self)
 OCCJFX_API const char* occ_Geom_Circle__get_type_name(void);
 
 /* ======================================================================================== */
+/* Geom_Ellipse : Geom_Conic */
+/* ======================================================================================== */
+/**
+ * Constructs an ellipse by conversion of the gp_Elips ellipse E.
+ * C++: Geom_Ellipse(const gp_Elips & E)
+ */
+OCCJFX_API occ_Geom_Ellipse* occ_Geom_Ellipse__new(const occ_gp_Elips* E);
+/**
+ * Constructs an ellipse
+ * defined by its major and minor radii, MajorRadius
+ * and MinorRadius, where A2 locates the ellipse
+ * and defines its orientation in 3D space such that:
+ * - the center of the ellipse is the origin of A2,
+ * - the "X Direction" of A2 defines the major axis
+ * of the ellipse, i.e. the major radius
+ * MajorRadius is measured along this axis,
+ * - the "Y Direction" of A2 defines the minor axis
+ * of the ellipse, i.e. the minor radius
+ * MinorRadius is measured along this axis,
+ * - A2 is the local coordinate system of the ellipse.
+ * Exceptions
+ * Standard_ConstructionError if:
+ * - MajorRadius is less than MinorRadius, or
+ * - MinorRadius is less than 0.
+ * Warning The Geom package does not prevent the
+ * construction of an ellipse where MajorRadius and
+ * MinorRadius are equal.
+ * C++: Geom_Ellipse(const gp_Ax2 & A2, const double MajorRadius, const double MinorRadius)
+ */
+OCCJFX_API occ_Geom_Ellipse* occ_Geom_Ellipse__new_1(const occ_gp_Ax2* A2, double MajorRadius, double MinorRadius);
+/** Releases one reference to a Geom_Ellipse (NULL is ignored). */
+OCCJFX_API void occ_Geom_Ellipse__delete(occ_Geom_Ellipse* self);
+/** Returns a new reference to obj if it is a Geom_Ellipse, NULL otherwise. */
+OCCJFX_API occ_Geom_Ellipse* occ_Geom_Ellipse__downcast(const occ_Standard_Transient* obj);
+/**
+ * Converts the gp_Elips ellipse E into this ellipse.
+ * C++: void SetElips(const gp_Elips & E)
+ */
+OCCJFX_API void occ_Geom_Ellipse__SetElips(occ_Geom_Ellipse* self, const occ_gp_Elips* E);
+/**
+ * Assigns a value to the major radius of this ellipse.
+ * ConstructionError raised if MajorRadius < MinorRadius.
+ * C++: void SetMajorRadius(const double MajorRadius)
+ */
+OCCJFX_API void occ_Geom_Ellipse__SetMajorRadius(occ_Geom_Ellipse* self, double MajorRadius);
+/**
+ * Assigns a value to the minor radius of this ellipse.
+ * ConstructionError raised if MajorRadius < MinorRadius or if MinorRadius < 0.
+ * C++: void SetMinorRadius(const double MinorRadius)
+ */
+OCCJFX_API void occ_Geom_Ellipse__SetMinorRadius(occ_Geom_Ellipse* self, double MinorRadius);
+/**
+ * returns the non transient ellipse from gp with the same
+ * C++: gp_Elips Elips() const
+ */
+OCCJFX_API occ_gp_Elips* occ_Geom_Ellipse__Elips(const occ_Geom_Ellipse* self);
+/**
+ * Computes the parameter on the reversed ellipse for
+ * the point of parameter U on this ellipse.
+ * For an ellipse, the returned value is: 2.*Pi - U.
+ * C++: double ReversedParameter(const double U) const
+ */
+OCCJFX_API double occ_Geom_Ellipse__ReversedParameter(const occ_Geom_Ellipse* self, double U);
+/**
+ * This directrix is the line normal to the XAxis of the ellipse
+ * in the local plane (Z = 0) at a distance d = MajorRadius / e
+ * from the center of the ellipse, where e is the eccentricity of
+ * the ellipse.
+ * This line is parallel to the "YAxis". The intersection point
+ * between directrix1 and the "XAxis" is the "Location" point
+ * of the directrix1. This point is on the positive side of
+ * the "XAxis".
+ * Raised if Eccentricity = 0.0. (The ellipse degenerates
+ * into a circle)
+ * C++: gp_Ax1 Directrix1() const
+ */
+OCCJFX_API occ_gp_Ax1* occ_Geom_Ellipse__Directrix1(const occ_Geom_Ellipse* self);
+/**
+ * This line is obtained by the symmetrical transformation
+ * of "Directrix1" with respect to the "YAxis" of the ellipse.
+ * Raised if Eccentricity = 0.0. (The ellipse degenerates into a
+ * circle).
+ * C++: gp_Ax1 Directrix2() const
+ */
+OCCJFX_API occ_gp_Ax1* occ_Geom_Ellipse__Directrix2(const occ_Geom_Ellipse* self);
+/**
+ * Returns the eccentricity of the ellipse between 0.0 and 1.0
+ * If f is the distance between the center of the ellipse and
+ * the Focus1 then the eccentricity e = f / MajorRadius.
+ * Returns 0 if MajorRadius = 0
+ * C++: double Eccentricity() const
+ */
+OCCJFX_API double occ_Geom_Ellipse__Eccentricity(const occ_Geom_Ellipse* self);
+/**
+ * Computes the focal distance. It is the distance between the
+ * the two focus of the ellipse.
+ * C++: double Focal() const
+ */
+OCCJFX_API double occ_Geom_Ellipse__Focal(const occ_Geom_Ellipse* self);
+/**
+ * Returns the first focus of the ellipse. This focus is on the
+ * positive side of the "XAxis" of the ellipse.
+ * C++: gp_Pnt Focus1() const
+ */
+OCCJFX_API occ_gp_Pnt* occ_Geom_Ellipse__Focus1(const occ_Geom_Ellipse* self);
+/**
+ * Returns the second focus of the ellipse. This focus is on
+ * the negative side of the "XAxis" of the ellipse.
+ * C++: gp_Pnt Focus2() const
+ */
+OCCJFX_API occ_gp_Pnt* occ_Geom_Ellipse__Focus2(const occ_Geom_Ellipse* self);
+/**
+ * Returns the major radius of this ellipse.
+ * C++: double MajorRadius() const
+ */
+OCCJFX_API double occ_Geom_Ellipse__MajorRadius(const occ_Geom_Ellipse* self);
+/**
+ * Returns the minor radius of this ellipse.
+ * C++: double MinorRadius() const
+ */
+OCCJFX_API double occ_Geom_Ellipse__MinorRadius(const occ_Geom_Ellipse* self);
+/**
+ * Returns p = (1 - e * e) * MajorRadius where e is the eccentricity
+ * of the ellipse.
+ * Returns 0 if MajorRadius = 0
+ * C++: double Parameter() const
+ */
+OCCJFX_API double occ_Geom_Ellipse__Parameter(const occ_Geom_Ellipse* self);
+/**
+ * Returns the value of the first parameter of this
+ * ellipse. This is respectively:
+ * - 0.0, which gives the start point of this ellipse, or
+ * The start point and end point of an ellipse are coincident.
+ * C++: double FirstParameter() const
+ */
+OCCJFX_API double occ_Geom_Ellipse__FirstParameter(const occ_Geom_Ellipse* self);
+/**
+ * Returns the value of the last parameter of this
+ * ellipse. This is respectively:
+ * - 2.*Pi, which gives the end point of this ellipse.
+ * The start point and end point of an ellipse are coincident.
+ * C++: double LastParameter() const
+ */
+OCCJFX_API double occ_Geom_Ellipse__LastParameter(const occ_Geom_Ellipse* self);
+/**
+ * return True.
+ * C++: bool IsClosed() const
+ */
+OCCJFX_API bool occ_Geom_Ellipse__IsClosed(const occ_Geom_Ellipse* self);
+/**
+ * return True.
+ * C++: bool IsPeriodic() const
+ */
+OCCJFX_API bool occ_Geom_Ellipse__IsPeriodic(const occ_Geom_Ellipse* self);
+/**
+ * Returns the point of parameter U.
+ * P = C + MajorRadius * Cos (U) * XDir + MinorRadius * Sin (U) * YDir
+ * where C is the center of the ellipse , XDir the direction of
+ * the "XAxis" and "YDir" the "YAxis" of the ellipse.
+ * C++: gp_Pnt EvalD0(const double U) const
+ */
+OCCJFX_API occ_gp_Pnt* occ_Geom_Ellipse__EvalD0(const occ_Geom_Ellipse* self, double U);
+/**
+ * For the point of parameter U of this ellipse, computes
+ * the vector corresponding to the Nth derivative.
+ * Exceptions Standard_RangeError if N is less than 1.
+ * C++: gp_Vec EvalDN(const double U, const int N) const
+ */
+OCCJFX_API occ_gp_Vec* occ_Geom_Ellipse__EvalDN(const occ_Geom_Ellipse* self, double U, int32_t N);
+/**
+ * Applies the transformation T to this ellipse.
+ * C++: void Transform(const gp_Trsf & T)
+ */
+OCCJFX_API void occ_Geom_Ellipse__Transform(occ_Geom_Ellipse* self, const occ_gp_Trsf* T);
+/**
+ * Creates a new object which is a copy of this ellipse.
+ * C++: occ::handle<Geom_Geometry> Copy() const
+ */
+OCCJFX_API occ_Geom_Geometry* occ_Geom_Ellipse__Copy(const occ_Geom_Ellipse* self);
+/**
+ * C++: const char * get_type_name()
+ */
+OCCJFX_API const char* occ_Geom_Ellipse__get_type_name(void);
+
+/* ======================================================================================== */
 /* Geom_Line : Geom_Curve */
 /* ======================================================================================== */
 /**
@@ -1262,6 +1447,348 @@ OCCJFX_API occ_Geom_Geometry* occ_Geom_Line__Copy(const occ_Geom_Line* self);
  * C++: const char * get_type_name()
  */
 OCCJFX_API const char* occ_Geom_Line__get_type_name(void);
+
+/* ======================================================================================== */
+/* Geom_AxisPlacement : Geom_Geometry */
+/* ======================================================================================== */
+/** Releases one reference to a Geom_AxisPlacement (NULL is ignored). */
+OCCJFX_API void occ_Geom_AxisPlacement__delete(occ_Geom_AxisPlacement* self);
+/** Returns a new reference to obj if it is a Geom_AxisPlacement, NULL otherwise. */
+OCCJFX_API occ_Geom_AxisPlacement* occ_Geom_AxisPlacement__downcast(const occ_Standard_Transient* obj);
+/**
+ * Assigns A1 as the "main Axis" of this positioning system. This modifies
+ * - its origin, and
+ * - its "main Direction".
+ * If this positioning system is a
+ * Geom_Axis2Placement, then its "X Direction" and
+ * "Y Direction" are recomputed.
+ * Exceptions
+ * For a Geom_Axis2Placement:
+ * Standard_ConstructionError if A1 and the
+ * previous "X Direction" of the coordinate system are parallel.
+ * C++: void SetAxis(const gp_Ax1 & A1)
+ */
+OCCJFX_API void occ_Geom_AxisPlacement__SetAxis(occ_Geom_AxisPlacement* self, const occ_gp_Ax1* A1);
+/**
+ * Changes the direction of the axis placement.
+ * If <me> is an axis placement two axis the main "Direction"
+ * is modified and the "XDirection" and "YDirection" are
+ * recomputed.
+ * Raises ConstructionError only for an axis placement two axis if V and the
+ * previous "XDirection" are parallel because it is not possible
+ * to calculate the new "XDirection" and the new "YDirection".
+ * C++: void SetDirection(const gp_Dir & V)
+ */
+OCCJFX_API void occ_Geom_AxisPlacement__SetDirection(occ_Geom_AxisPlacement* self, const occ_gp_Dir* V);
+/**
+ * Assigns the point P as the origin of this positioning system.
+ * C++: void SetLocation(const gp_Pnt & P)
+ */
+OCCJFX_API void occ_Geom_AxisPlacement__SetLocation(occ_Geom_AxisPlacement* self, const occ_gp_Pnt* P);
+/**
+ * Computes the angular value, in radians, between the
+ * "main Direction" of this positioning system and that
+ * of positioning system Other. The result is a value between 0 and Pi.
+ * C++: double Angle(const occ::handle<Geom_AxisPlacement> & Other) const
+ */
+OCCJFX_API double occ_Geom_AxisPlacement__Angle(const occ_Geom_AxisPlacement* self, occ_Geom_AxisPlacement* Other);
+/**
+ * Returns the main axis of the axis placement.
+ * For an "Axis2placement" it is the main axis (Location, Direction ).
+ * For an "Axis1Placement" this method returns a copy of <me>.
+ * C++: const gp_Ax1 & Axis() const
+ */
+OCCJFX_API occ_gp_Ax1* occ_Geom_AxisPlacement__Axis(const occ_Geom_AxisPlacement* self);
+/**
+ * Returns the main "Direction" of an axis placement.
+ * C++: gp_Dir Direction() const
+ */
+OCCJFX_API occ_gp_Dir* occ_Geom_AxisPlacement__Direction(const occ_Geom_AxisPlacement* self);
+/**
+ * Returns the Location point (origin) of the axis placement.
+ * C++: gp_Pnt Location() const
+ */
+OCCJFX_API occ_gp_Pnt* occ_Geom_AxisPlacement__Location(const occ_Geom_AxisPlacement* self);
+/**
+ * C++: const char * get_type_name()
+ */
+OCCJFX_API const char* occ_Geom_AxisPlacement__get_type_name(void);
+
+/* ======================================================================================== */
+/* Geom_Axis1Placement : Geom_AxisPlacement */
+/* ======================================================================================== */
+/**
+ * Returns a transient copy of A1.
+ * C++: Geom_Axis1Placement(const gp_Ax1 & A1)
+ */
+OCCJFX_API occ_Geom_Axis1Placement* occ_Geom_Axis1Placement__new(const occ_gp_Ax1* A1);
+/**
+ * P is the origin of the axis placement and V is the direction
+ * of the axis placement.
+ * C++: Geom_Axis1Placement(const gp_Pnt & P, const gp_Dir & V)
+ */
+OCCJFX_API occ_Geom_Axis1Placement* occ_Geom_Axis1Placement__new_1(const occ_gp_Pnt* P, const occ_gp_Dir* V);
+/** Releases one reference to a Geom_Axis1Placement (NULL is ignored). */
+OCCJFX_API void occ_Geom_Axis1Placement__delete(occ_Geom_Axis1Placement* self);
+/** Returns a new reference to obj if it is a Geom_Axis1Placement, NULL otherwise. */
+OCCJFX_API occ_Geom_Axis1Placement* occ_Geom_Axis1Placement__downcast(const occ_Standard_Transient* obj);
+/**
+ * Returns a non transient copy of <me>.
+ * C++: const gp_Ax1 & Ax1() const
+ */
+OCCJFX_API occ_gp_Ax1* occ_Geom_Axis1Placement__Ax1(const occ_Geom_Axis1Placement* self);
+/**
+ * Reverses the direction of the axis placement.
+ * C++: void Reverse()
+ */
+OCCJFX_API void occ_Geom_Axis1Placement__Reverse(occ_Geom_Axis1Placement* self);
+/**
+ * Returns a copy of <me> reversed.
+ * C++: occ::handle<Geom_Axis1Placement> Reversed() const
+ */
+OCCJFX_API occ_Geom_Axis1Placement* occ_Geom_Axis1Placement__Reversed(const occ_Geom_Axis1Placement* self);
+/**
+ * Assigns V to the unit vector of this axis.
+ * C++: void SetDirection(const gp_Dir & V)
+ */
+OCCJFX_API void occ_Geom_Axis1Placement__SetDirection(occ_Geom_Axis1Placement* self, const occ_gp_Dir* V);
+/**
+ * Applies the transformation T to this axis.
+ * C++: void Transform(const gp_Trsf & T)
+ */
+OCCJFX_API void occ_Geom_Axis1Placement__Transform(occ_Geom_Axis1Placement* self, const occ_gp_Trsf* T);
+/**
+ * Creates a new object, which is a copy of this axis.
+ * C++: occ::handle<Geom_Geometry> Copy() const
+ */
+OCCJFX_API occ_Geom_Geometry* occ_Geom_Axis1Placement__Copy(const occ_Geom_Axis1Placement* self);
+/**
+ * C++: const char * get_type_name()
+ */
+OCCJFX_API const char* occ_Geom_Axis1Placement__get_type_name(void);
+
+/* ======================================================================================== */
+/* Geom_Axis2Placement : Geom_AxisPlacement */
+/* ======================================================================================== */
+/**
+ * Returns a transient copy of A2.
+ * C++: Geom_Axis2Placement(const gp_Ax2 & A2)
+ */
+OCCJFX_API occ_Geom_Axis2Placement* occ_Geom_Axis2Placement__new(const occ_gp_Ax2* A2);
+/**
+ * P is the origin of the axis placement, N is the main
+ * direction of the axis placement and Vx is the "XDirection".
+ * If the two directions N and Vx are not orthogonal the
+ * "XDirection" is computed as follow :
+ * XDirection = N ^ (Vx ^ N).
+ * Raised if N and Vx are parallel.
+ * C++: Geom_Axis2Placement(const gp_Pnt & P, const gp_Dir & N, const gp_Dir & Vx)
+ */
+OCCJFX_API occ_Geom_Axis2Placement* occ_Geom_Axis2Placement__new_1(const occ_gp_Pnt* P, const occ_gp_Dir* N, const occ_gp_Dir* Vx);
+/** Releases one reference to a Geom_Axis2Placement (NULL is ignored). */
+OCCJFX_API void occ_Geom_Axis2Placement__delete(occ_Geom_Axis2Placement* self);
+/** Returns a new reference to obj if it is a Geom_Axis2Placement, NULL otherwise. */
+OCCJFX_API occ_Geom_Axis2Placement* occ_Geom_Axis2Placement__downcast(const occ_Standard_Transient* obj);
+/**
+ * Assigns the origin and the three unit vectors of A2 to
+ * this coordinate system.
+ * C++: void SetAx2(const gp_Ax2 & A2)
+ */
+OCCJFX_API void occ_Geom_Axis2Placement__SetAx2(occ_Geom_Axis2Placement* self, const occ_gp_Ax2* A2);
+/**
+ * Changes the main direction of the axis placement.
+ * The "Xdirection" is modified :
+ * New XDirection = V ^ (Previous_Xdirection ^ V).
+ * Raised if V and the previous "XDirection" are parallel
+ * because it is impossible to calculate the new "XDirection"
+ * and the new "YDirection".
+ * C++: void SetDirection(const gp_Dir & V)
+ */
+OCCJFX_API void occ_Geom_Axis2Placement__SetDirection(occ_Geom_Axis2Placement* self, const occ_gp_Dir* V);
+/**
+ * Changes the "XDirection" of the axis placement, Vx is the
+ * new "XDirection". If Vx is not normal to the main direction
+ * then "XDirection" is computed as follow :
+ * XDirection = Direction ^ ( Vx ^ Direction).
+ * The main direction is not modified.
+ * Raised if Vx and "Direction" are parallel.
+ * C++: void SetXDirection(const gp_Dir & Vx)
+ */
+OCCJFX_API void occ_Geom_Axis2Placement__SetXDirection(occ_Geom_Axis2Placement* self, const occ_gp_Dir* Vx);
+/**
+ * Changes the "YDirection" of the axis placement, Vy is the
+ * new "YDirection". If Vy is not normal to the main direction
+ * then "YDirection" is computed as follow :
+ * YDirection = Direction ^ ( Vy ^ Direction).
+ * The main direction is not modified. The "XDirection" is
+ * modified.
+ * Raised if Vy and the main direction are parallel.
+ * C++: void SetYDirection(const gp_Dir & Vy)
+ */
+OCCJFX_API void occ_Geom_Axis2Placement__SetYDirection(occ_Geom_Axis2Placement* self, const occ_gp_Dir* Vy);
+/**
+ * Returns a non transient copy of <me>.
+ * C++: gp_Ax2 Ax2() const
+ */
+OCCJFX_API occ_gp_Ax2* occ_Geom_Axis2Placement__Ax2(const occ_Geom_Axis2Placement* self);
+/**
+ * Returns the "XDirection". This is a unit vector.
+ * C++: const gp_Dir & XDirection() const
+ */
+OCCJFX_API occ_gp_Dir* occ_Geom_Axis2Placement__XDirection(const occ_Geom_Axis2Placement* self);
+/**
+ * Returns the "YDirection". This is a unit vector.
+ * C++: const gp_Dir & YDirection() const
+ */
+OCCJFX_API occ_gp_Dir* occ_Geom_Axis2Placement__YDirection(const occ_Geom_Axis2Placement* self);
+/**
+ * Transforms an axis placement with a Trsf.
+ * The "Location" point, the "XDirection" and the
+ * "YDirection" are transformed with T. The resulting
+ * main "Direction" of <me> is the cross product between
+ * the "XDirection" and the "YDirection" after transformation.
+ * C++: void Transform(const gp_Trsf & T)
+ */
+OCCJFX_API void occ_Geom_Axis2Placement__Transform(occ_Geom_Axis2Placement* self, const occ_gp_Trsf* T);
+/**
+ * Creates a new object which is a copy of this coordinate system.
+ * C++: occ::handle<Geom_Geometry> Copy() const
+ */
+OCCJFX_API occ_Geom_Geometry* occ_Geom_Axis2Placement__Copy(const occ_Geom_Axis2Placement* self);
+/**
+ * C++: const char * get_type_name()
+ */
+OCCJFX_API const char* occ_Geom_Axis2Placement__get_type_name(void);
+
+/* ======================================================================================== */
+/* Geom_Point : Geom_Geometry */
+/* ======================================================================================== */
+/** Releases one reference to a Geom_Point (NULL is ignored). */
+OCCJFX_API void occ_Geom_Point__delete(occ_Geom_Point* self);
+/** Returns a new reference to obj if it is a Geom_Point, NULL otherwise. */
+OCCJFX_API occ_Geom_Point* occ_Geom_Point__downcast(const occ_Standard_Transient* obj);
+/**
+ * returns the Coordinates of <me>.
+ * C++: void Coord(double & X, double & Y, double & Z) const
+ */
+OCCJFX_API void occ_Geom_Point__Coord(const occ_Geom_Point* self, double* X, double* Y, double* Z);
+/**
+ * returns a non transient copy of <me>
+ * C++: gp_Pnt Pnt() const
+ */
+OCCJFX_API occ_gp_Pnt* occ_Geom_Point__Pnt(const occ_Geom_Point* self);
+/**
+ * returns the X coordinate of <me>.
+ * C++: double X() const
+ */
+OCCJFX_API double occ_Geom_Point__X(const occ_Geom_Point* self);
+/**
+ * returns the Y coordinate of <me>.
+ * C++: double Y() const
+ */
+OCCJFX_API double occ_Geom_Point__Y(const occ_Geom_Point* self);
+/**
+ * returns the Z coordinate of <me>.
+ * C++: double Z() const
+ */
+OCCJFX_API double occ_Geom_Point__Z(const occ_Geom_Point* self);
+/**
+ * Computes the distance between <me> and <Other>.
+ * C++: double Distance(const occ::handle<Geom_Point> & Other) const
+ */
+OCCJFX_API double occ_Geom_Point__Distance(const occ_Geom_Point* self, occ_Geom_Point* Other);
+/**
+ * Computes the square distance between <me> and <Other>.
+ * C++: double SquareDistance(const occ::handle<Geom_Point> & Other) const
+ */
+OCCJFX_API double occ_Geom_Point__SquareDistance(const occ_Geom_Point* self, occ_Geom_Point* Other);
+/**
+ * C++: const char * get_type_name()
+ */
+OCCJFX_API const char* occ_Geom_Point__get_type_name(void);
+
+/* ======================================================================================== */
+/* Geom_CartesianPoint : Geom_Point */
+/* ======================================================================================== */
+/**
+ * Returns a transient copy of P.
+ * C++: Geom_CartesianPoint(const gp_Pnt & P)
+ */
+OCCJFX_API occ_Geom_CartesianPoint* occ_Geom_CartesianPoint__new(const occ_gp_Pnt* P);
+/**
+ * Constructs a point defined by its three Cartesian coordinates X, Y and Z.
+ * C++: Geom_CartesianPoint(const double X, const double Y, const double Z)
+ */
+OCCJFX_API occ_Geom_CartesianPoint* occ_Geom_CartesianPoint__new_1(double X, double Y, double Z);
+/** Releases one reference to a Geom_CartesianPoint (NULL is ignored). */
+OCCJFX_API void occ_Geom_CartesianPoint__delete(occ_Geom_CartesianPoint* self);
+/** Returns a new reference to obj if it is a Geom_CartesianPoint, NULL otherwise. */
+OCCJFX_API occ_Geom_CartesianPoint* occ_Geom_CartesianPoint__downcast(const occ_Standard_Transient* obj);
+/**
+ * Assigns the coordinates X, Y and Z to this point.
+ * C++: void SetCoord(const double X, const double Y, const double Z)
+ */
+OCCJFX_API void occ_Geom_CartesianPoint__SetCoord(occ_Geom_CartesianPoint* self, double X, double Y, double Z);
+/**
+ * Set <me> to P.X(), P.Y(), P.Z() coordinates.
+ * C++: void SetPnt(const gp_Pnt & P)
+ */
+OCCJFX_API void occ_Geom_CartesianPoint__SetPnt(occ_Geom_CartesianPoint* self, const occ_gp_Pnt* P);
+/**
+ * Changes the X coordinate of <me>.
+ * C++: void SetX(const double X)
+ */
+OCCJFX_API void occ_Geom_CartesianPoint__SetX(occ_Geom_CartesianPoint* self, double X);
+/**
+ * Changes the Y coordinate of <me>.
+ * C++: void SetY(const double Y)
+ */
+OCCJFX_API void occ_Geom_CartesianPoint__SetY(occ_Geom_CartesianPoint* self, double Y);
+/**
+ * Changes the Z coordinate of <me>.
+ * C++: void SetZ(const double Z)
+ */
+OCCJFX_API void occ_Geom_CartesianPoint__SetZ(occ_Geom_CartesianPoint* self, double Z);
+/**
+ * Returns the coordinates of <me>.
+ * C++: void Coord(double & X, double & Y, double & Z) const
+ */
+OCCJFX_API void occ_Geom_CartesianPoint__Coord(const occ_Geom_CartesianPoint* self, double* X, double* Y, double* Z);
+/**
+ * Returns a non transient cartesian point with
+ * the same coordinates as <me>.
+ * C++: gp_Pnt Pnt() const
+ */
+OCCJFX_API occ_gp_Pnt* occ_Geom_CartesianPoint__Pnt(const occ_Geom_CartesianPoint* self);
+/**
+ * Returns the X coordinate of <me>.
+ * C++: double X() const
+ */
+OCCJFX_API double occ_Geom_CartesianPoint__X(const occ_Geom_CartesianPoint* self);
+/**
+ * Returns the Y coordinate of <me>.
+ * C++: double Y() const
+ */
+OCCJFX_API double occ_Geom_CartesianPoint__Y(const occ_Geom_CartesianPoint* self);
+/**
+ * Returns the Z coordinate of <me>.
+ * C++: double Z() const
+ */
+OCCJFX_API double occ_Geom_CartesianPoint__Z(const occ_Geom_CartesianPoint* self);
+/**
+ * Applies the transformation T to this point.
+ * C++: void Transform(const gp_Trsf & T)
+ */
+OCCJFX_API void occ_Geom_CartesianPoint__Transform(occ_Geom_CartesianPoint* self, const occ_gp_Trsf* T);
+/**
+ * Creates a new object which is a copy of this point.
+ * C++: occ::handle<Geom_Geometry> Copy() const
+ */
+OCCJFX_API occ_Geom_Geometry* occ_Geom_CartesianPoint__Copy(const occ_Geom_CartesianPoint* self);
+/**
+ * C++: const char * get_type_name()
+ */
+OCCJFX_API const char* occ_Geom_CartesianPoint__get_type_name(void);
 
 /* ======================================================================================== */
 /* Geom_ElementarySurface : Geom_Surface */

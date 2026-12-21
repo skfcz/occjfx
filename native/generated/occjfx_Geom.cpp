@@ -22,16 +22,23 @@
 #include <Standard_Failure.hxx>
 #include <Standard_Transient.hxx>
 #include <TCollection_AsciiString.hxx>
+#include <TCollection_ExtendedString.hxx>
 #include <GeomAbs_Shape.hxx>
+#include <Geom_Axis1Placement.hxx>
+#include <Geom_Axis2Placement.hxx>
+#include <Geom_AxisPlacement.hxx>
 #include <Geom_BoundedCurve.hxx>
+#include <Geom_CartesianPoint.hxx>
 #include <Geom_Circle.hxx>
 #include <Geom_Conic.hxx>
 #include <Geom_Curve.hxx>
 #include <Geom_CylindricalSurface.hxx>
 #include <Geom_ElementarySurface.hxx>
+#include <Geom_Ellipse.hxx>
 #include <Geom_Geometry.hxx>
 #include <Geom_Line.hxx>
 #include <Geom_Plane.hxx>
+#include <Geom_Point.hxx>
 #include <Geom_SphericalSurface.hxx>
 #include <Geom_Surface.hxx>
 #include <Geom_TrimmedCurve.hxx>
@@ -40,6 +47,7 @@
 #include <gp_Ax3.hxx>
 #include <gp_Circ.hxx>
 #include <gp_Dir.hxx>
+#include <gp_Elips.hxx>
 #include <gp_Lin.hxx>
 #include <gp_Pln.hxx>
 #include <gp_Pnt.hxx>
@@ -2008,6 +2016,370 @@ OCCJFX_API const char* occ_Geom_Circle__get_type_name(void)
   return {};
 }
 
+// ==== Geom_Ellipse ==========================================================================
+
+OCCJFX_API occ_Geom_Ellipse* occ_Geom_Ellipse__new(const occ_gp_Elips* E)
+{
+  try
+  {
+    Geom_Ellipse* occjfx_obj = new Geom_Ellipse(*reinterpret_cast<const gp_Elips*>(E));
+    occjfx_obj->IncrementRefCounter();
+    return reinterpret_cast<occ_Geom_Ellipse*>(occjfx_obj);
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return nullptr;
+}
+
+OCCJFX_API occ_Geom_Ellipse* occ_Geom_Ellipse__new_1(const occ_gp_Ax2* A2, double MajorRadius, double MinorRadius)
+{
+  try
+  {
+    Geom_Ellipse* occjfx_obj = new Geom_Ellipse(*reinterpret_cast<const gp_Ax2*>(A2), static_cast<double>(MajorRadius), static_cast<double>(MinorRadius));
+    occjfx_obj->IncrementRefCounter();
+    return reinterpret_cast<occ_Geom_Ellipse*>(occjfx_obj);
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return nullptr;
+}
+
+OCCJFX_API void occ_Geom_Ellipse__delete(occ_Geom_Ellipse* self)
+{
+  if (self == nullptr)
+  {
+    return;
+  }
+  try
+  {
+    Geom_Ellipse* occjfx_obj = reinterpret_cast<Geom_Ellipse*>(self);
+    if (occjfx_obj->DecrementRefCounter() == 0)
+    {
+      occjfx_obj->Delete();
+    }
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+}
+
+OCCJFX_API occ_Geom_Ellipse* occ_Geom_Ellipse__downcast(const occ_Standard_Transient* obj)
+{
+  Standard_Transient* occjfx_t = const_cast<Standard_Transient*>(reinterpret_cast<const Standard_Transient*>(obj));
+  Geom_Ellipse* occjfx_p = dynamic_cast<Geom_Ellipse*>(occjfx_t);
+  if (occjfx_p != nullptr)
+  {
+    occjfx_p->IncrementRefCounter();
+  }
+  return reinterpret_cast<occ_Geom_Ellipse*>(occjfx_p);
+}
+
+OCCJFX_API void occ_Geom_Ellipse__SetElips(occ_Geom_Ellipse* self, const occ_gp_Elips* E)
+{
+  try
+  {
+    reinterpret_cast<Geom_Ellipse*>(self)->SetElips(*reinterpret_cast<const gp_Elips*>(E));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+}
+
+OCCJFX_API void occ_Geom_Ellipse__SetMajorRadius(occ_Geom_Ellipse* self, double MajorRadius)
+{
+  try
+  {
+    reinterpret_cast<Geom_Ellipse*>(self)->SetMajorRadius(static_cast<double>(MajorRadius));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+}
+
+OCCJFX_API void occ_Geom_Ellipse__SetMinorRadius(occ_Geom_Ellipse* self, double MinorRadius)
+{
+  try
+  {
+    reinterpret_cast<Geom_Ellipse*>(self)->SetMinorRadius(static_cast<double>(MinorRadius));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+}
+
+OCCJFX_API occ_gp_Elips* occ_Geom_Ellipse__Elips(const occ_Geom_Ellipse* self)
+{
+  try
+  {
+    return reinterpret_cast<occ_gp_Elips*>(new gp_Elips(reinterpret_cast<const Geom_Ellipse*>(self)->Elips()));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return {};
+}
+
+OCCJFX_API double occ_Geom_Ellipse__ReversedParameter(const occ_Geom_Ellipse* self, double U)
+{
+  try
+  {
+    return static_cast<double>(reinterpret_cast<const Geom_Ellipse*>(self)->ReversedParameter(static_cast<double>(U)));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return {};
+}
+
+OCCJFX_API occ_gp_Ax1* occ_Geom_Ellipse__Directrix1(const occ_Geom_Ellipse* self)
+{
+  try
+  {
+    return reinterpret_cast<occ_gp_Ax1*>(new gp_Ax1(reinterpret_cast<const Geom_Ellipse*>(self)->Directrix1()));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return {};
+}
+
+OCCJFX_API occ_gp_Ax1* occ_Geom_Ellipse__Directrix2(const occ_Geom_Ellipse* self)
+{
+  try
+  {
+    return reinterpret_cast<occ_gp_Ax1*>(new gp_Ax1(reinterpret_cast<const Geom_Ellipse*>(self)->Directrix2()));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return {};
+}
+
+OCCJFX_API double occ_Geom_Ellipse__Eccentricity(const occ_Geom_Ellipse* self)
+{
+  try
+  {
+    return static_cast<double>(reinterpret_cast<const Geom_Ellipse*>(self)->Eccentricity());
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return {};
+}
+
+OCCJFX_API double occ_Geom_Ellipse__Focal(const occ_Geom_Ellipse* self)
+{
+  try
+  {
+    return static_cast<double>(reinterpret_cast<const Geom_Ellipse*>(self)->Focal());
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return {};
+}
+
+OCCJFX_API occ_gp_Pnt* occ_Geom_Ellipse__Focus1(const occ_Geom_Ellipse* self)
+{
+  try
+  {
+    return reinterpret_cast<occ_gp_Pnt*>(new gp_Pnt(reinterpret_cast<const Geom_Ellipse*>(self)->Focus1()));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return {};
+}
+
+OCCJFX_API occ_gp_Pnt* occ_Geom_Ellipse__Focus2(const occ_Geom_Ellipse* self)
+{
+  try
+  {
+    return reinterpret_cast<occ_gp_Pnt*>(new gp_Pnt(reinterpret_cast<const Geom_Ellipse*>(self)->Focus2()));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return {};
+}
+
+OCCJFX_API double occ_Geom_Ellipse__MajorRadius(const occ_Geom_Ellipse* self)
+{
+  try
+  {
+    return static_cast<double>(reinterpret_cast<const Geom_Ellipse*>(self)->MajorRadius());
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return {};
+}
+
+OCCJFX_API double occ_Geom_Ellipse__MinorRadius(const occ_Geom_Ellipse* self)
+{
+  try
+  {
+    return static_cast<double>(reinterpret_cast<const Geom_Ellipse*>(self)->MinorRadius());
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return {};
+}
+
+OCCJFX_API double occ_Geom_Ellipse__Parameter(const occ_Geom_Ellipse* self)
+{
+  try
+  {
+    return static_cast<double>(reinterpret_cast<const Geom_Ellipse*>(self)->Parameter());
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return {};
+}
+
+OCCJFX_API double occ_Geom_Ellipse__FirstParameter(const occ_Geom_Ellipse* self)
+{
+  try
+  {
+    return static_cast<double>(reinterpret_cast<const Geom_Ellipse*>(self)->FirstParameter());
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return {};
+}
+
+OCCJFX_API double occ_Geom_Ellipse__LastParameter(const occ_Geom_Ellipse* self)
+{
+  try
+  {
+    return static_cast<double>(reinterpret_cast<const Geom_Ellipse*>(self)->LastParameter());
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return {};
+}
+
+OCCJFX_API bool occ_Geom_Ellipse__IsClosed(const occ_Geom_Ellipse* self)
+{
+  try
+  {
+    return static_cast<bool>(reinterpret_cast<const Geom_Ellipse*>(self)->IsClosed());
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return {};
+}
+
+OCCJFX_API bool occ_Geom_Ellipse__IsPeriodic(const occ_Geom_Ellipse* self)
+{
+  try
+  {
+    return static_cast<bool>(reinterpret_cast<const Geom_Ellipse*>(self)->IsPeriodic());
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return {};
+}
+
+OCCJFX_API occ_gp_Pnt* occ_Geom_Ellipse__EvalD0(const occ_Geom_Ellipse* self, double U)
+{
+  try
+  {
+    return reinterpret_cast<occ_gp_Pnt*>(new gp_Pnt(reinterpret_cast<const Geom_Ellipse*>(self)->EvalD0(static_cast<double>(U))));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return {};
+}
+
+OCCJFX_API occ_gp_Vec* occ_Geom_Ellipse__EvalDN(const occ_Geom_Ellipse* self, double U, int32_t N)
+{
+  try
+  {
+    return reinterpret_cast<occ_gp_Vec*>(new gp_Vec(reinterpret_cast<const Geom_Ellipse*>(self)->EvalDN(static_cast<double>(U), static_cast<int>(N))));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return {};
+}
+
+OCCJFX_API void occ_Geom_Ellipse__Transform(occ_Geom_Ellipse* self, const occ_gp_Trsf* T)
+{
+  try
+  {
+    reinterpret_cast<Geom_Ellipse*>(self)->Transform(*reinterpret_cast<const gp_Trsf*>(T));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+}
+
+OCCJFX_API occ_Geom_Geometry* occ_Geom_Ellipse__Copy(const occ_Geom_Ellipse* self)
+{
+  try
+  {
+    const occ::handle<Geom_Geometry>& occjfx_h = reinterpret_cast<const Geom_Ellipse*>(self)->Copy();
+    Geom_Geometry* occjfx_p = occjfx_h.get();
+    if (occjfx_p != nullptr)
+    {
+      occjfx_p->IncrementRefCounter();
+    }
+    return reinterpret_cast<occ_Geom_Geometry*>(occjfx_p);
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return {};
+}
+
+OCCJFX_API const char* occ_Geom_Ellipse__get_type_name(void)
+{
+  try
+  {
+    return Geom_Ellipse::get_type_name();
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return {};
+}
+
 // ==== Geom_Line ==========================================================================
 
 OCCJFX_API occ_Geom_Line* occ_Geom_Line__new(const occ_gp_Ax1* A1)
@@ -2351,6 +2723,876 @@ OCCJFX_API const char* occ_Geom_Line__get_type_name(void)
   try
   {
     return Geom_Line::get_type_name();
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return {};
+}
+
+// ==== Geom_AxisPlacement ==========================================================================
+
+OCCJFX_API void occ_Geom_AxisPlacement__delete(occ_Geom_AxisPlacement* self)
+{
+  if (self == nullptr)
+  {
+    return;
+  }
+  try
+  {
+    Geom_AxisPlacement* occjfx_obj = reinterpret_cast<Geom_AxisPlacement*>(self);
+    if (occjfx_obj->DecrementRefCounter() == 0)
+    {
+      occjfx_obj->Delete();
+    }
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+}
+
+OCCJFX_API occ_Geom_AxisPlacement* occ_Geom_AxisPlacement__downcast(const occ_Standard_Transient* obj)
+{
+  Standard_Transient* occjfx_t = const_cast<Standard_Transient*>(reinterpret_cast<const Standard_Transient*>(obj));
+  Geom_AxisPlacement* occjfx_p = dynamic_cast<Geom_AxisPlacement*>(occjfx_t);
+  if (occjfx_p != nullptr)
+  {
+    occjfx_p->IncrementRefCounter();
+  }
+  return reinterpret_cast<occ_Geom_AxisPlacement*>(occjfx_p);
+}
+
+OCCJFX_API void occ_Geom_AxisPlacement__SetAxis(occ_Geom_AxisPlacement* self, const occ_gp_Ax1* A1)
+{
+  try
+  {
+    reinterpret_cast<Geom_AxisPlacement*>(self)->SetAxis(*reinterpret_cast<const gp_Ax1*>(A1));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+}
+
+OCCJFX_API void occ_Geom_AxisPlacement__SetDirection(occ_Geom_AxisPlacement* self, const occ_gp_Dir* V)
+{
+  try
+  {
+    reinterpret_cast<Geom_AxisPlacement*>(self)->SetDirection(*reinterpret_cast<const gp_Dir*>(V));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+}
+
+OCCJFX_API void occ_Geom_AxisPlacement__SetLocation(occ_Geom_AxisPlacement* self, const occ_gp_Pnt* P)
+{
+  try
+  {
+    reinterpret_cast<Geom_AxisPlacement*>(self)->SetLocation(*reinterpret_cast<const gp_Pnt*>(P));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+}
+
+OCCJFX_API double occ_Geom_AxisPlacement__Angle(const occ_Geom_AxisPlacement* self, occ_Geom_AxisPlacement* Other)
+{
+  try
+  {
+    return static_cast<double>(reinterpret_cast<const Geom_AxisPlacement*>(self)->Angle(occ::handle<Geom_AxisPlacement>(reinterpret_cast<Geom_AxisPlacement*>(Other))));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return {};
+}
+
+OCCJFX_API occ_gp_Ax1* occ_Geom_AxisPlacement__Axis(const occ_Geom_AxisPlacement* self)
+{
+  try
+  {
+    return reinterpret_cast<occ_gp_Ax1*>(new gp_Ax1(reinterpret_cast<const Geom_AxisPlacement*>(self)->Axis()));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return {};
+}
+
+OCCJFX_API occ_gp_Dir* occ_Geom_AxisPlacement__Direction(const occ_Geom_AxisPlacement* self)
+{
+  try
+  {
+    return reinterpret_cast<occ_gp_Dir*>(new gp_Dir(reinterpret_cast<const Geom_AxisPlacement*>(self)->Direction()));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return {};
+}
+
+OCCJFX_API occ_gp_Pnt* occ_Geom_AxisPlacement__Location(const occ_Geom_AxisPlacement* self)
+{
+  try
+  {
+    return reinterpret_cast<occ_gp_Pnt*>(new gp_Pnt(reinterpret_cast<const Geom_AxisPlacement*>(self)->Location()));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return {};
+}
+
+OCCJFX_API const char* occ_Geom_AxisPlacement__get_type_name(void)
+{
+  try
+  {
+    return Geom_AxisPlacement::get_type_name();
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return {};
+}
+
+// ==== Geom_Axis1Placement ==========================================================================
+
+OCCJFX_API occ_Geom_Axis1Placement* occ_Geom_Axis1Placement__new(const occ_gp_Ax1* A1)
+{
+  try
+  {
+    Geom_Axis1Placement* occjfx_obj = new Geom_Axis1Placement(*reinterpret_cast<const gp_Ax1*>(A1));
+    occjfx_obj->IncrementRefCounter();
+    return reinterpret_cast<occ_Geom_Axis1Placement*>(occjfx_obj);
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return nullptr;
+}
+
+OCCJFX_API occ_Geom_Axis1Placement* occ_Geom_Axis1Placement__new_1(const occ_gp_Pnt* P, const occ_gp_Dir* V)
+{
+  try
+  {
+    Geom_Axis1Placement* occjfx_obj = new Geom_Axis1Placement(*reinterpret_cast<const gp_Pnt*>(P), *reinterpret_cast<const gp_Dir*>(V));
+    occjfx_obj->IncrementRefCounter();
+    return reinterpret_cast<occ_Geom_Axis1Placement*>(occjfx_obj);
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return nullptr;
+}
+
+OCCJFX_API void occ_Geom_Axis1Placement__delete(occ_Geom_Axis1Placement* self)
+{
+  if (self == nullptr)
+  {
+    return;
+  }
+  try
+  {
+    Geom_Axis1Placement* occjfx_obj = reinterpret_cast<Geom_Axis1Placement*>(self);
+    if (occjfx_obj->DecrementRefCounter() == 0)
+    {
+      occjfx_obj->Delete();
+    }
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+}
+
+OCCJFX_API occ_Geom_Axis1Placement* occ_Geom_Axis1Placement__downcast(const occ_Standard_Transient* obj)
+{
+  Standard_Transient* occjfx_t = const_cast<Standard_Transient*>(reinterpret_cast<const Standard_Transient*>(obj));
+  Geom_Axis1Placement* occjfx_p = dynamic_cast<Geom_Axis1Placement*>(occjfx_t);
+  if (occjfx_p != nullptr)
+  {
+    occjfx_p->IncrementRefCounter();
+  }
+  return reinterpret_cast<occ_Geom_Axis1Placement*>(occjfx_p);
+}
+
+OCCJFX_API occ_gp_Ax1* occ_Geom_Axis1Placement__Ax1(const occ_Geom_Axis1Placement* self)
+{
+  try
+  {
+    return reinterpret_cast<occ_gp_Ax1*>(new gp_Ax1(reinterpret_cast<const Geom_Axis1Placement*>(self)->Ax1()));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return {};
+}
+
+OCCJFX_API void occ_Geom_Axis1Placement__Reverse(occ_Geom_Axis1Placement* self)
+{
+  try
+  {
+    reinterpret_cast<Geom_Axis1Placement*>(self)->Reverse();
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+}
+
+OCCJFX_API occ_Geom_Axis1Placement* occ_Geom_Axis1Placement__Reversed(const occ_Geom_Axis1Placement* self)
+{
+  try
+  {
+    const occ::handle<Geom_Axis1Placement>& occjfx_h = reinterpret_cast<const Geom_Axis1Placement*>(self)->Reversed();
+    Geom_Axis1Placement* occjfx_p = occjfx_h.get();
+    if (occjfx_p != nullptr)
+    {
+      occjfx_p->IncrementRefCounter();
+    }
+    return reinterpret_cast<occ_Geom_Axis1Placement*>(occjfx_p);
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return {};
+}
+
+OCCJFX_API void occ_Geom_Axis1Placement__SetDirection(occ_Geom_Axis1Placement* self, const occ_gp_Dir* V)
+{
+  try
+  {
+    reinterpret_cast<Geom_Axis1Placement*>(self)->SetDirection(*reinterpret_cast<const gp_Dir*>(V));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+}
+
+OCCJFX_API void occ_Geom_Axis1Placement__Transform(occ_Geom_Axis1Placement* self, const occ_gp_Trsf* T)
+{
+  try
+  {
+    reinterpret_cast<Geom_Axis1Placement*>(self)->Transform(*reinterpret_cast<const gp_Trsf*>(T));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+}
+
+OCCJFX_API occ_Geom_Geometry* occ_Geom_Axis1Placement__Copy(const occ_Geom_Axis1Placement* self)
+{
+  try
+  {
+    const occ::handle<Geom_Geometry>& occjfx_h = reinterpret_cast<const Geom_Axis1Placement*>(self)->Copy();
+    Geom_Geometry* occjfx_p = occjfx_h.get();
+    if (occjfx_p != nullptr)
+    {
+      occjfx_p->IncrementRefCounter();
+    }
+    return reinterpret_cast<occ_Geom_Geometry*>(occjfx_p);
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return {};
+}
+
+OCCJFX_API const char* occ_Geom_Axis1Placement__get_type_name(void)
+{
+  try
+  {
+    return Geom_Axis1Placement::get_type_name();
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return {};
+}
+
+// ==== Geom_Axis2Placement ==========================================================================
+
+OCCJFX_API occ_Geom_Axis2Placement* occ_Geom_Axis2Placement__new(const occ_gp_Ax2* A2)
+{
+  try
+  {
+    Geom_Axis2Placement* occjfx_obj = new Geom_Axis2Placement(*reinterpret_cast<const gp_Ax2*>(A2));
+    occjfx_obj->IncrementRefCounter();
+    return reinterpret_cast<occ_Geom_Axis2Placement*>(occjfx_obj);
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return nullptr;
+}
+
+OCCJFX_API occ_Geom_Axis2Placement* occ_Geom_Axis2Placement__new_1(const occ_gp_Pnt* P, const occ_gp_Dir* N, const occ_gp_Dir* Vx)
+{
+  try
+  {
+    Geom_Axis2Placement* occjfx_obj = new Geom_Axis2Placement(*reinterpret_cast<const gp_Pnt*>(P), *reinterpret_cast<const gp_Dir*>(N), *reinterpret_cast<const gp_Dir*>(Vx));
+    occjfx_obj->IncrementRefCounter();
+    return reinterpret_cast<occ_Geom_Axis2Placement*>(occjfx_obj);
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return nullptr;
+}
+
+OCCJFX_API void occ_Geom_Axis2Placement__delete(occ_Geom_Axis2Placement* self)
+{
+  if (self == nullptr)
+  {
+    return;
+  }
+  try
+  {
+    Geom_Axis2Placement* occjfx_obj = reinterpret_cast<Geom_Axis2Placement*>(self);
+    if (occjfx_obj->DecrementRefCounter() == 0)
+    {
+      occjfx_obj->Delete();
+    }
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+}
+
+OCCJFX_API occ_Geom_Axis2Placement* occ_Geom_Axis2Placement__downcast(const occ_Standard_Transient* obj)
+{
+  Standard_Transient* occjfx_t = const_cast<Standard_Transient*>(reinterpret_cast<const Standard_Transient*>(obj));
+  Geom_Axis2Placement* occjfx_p = dynamic_cast<Geom_Axis2Placement*>(occjfx_t);
+  if (occjfx_p != nullptr)
+  {
+    occjfx_p->IncrementRefCounter();
+  }
+  return reinterpret_cast<occ_Geom_Axis2Placement*>(occjfx_p);
+}
+
+OCCJFX_API void occ_Geom_Axis2Placement__SetAx2(occ_Geom_Axis2Placement* self, const occ_gp_Ax2* A2)
+{
+  try
+  {
+    reinterpret_cast<Geom_Axis2Placement*>(self)->SetAx2(*reinterpret_cast<const gp_Ax2*>(A2));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+}
+
+OCCJFX_API void occ_Geom_Axis2Placement__SetDirection(occ_Geom_Axis2Placement* self, const occ_gp_Dir* V)
+{
+  try
+  {
+    reinterpret_cast<Geom_Axis2Placement*>(self)->SetDirection(*reinterpret_cast<const gp_Dir*>(V));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+}
+
+OCCJFX_API void occ_Geom_Axis2Placement__SetXDirection(occ_Geom_Axis2Placement* self, const occ_gp_Dir* Vx)
+{
+  try
+  {
+    reinterpret_cast<Geom_Axis2Placement*>(self)->SetXDirection(*reinterpret_cast<const gp_Dir*>(Vx));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+}
+
+OCCJFX_API void occ_Geom_Axis2Placement__SetYDirection(occ_Geom_Axis2Placement* self, const occ_gp_Dir* Vy)
+{
+  try
+  {
+    reinterpret_cast<Geom_Axis2Placement*>(self)->SetYDirection(*reinterpret_cast<const gp_Dir*>(Vy));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+}
+
+OCCJFX_API occ_gp_Ax2* occ_Geom_Axis2Placement__Ax2(const occ_Geom_Axis2Placement* self)
+{
+  try
+  {
+    return reinterpret_cast<occ_gp_Ax2*>(new gp_Ax2(reinterpret_cast<const Geom_Axis2Placement*>(self)->Ax2()));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return {};
+}
+
+OCCJFX_API occ_gp_Dir* occ_Geom_Axis2Placement__XDirection(const occ_Geom_Axis2Placement* self)
+{
+  try
+  {
+    return reinterpret_cast<occ_gp_Dir*>(new gp_Dir(reinterpret_cast<const Geom_Axis2Placement*>(self)->XDirection()));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return {};
+}
+
+OCCJFX_API occ_gp_Dir* occ_Geom_Axis2Placement__YDirection(const occ_Geom_Axis2Placement* self)
+{
+  try
+  {
+    return reinterpret_cast<occ_gp_Dir*>(new gp_Dir(reinterpret_cast<const Geom_Axis2Placement*>(self)->YDirection()));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return {};
+}
+
+OCCJFX_API void occ_Geom_Axis2Placement__Transform(occ_Geom_Axis2Placement* self, const occ_gp_Trsf* T)
+{
+  try
+  {
+    reinterpret_cast<Geom_Axis2Placement*>(self)->Transform(*reinterpret_cast<const gp_Trsf*>(T));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+}
+
+OCCJFX_API occ_Geom_Geometry* occ_Geom_Axis2Placement__Copy(const occ_Geom_Axis2Placement* self)
+{
+  try
+  {
+    const occ::handle<Geom_Geometry>& occjfx_h = reinterpret_cast<const Geom_Axis2Placement*>(self)->Copy();
+    Geom_Geometry* occjfx_p = occjfx_h.get();
+    if (occjfx_p != nullptr)
+    {
+      occjfx_p->IncrementRefCounter();
+    }
+    return reinterpret_cast<occ_Geom_Geometry*>(occjfx_p);
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return {};
+}
+
+OCCJFX_API const char* occ_Geom_Axis2Placement__get_type_name(void)
+{
+  try
+  {
+    return Geom_Axis2Placement::get_type_name();
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return {};
+}
+
+// ==== Geom_Point ==========================================================================
+
+OCCJFX_API void occ_Geom_Point__delete(occ_Geom_Point* self)
+{
+  if (self == nullptr)
+  {
+    return;
+  }
+  try
+  {
+    Geom_Point* occjfx_obj = reinterpret_cast<Geom_Point*>(self);
+    if (occjfx_obj->DecrementRefCounter() == 0)
+    {
+      occjfx_obj->Delete();
+    }
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+}
+
+OCCJFX_API occ_Geom_Point* occ_Geom_Point__downcast(const occ_Standard_Transient* obj)
+{
+  Standard_Transient* occjfx_t = const_cast<Standard_Transient*>(reinterpret_cast<const Standard_Transient*>(obj));
+  Geom_Point* occjfx_p = dynamic_cast<Geom_Point*>(occjfx_t);
+  if (occjfx_p != nullptr)
+  {
+    occjfx_p->IncrementRefCounter();
+  }
+  return reinterpret_cast<occ_Geom_Point*>(occjfx_p);
+}
+
+OCCJFX_API void occ_Geom_Point__Coord(const occ_Geom_Point* self, double* X, double* Y, double* Z)
+{
+  try
+  {
+    double occjfx_t_X = static_cast<double>(*X);
+    double occjfx_t_Y = static_cast<double>(*Y);
+    double occjfx_t_Z = static_cast<double>(*Z);
+    reinterpret_cast<const Geom_Point*>(self)->Coord(occjfx_t_X, occjfx_t_Y, occjfx_t_Z);
+    *X = static_cast<double>(occjfx_t_X);
+    *Y = static_cast<double>(occjfx_t_Y);
+    *Z = static_cast<double>(occjfx_t_Z);
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+}
+
+OCCJFX_API occ_gp_Pnt* occ_Geom_Point__Pnt(const occ_Geom_Point* self)
+{
+  try
+  {
+    return reinterpret_cast<occ_gp_Pnt*>(new gp_Pnt(reinterpret_cast<const Geom_Point*>(self)->Pnt()));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return {};
+}
+
+OCCJFX_API double occ_Geom_Point__X(const occ_Geom_Point* self)
+{
+  try
+  {
+    return static_cast<double>(reinterpret_cast<const Geom_Point*>(self)->X());
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return {};
+}
+
+OCCJFX_API double occ_Geom_Point__Y(const occ_Geom_Point* self)
+{
+  try
+  {
+    return static_cast<double>(reinterpret_cast<const Geom_Point*>(self)->Y());
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return {};
+}
+
+OCCJFX_API double occ_Geom_Point__Z(const occ_Geom_Point* self)
+{
+  try
+  {
+    return static_cast<double>(reinterpret_cast<const Geom_Point*>(self)->Z());
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return {};
+}
+
+OCCJFX_API double occ_Geom_Point__Distance(const occ_Geom_Point* self, occ_Geom_Point* Other)
+{
+  try
+  {
+    return static_cast<double>(reinterpret_cast<const Geom_Point*>(self)->Distance(occ::handle<Geom_Point>(reinterpret_cast<Geom_Point*>(Other))));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return {};
+}
+
+OCCJFX_API double occ_Geom_Point__SquareDistance(const occ_Geom_Point* self, occ_Geom_Point* Other)
+{
+  try
+  {
+    return static_cast<double>(reinterpret_cast<const Geom_Point*>(self)->SquareDistance(occ::handle<Geom_Point>(reinterpret_cast<Geom_Point*>(Other))));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return {};
+}
+
+OCCJFX_API const char* occ_Geom_Point__get_type_name(void)
+{
+  try
+  {
+    return Geom_Point::get_type_name();
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return {};
+}
+
+// ==== Geom_CartesianPoint ==========================================================================
+
+OCCJFX_API occ_Geom_CartesianPoint* occ_Geom_CartesianPoint__new(const occ_gp_Pnt* P)
+{
+  try
+  {
+    Geom_CartesianPoint* occjfx_obj = new Geom_CartesianPoint(*reinterpret_cast<const gp_Pnt*>(P));
+    occjfx_obj->IncrementRefCounter();
+    return reinterpret_cast<occ_Geom_CartesianPoint*>(occjfx_obj);
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return nullptr;
+}
+
+OCCJFX_API occ_Geom_CartesianPoint* occ_Geom_CartesianPoint__new_1(double X, double Y, double Z)
+{
+  try
+  {
+    Geom_CartesianPoint* occjfx_obj = new Geom_CartesianPoint(static_cast<double>(X), static_cast<double>(Y), static_cast<double>(Z));
+    occjfx_obj->IncrementRefCounter();
+    return reinterpret_cast<occ_Geom_CartesianPoint*>(occjfx_obj);
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return nullptr;
+}
+
+OCCJFX_API void occ_Geom_CartesianPoint__delete(occ_Geom_CartesianPoint* self)
+{
+  if (self == nullptr)
+  {
+    return;
+  }
+  try
+  {
+    Geom_CartesianPoint* occjfx_obj = reinterpret_cast<Geom_CartesianPoint*>(self);
+    if (occjfx_obj->DecrementRefCounter() == 0)
+    {
+      occjfx_obj->Delete();
+    }
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+}
+
+OCCJFX_API occ_Geom_CartesianPoint* occ_Geom_CartesianPoint__downcast(const occ_Standard_Transient* obj)
+{
+  Standard_Transient* occjfx_t = const_cast<Standard_Transient*>(reinterpret_cast<const Standard_Transient*>(obj));
+  Geom_CartesianPoint* occjfx_p = dynamic_cast<Geom_CartesianPoint*>(occjfx_t);
+  if (occjfx_p != nullptr)
+  {
+    occjfx_p->IncrementRefCounter();
+  }
+  return reinterpret_cast<occ_Geom_CartesianPoint*>(occjfx_p);
+}
+
+OCCJFX_API void occ_Geom_CartesianPoint__SetCoord(occ_Geom_CartesianPoint* self, double X, double Y, double Z)
+{
+  try
+  {
+    reinterpret_cast<Geom_CartesianPoint*>(self)->SetCoord(static_cast<double>(X), static_cast<double>(Y), static_cast<double>(Z));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+}
+
+OCCJFX_API void occ_Geom_CartesianPoint__SetPnt(occ_Geom_CartesianPoint* self, const occ_gp_Pnt* P)
+{
+  try
+  {
+    reinterpret_cast<Geom_CartesianPoint*>(self)->SetPnt(*reinterpret_cast<const gp_Pnt*>(P));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+}
+
+OCCJFX_API void occ_Geom_CartesianPoint__SetX(occ_Geom_CartesianPoint* self, double X)
+{
+  try
+  {
+    reinterpret_cast<Geom_CartesianPoint*>(self)->SetX(static_cast<double>(X));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+}
+
+OCCJFX_API void occ_Geom_CartesianPoint__SetY(occ_Geom_CartesianPoint* self, double Y)
+{
+  try
+  {
+    reinterpret_cast<Geom_CartesianPoint*>(self)->SetY(static_cast<double>(Y));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+}
+
+OCCJFX_API void occ_Geom_CartesianPoint__SetZ(occ_Geom_CartesianPoint* self, double Z)
+{
+  try
+  {
+    reinterpret_cast<Geom_CartesianPoint*>(self)->SetZ(static_cast<double>(Z));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+}
+
+OCCJFX_API void occ_Geom_CartesianPoint__Coord(const occ_Geom_CartesianPoint* self, double* X, double* Y, double* Z)
+{
+  try
+  {
+    double occjfx_t_X = static_cast<double>(*X);
+    double occjfx_t_Y = static_cast<double>(*Y);
+    double occjfx_t_Z = static_cast<double>(*Z);
+    reinterpret_cast<const Geom_CartesianPoint*>(self)->Coord(occjfx_t_X, occjfx_t_Y, occjfx_t_Z);
+    *X = static_cast<double>(occjfx_t_X);
+    *Y = static_cast<double>(occjfx_t_Y);
+    *Z = static_cast<double>(occjfx_t_Z);
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+}
+
+OCCJFX_API occ_gp_Pnt* occ_Geom_CartesianPoint__Pnt(const occ_Geom_CartesianPoint* self)
+{
+  try
+  {
+    return reinterpret_cast<occ_gp_Pnt*>(new gp_Pnt(reinterpret_cast<const Geom_CartesianPoint*>(self)->Pnt()));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return {};
+}
+
+OCCJFX_API double occ_Geom_CartesianPoint__X(const occ_Geom_CartesianPoint* self)
+{
+  try
+  {
+    return static_cast<double>(reinterpret_cast<const Geom_CartesianPoint*>(self)->X());
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return {};
+}
+
+OCCJFX_API double occ_Geom_CartesianPoint__Y(const occ_Geom_CartesianPoint* self)
+{
+  try
+  {
+    return static_cast<double>(reinterpret_cast<const Geom_CartesianPoint*>(self)->Y());
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return {};
+}
+
+OCCJFX_API double occ_Geom_CartesianPoint__Z(const occ_Geom_CartesianPoint* self)
+{
+  try
+  {
+    return static_cast<double>(reinterpret_cast<const Geom_CartesianPoint*>(self)->Z());
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return {};
+}
+
+OCCJFX_API void occ_Geom_CartesianPoint__Transform(occ_Geom_CartesianPoint* self, const occ_gp_Trsf* T)
+{
+  try
+  {
+    reinterpret_cast<Geom_CartesianPoint*>(self)->Transform(*reinterpret_cast<const gp_Trsf*>(T));
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+}
+
+OCCJFX_API occ_Geom_Geometry* occ_Geom_CartesianPoint__Copy(const occ_Geom_CartesianPoint* self)
+{
+  try
+  {
+    const occ::handle<Geom_Geometry>& occjfx_h = reinterpret_cast<const Geom_CartesianPoint*>(self)->Copy();
+    Geom_Geometry* occjfx_p = occjfx_h.get();
+    if (occjfx_p != nullptr)
+    {
+      occjfx_p->IncrementRefCounter();
+    }
+    return reinterpret_cast<occ_Geom_Geometry*>(occjfx_p);
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return {};
+}
+
+OCCJFX_API const char* occ_Geom_CartesianPoint__get_type_name(void)
+{
+  try
+  {
+    return Geom_CartesianPoint::get_type_name();
   }
   catch (...)
   {

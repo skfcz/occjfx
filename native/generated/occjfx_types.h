@@ -41,9 +41,9 @@
 
 /* ---- opaque handles: one per bound C++ class ------------------------------------------ */
 typedef struct occ_Standard_Transient occ_Standard_Transient; /* Standard_Transient (Standard_Transient, reference counted) */
-typedef struct occ_TopLoc_Location occ_TopLoc_Location; /* TopLoc_Location */
 typedef struct occ_gp occ_gp; /* gp */
 typedef struct occ_gp_XYZ occ_gp_XYZ; /* gp_XYZ */
+typedef struct occ_gp_Pnt occ_gp_Pnt; /* gp_Pnt */
 typedef struct occ_gp_Trsf occ_gp_Trsf; /* gp_Trsf */
 typedef struct occ_gp_XY occ_gp_XY; /* gp_XY */
 typedef struct occ_gp_Pnt2d occ_gp_Pnt2d; /* gp_Pnt2d */
@@ -52,8 +52,37 @@ typedef struct occ_gp_Dir2d occ_gp_Dir2d; /* gp_Dir2d */
 typedef struct occ_gp_Ax2d occ_gp_Ax2d; /* gp_Ax2d */
 typedef struct occ_gp_Vec occ_gp_Vec; /* gp_Vec */
 typedef struct occ_gp_Dir occ_gp_Dir; /* gp_Dir */
-typedef struct occ_gp_Pnt occ_gp_Pnt; /* gp_Pnt */
+typedef struct occ_gp_Ax1 occ_gp_Ax1; /* gp_Ax1 */
+typedef struct occ_gp_Ax2 occ_gp_Ax2; /* gp_Ax2 */
+typedef struct occ_gp_Ax3 occ_gp_Ax3; /* gp_Ax3 */
+typedef struct occ_gp_Lin occ_gp_Lin; /* gp_Lin */
+typedef struct occ_gp_Pln occ_gp_Pln; /* gp_Pln */
+typedef struct occ_Quantity_Color occ_Quantity_Color; /* Quantity_Color */
+typedef struct occ_Graphic3d_MaterialAspect occ_Graphic3d_MaterialAspect; /* Graphic3d_MaterialAspect */
+typedef struct occ_Bnd_Box occ_Bnd_Box; /* Bnd_Box */
+typedef struct occ_Graphic3d_PresentationAttributes occ_Graphic3d_PresentationAttributes; /* Graphic3d_PresentationAttributes (Standard_Transient, reference counted) */
+typedef struct occ_Prs3d_Drawer occ_Prs3d_Drawer; /* Prs3d_Drawer (Standard_Transient, reference counted) */
+typedef struct occ_TopLoc_Location occ_TopLoc_Location; /* TopLoc_Location */
+typedef struct occ_PrsMgr_PresentableObject occ_PrsMgr_PresentableObject; /* PrsMgr_PresentableObject (Standard_Transient, reference counted) */
+typedef struct occ_SelectMgr_SelectableObject occ_SelectMgr_SelectableObject; /* SelectMgr_SelectableObject (Standard_Transient, reference counted) */
+typedef struct occ_AIS_InteractiveObject occ_AIS_InteractiveObject; /* AIS_InteractiveObject (Standard_Transient, reference counted) */
+typedef struct occ_AIS_Axis occ_AIS_Axis; /* AIS_Axis (Standard_Transient, reference counted) */
 typedef struct occ_TopoDS_Shape occ_TopoDS_Shape; /* TopoDS_Shape */
+typedef struct occ_AIS_Shape occ_AIS_Shape; /* AIS_Shape (Standard_Transient, reference counted) */
+typedef struct occ_TopoDS_Compound occ_TopoDS_Compound; /* TopoDS_Compound */
+typedef struct occ_AIS_ColoredShape occ_AIS_ColoredShape; /* AIS_ColoredShape (Standard_Transient, reference counted) */
+typedef struct occ_AIS_Line occ_AIS_Line; /* AIS_Line (Standard_Transient, reference counted) */
+typedef struct occ_AIS_Plane occ_AIS_Plane; /* AIS_Plane (Standard_Transient, reference counted) */
+typedef struct occ_AIS_Point occ_AIS_Point; /* AIS_Point (Standard_Transient, reference counted) */
+typedef struct occ_AIS_TextLabel occ_AIS_TextLabel; /* AIS_TextLabel (Standard_Transient, reference counted) */
+typedef struct occ_Prs3d_BasicAspect occ_Prs3d_BasicAspect; /* Prs3d_BasicAspect (Standard_Transient, reference counted) */
+typedef struct occ_Prs3d_ArrowAspect occ_Prs3d_ArrowAspect; /* Prs3d_ArrowAspect (Standard_Transient, reference counted) */
+typedef struct occ_Prs3d_LineAspect occ_Prs3d_LineAspect; /* Prs3d_LineAspect (Standard_Transient, reference counted) */
+typedef struct occ_Prs3d_PointAspect occ_Prs3d_PointAspect; /* Prs3d_PointAspect (Standard_Transient, reference counted) */
+typedef struct occ_Prs3d_ShadingAspect occ_Prs3d_ShadingAspect; /* Prs3d_ShadingAspect (Standard_Transient, reference counted) */
+typedef struct occ_Prs3d_TextAspect occ_Prs3d_TextAspect; /* Prs3d_TextAspect (Standard_Transient, reference counted) */
+typedef struct occ_Prs3d_DatumAspect occ_Prs3d_DatumAspect; /* Prs3d_DatumAspect (Standard_Transient, reference counted) */
+typedef struct occ_AIS_Trihedron occ_AIS_Trihedron; /* AIS_Trihedron (Standard_Transient, reference counted) */
 typedef struct occ_BRepBuilderAPI_Command occ_BRepBuilderAPI_Command; /* BRepBuilderAPI_Command */
 typedef struct occ_BRepBuilderAPI_MakeShape occ_BRepBuilderAPI_MakeShape; /* BRepBuilderAPI_MakeShape */
 typedef struct occ_BRepAlgoAPI_Algo occ_BRepAlgoAPI_Algo; /* BRepAlgoAPI_Algo */
@@ -71,22 +100,17 @@ typedef struct occ_BRepBuilderAPI_MakeFace occ_BRepBuilderAPI_MakeFace; /* BRepB
 typedef struct occ_TopoDS_Edge occ_TopoDS_Edge; /* TopoDS_Edge */
 typedef struct occ_BRepBuilderAPI_MakePolygon occ_BRepBuilderAPI_MakePolygon; /* BRepBuilderAPI_MakePolygon */
 typedef struct occ_BRepBuilderAPI_MakeVertex occ_BRepBuilderAPI_MakeVertex; /* BRepBuilderAPI_MakeVertex */
-typedef struct occ_Bnd_Box occ_Bnd_Box; /* Bnd_Box */
 typedef struct occ_BRepBuilderAPI_MakeWire occ_BRepBuilderAPI_MakeWire; /* BRepBuilderAPI_MakeWire */
 typedef struct occ_TopoDS_Face occ_TopoDS_Face; /* TopoDS_Face */
 typedef struct occ_BRepBuilderAPI_ModifyShape occ_BRepBuilderAPI_ModifyShape; /* BRepBuilderAPI_ModifyShape */
 typedef struct occ_BRepBuilderAPI_Sewing occ_BRepBuilderAPI_Sewing; /* BRepBuilderAPI_Sewing (Standard_Transient, reference counted) */
 typedef struct occ_BRepBuilderAPI_Transform occ_BRepBuilderAPI_Transform; /* BRepBuilderAPI_Transform */
-typedef struct occ_gp_Ax1 occ_gp_Ax1; /* gp_Ax1 */
-typedef struct occ_gp_Ax2 occ_gp_Ax2; /* gp_Ax2 */
 typedef struct occ_gp_Circ occ_gp_Circ; /* gp_Circ */
-typedef struct occ_gp_Lin occ_gp_Lin; /* gp_Lin */
 typedef struct occ_BRepFilletAPI_LocalOperation occ_BRepFilletAPI_LocalOperation; /* BRepFilletAPI_LocalOperation */
 typedef struct occ_Geom_Geometry occ_Geom_Geometry; /* Geom_Geometry (Standard_Transient, reference counted) */
 typedef struct occ_Geom_Curve occ_Geom_Curve; /* Geom_Curve (Standard_Transient, reference counted) */
+typedef struct occ_gp_Elips occ_gp_Elips; /* gp_Elips */
 typedef struct occ_Geom_Surface occ_Geom_Surface; /* Geom_Surface (Standard_Transient, reference counted) */
-typedef struct occ_gp_Ax3 occ_gp_Ax3; /* gp_Ax3 */
-typedef struct occ_gp_Pln occ_gp_Pln; /* gp_Pln */
 typedef struct occ_BRepFilletAPI_MakeChamfer occ_BRepFilletAPI_MakeChamfer; /* BRepFilletAPI_MakeChamfer */
 typedef struct occ_BRepFilletAPI_MakeFillet occ_BRepFilletAPI_MakeFillet; /* BRepFilletAPI_MakeFillet */
 typedef struct occ_BRepGProp occ_BRepGProp; /* BRepGProp */
@@ -95,7 +119,6 @@ typedef struct occ_BRepMesh_IncrementalMesh occ_BRepMesh_IncrementalMesh; /* BRe
 typedef struct occ_TopoDS_Wire occ_TopoDS_Wire; /* TopoDS_Wire */
 typedef struct occ_BRepPrimAPI_MakeSweep occ_BRepPrimAPI_MakeSweep; /* BRepPrimAPI_MakeSweep */
 typedef struct occ_BRepOffsetAPI_MakePipe occ_BRepOffsetAPI_MakePipe; /* BRepOffsetAPI_MakePipe */
-typedef struct occ_TopoDS_Compound occ_TopoDS_Compound; /* TopoDS_Compound */
 typedef struct occ_BRepOffsetAPI_MakeOffsetShape occ_BRepOffsetAPI_MakeOffsetShape; /* BRepOffsetAPI_MakeOffsetShape */
 typedef struct occ_BRepOffsetAPI_MakeThickSolid occ_BRepOffsetAPI_MakeThickSolid; /* BRepOffsetAPI_MakeThickSolid */
 typedef struct occ_BRepOffsetAPI_ThruSections occ_BRepOffsetAPI_ThruSections; /* BRepOffsetAPI_ThruSections */
@@ -119,63 +142,84 @@ typedef struct occ_GC_Root occ_GC_Root; /* GC_Root */
 typedef struct occ_Geom_BoundedCurve occ_Geom_BoundedCurve; /* Geom_BoundedCurve (Standard_Transient, reference counted) */
 typedef struct occ_Geom_TrimmedCurve occ_Geom_TrimmedCurve; /* Geom_TrimmedCurve (Standard_Transient, reference counted) */
 typedef struct occ_GC_MakeArcOfCircle occ_GC_MakeArcOfCircle; /* GC_MakeArcOfCircle */
+typedef struct occ_GC_MakeArcOfEllipse occ_GC_MakeArcOfEllipse; /* GC_MakeArcOfEllipse */
 typedef struct occ_Geom_Conic occ_Geom_Conic; /* Geom_Conic (Standard_Transient, reference counted) */
 typedef struct occ_Geom_Circle occ_Geom_Circle; /* Geom_Circle (Standard_Transient, reference counted) */
 typedef struct occ_GC_MakeCircle occ_GC_MakeCircle; /* GC_MakeCircle */
+typedef struct occ_Geom_Ellipse occ_Geom_Ellipse; /* Geom_Ellipse (Standard_Transient, reference counted) */
+typedef struct occ_GC_MakeEllipse occ_GC_MakeEllipse; /* GC_MakeEllipse */
 typedef struct occ_Geom_Line occ_Geom_Line; /* Geom_Line (Standard_Transient, reference counted) */
 typedef struct occ_GC_MakeLine occ_GC_MakeLine; /* GC_MakeLine */
 typedef struct occ_GC_MakeSegment occ_GC_MakeSegment; /* GC_MakeSegment */
 typedef struct occ_GProp_GProps occ_GProp_GProps; /* GProp_GProps */
+typedef struct occ_Geom_AxisPlacement occ_Geom_AxisPlacement; /* Geom_AxisPlacement (Standard_Transient, reference counted) */
+typedef struct occ_Geom_Axis1Placement occ_Geom_Axis1Placement; /* Geom_Axis1Placement (Standard_Transient, reference counted) */
+typedef struct occ_Geom_Axis2Placement occ_Geom_Axis2Placement; /* Geom_Axis2Placement (Standard_Transient, reference counted) */
+typedef struct occ_Geom_Point occ_Geom_Point; /* Geom_Point (Standard_Transient, reference counted) */
+typedef struct occ_Geom_CartesianPoint occ_Geom_CartesianPoint; /* Geom_CartesianPoint (Standard_Transient, reference counted) */
 typedef struct occ_Geom_ElementarySurface occ_Geom_ElementarySurface; /* Geom_ElementarySurface (Standard_Transient, reference counted) */
 typedef struct occ_Geom_CylindricalSurface occ_Geom_CylindricalSurface; /* Geom_CylindricalSurface (Standard_Transient, reference counted) */
 typedef struct occ_Geom_Plane occ_Geom_Plane; /* Geom_Plane (Standard_Transient, reference counted) */
 typedef struct occ_Geom_SphericalSurface occ_Geom_SphericalSurface; /* Geom_SphericalSurface (Standard_Transient, reference counted) */
 typedef struct occ_XSControl_Reader occ_XSControl_Reader; /* XSControl_Reader */
 typedef struct occ_IGESControl_Reader occ_IGESControl_Reader; /* IGESControl_Reader */
-typedef struct occ_Quantity_Color occ_Quantity_Color; /* Quantity_Color */
+typedef struct occ_Prs3d_DimensionAspect occ_Prs3d_DimensionAspect; /* Prs3d_DimensionAspect (Standard_Transient, reference counted) */
+typedef struct occ_PrsDim_Dimension occ_PrsDim_Dimension; /* PrsDim_Dimension (Standard_Transient, reference counted) */
+typedef struct occ_TopoDS occ_TopoDS; /* TopoDS */
+typedef struct occ_PrsDim_AngleDimension occ_PrsDim_AngleDimension; /* PrsDim_AngleDimension (Standard_Transient, reference counted) */
+typedef struct occ_PrsDim_DiameterDimension occ_PrsDim_DiameterDimension; /* PrsDim_DiameterDimension (Standard_Transient, reference counted) */
+typedef struct occ_PrsDim_LengthDimension occ_PrsDim_LengthDimension; /* PrsDim_LengthDimension (Standard_Transient, reference counted) */
+typedef struct occ_PrsDim_RadiusDimension occ_PrsDim_RadiusDimension; /* PrsDim_RadiusDimension (Standard_Transient, reference counted) */
 typedef struct occ_STEPControl_Reader occ_STEPControl_Reader; /* STEPControl_Reader */
 typedef struct occ_STEPControl_Writer occ_STEPControl_Writer; /* STEPControl_Writer */
 typedef struct occ_StlAPI_Reader occ_StlAPI_Reader; /* StlAPI_Reader */
 typedef struct occ_StlAPI_Writer occ_StlAPI_Writer; /* StlAPI_Writer */
 typedef struct occ_TopoDS_Iterator occ_TopoDS_Iterator; /* TopoDS_Iterator */
 typedef struct occ_TopExp_Explorer occ_TopExp_Explorer; /* TopExp_Explorer */
-typedef struct occ_TopoDS occ_TopoDS; /* TopoDS */
 typedef struct occ_gp_Quaternion occ_gp_Quaternion; /* gp_Quaternion */
 
 /* ---- enumerations (passed as int32_t) ---------------------------------------------------- */
-typedef int32_t occ_TopAbs_Orientation;
-#define occ_TopAbs_FORWARD ((int32_t)(0))
-#define occ_TopAbs_REVERSED ((int32_t)(1))
-#define occ_TopAbs_INTERNAL ((int32_t)(2))
-#define occ_TopAbs_EXTERNAL ((int32_t)(3))
-typedef int32_t occ_TopAbs_ShapeEnum;
-#define occ_TopAbs_COMPOUND ((int32_t)(0))
-#define occ_TopAbs_COMPSOLID ((int32_t)(1))
-#define occ_TopAbs_SOLID ((int32_t)(2))
-#define occ_TopAbs_SHELL ((int32_t)(3))
-#define occ_TopAbs_FACE ((int32_t)(4))
-#define occ_TopAbs_WIRE ((int32_t)(5))
-#define occ_TopAbs_EDGE ((int32_t)(6))
-#define occ_TopAbs_VERTEX ((int32_t)(7))
-#define occ_TopAbs_SHAPE ((int32_t)(8))
-typedef int32_t occ_GeomAbs_Shape;
-#define occ_GeomAbs_C0 ((int32_t)(0))
-#define occ_GeomAbs_G1 ((int32_t)(1))
-#define occ_GeomAbs_C1 ((int32_t)(2))
-#define occ_GeomAbs_G2 ((int32_t)(3))
-#define occ_GeomAbs_C2 ((int32_t)(4))
-#define occ_GeomAbs_C3 ((int32_t)(5))
-#define occ_GeomAbs_CN ((int32_t)(6))
-typedef int32_t occ_GeomAbs_JoinType;
-#define occ_GeomAbs_Arc ((int32_t)(0))
-#define occ_GeomAbs_Tangent ((int32_t)(1))
-#define occ_GeomAbs_Intersection ((int32_t)(2))
-typedef int32_t occ_IFSelect_ReturnStatus;
-#define occ_IFSelect_RetVoid ((int32_t)(0))
-#define occ_IFSelect_RetDone ((int32_t)(1))
-#define occ_IFSelect_RetError ((int32_t)(2))
-#define occ_IFSelect_RetFail ((int32_t)(3))
-#define occ_IFSelect_RetStop ((int32_t)(4))
+typedef int32_t occ_Aspect_TypeOfDisplayText;
+#define occ_Aspect_TODT_NORMAL ((int32_t)(0))
+#define occ_Aspect_TODT_SUBTITLE ((int32_t)(1))
+#define occ_Aspect_TODT_DEKALE ((int32_t)(2))
+#define occ_Aspect_TODT_BLEND ((int32_t)(3))
+#define occ_Aspect_TODT_DIMENSION ((int32_t)(4))
+#define occ_Aspect_TODT_SHADOW ((int32_t)(5))
+typedef int32_t occ_Aspect_TypeOfLine;
+#define occ_Aspect_TOL_EMPTY ((int32_t)(-1))
+#define occ_Aspect_TOL_SOLID ((int32_t)(0))
+#define occ_Aspect_TOL_DASH ((int32_t)(1))
+#define occ_Aspect_TOL_DOT ((int32_t)(2))
+#define occ_Aspect_TOL_DOTDASH ((int32_t)(3))
+#define occ_Aspect_TOL_USERDEFINED ((int32_t)(4))
+typedef int32_t occ_Font_FontAspect;
+#define occ_Font_FontAspect_UNDEFINED ((int32_t)(-1))
+#define occ_Font_FontAspect_Regular ((int32_t)(0))
+#define occ_Font_FontAspect_Bold ((int32_t)(1))
+#define occ_Font_FontAspect_Italic ((int32_t)(2))
+#define occ_Font_FontAspect_BoldItalic ((int32_t)(3))
+#define occ_Font_FA_Undefined ((int32_t)(-1))
+#define occ_Font_FA_Regular ((int32_t)(0))
+#define occ_Font_FA_Bold ((int32_t)(1))
+#define occ_Font_FA_Italic ((int32_t)(2))
+#define occ_Font_FA_BoldItalic ((int32_t)(3))
+typedef int32_t occ_Aspect_TypeOfMarker;
+#define occ_Aspect_TOM_EMPTY ((int32_t)(-1))
+#define occ_Aspect_TOM_POINT ((int32_t)(0))
+#define occ_Aspect_TOM_PLUS ((int32_t)(1))
+#define occ_Aspect_TOM_STAR ((int32_t)(2))
+#define occ_Aspect_TOM_X ((int32_t)(3))
+#define occ_Aspect_TOM_O ((int32_t)(4))
+#define occ_Aspect_TOM_O_POINT ((int32_t)(5))
+#define occ_Aspect_TOM_O_PLUS ((int32_t)(6))
+#define occ_Aspect_TOM_O_STAR ((int32_t)(7))
+#define occ_Aspect_TOM_O_X ((int32_t)(8))
+#define occ_Aspect_TOM_RING1 ((int32_t)(9))
+#define occ_Aspect_TOM_RING2 ((int32_t)(10))
+#define occ_Aspect_TOM_RING3 ((int32_t)(11))
+#define occ_Aspect_TOM_BALL ((int32_t)(12))
+#define occ_Aspect_TOM_USERDEFINED ((int32_t)(13))
 typedef int32_t occ_Quantity_NameOfColor;
 #define occ_Quantity_NOC_BLACK ((int32_t)(0))
 #define occ_Quantity_NOC_MATRABLUE ((int32_t)(1))
@@ -704,6 +748,140 @@ typedef int32_t occ_Quantity_TypeOfColor;
 #define occ_Quantity_TOC_HLS ((int32_t)(2))
 #define occ_Quantity_TOC_CIELab ((int32_t)(3))
 #define occ_Quantity_TOC_CIELch ((int32_t)(4))
+typedef int32_t occ_Graphic3d_NameOfMaterial;
+#define occ_Graphic3d_NameOfMaterial_Brass ((int32_t)(0))
+#define occ_Graphic3d_NameOfMaterial_Bronze ((int32_t)(1))
+#define occ_Graphic3d_NameOfMaterial_Copper ((int32_t)(2))
+#define occ_Graphic3d_NameOfMaterial_Gold ((int32_t)(3))
+#define occ_Graphic3d_NameOfMaterial_Pewter ((int32_t)(4))
+#define occ_Graphic3d_NameOfMaterial_Plastered ((int32_t)(5))
+#define occ_Graphic3d_NameOfMaterial_Plastified ((int32_t)(6))
+#define occ_Graphic3d_NameOfMaterial_Silver ((int32_t)(7))
+#define occ_Graphic3d_NameOfMaterial_Steel ((int32_t)(8))
+#define occ_Graphic3d_NameOfMaterial_Stone ((int32_t)(9))
+#define occ_Graphic3d_NameOfMaterial_ShinyPlastified ((int32_t)(10))
+#define occ_Graphic3d_NameOfMaterial_Satin ((int32_t)(11))
+#define occ_Graphic3d_NameOfMaterial_Metalized ((int32_t)(12))
+#define occ_Graphic3d_NameOfMaterial_Ionized ((int32_t)(13))
+#define occ_Graphic3d_NameOfMaterial_Chrome ((int32_t)(14))
+#define occ_Graphic3d_NameOfMaterial_Aluminum ((int32_t)(15))
+#define occ_Graphic3d_NameOfMaterial_Obsidian ((int32_t)(16))
+#define occ_Graphic3d_NameOfMaterial_Neon ((int32_t)(17))
+#define occ_Graphic3d_NameOfMaterial_Jade ((int32_t)(18))
+#define occ_Graphic3d_NameOfMaterial_Charcoal ((int32_t)(19))
+#define occ_Graphic3d_NameOfMaterial_Water ((int32_t)(20))
+#define occ_Graphic3d_NameOfMaterial_Glass ((int32_t)(21))
+#define occ_Graphic3d_NameOfMaterial_Diamond ((int32_t)(22))
+#define occ_Graphic3d_NameOfMaterial_Transparent ((int32_t)(23))
+#define occ_Graphic3d_NameOfMaterial_DEFAULT ((int32_t)(24))
+#define occ_Graphic3d_NameOfMaterial_UserDefined ((int32_t)(25))
+#define occ_Graphic3d_NOM_BRASS ((int32_t)(0))
+#define occ_Graphic3d_NOM_BRONZE ((int32_t)(1))
+#define occ_Graphic3d_NOM_COPPER ((int32_t)(2))
+#define occ_Graphic3d_NOM_GOLD ((int32_t)(3))
+#define occ_Graphic3d_NOM_PEWTER ((int32_t)(4))
+#define occ_Graphic3d_NOM_PLASTER ((int32_t)(5))
+#define occ_Graphic3d_NOM_PLASTIC ((int32_t)(6))
+#define occ_Graphic3d_NOM_SILVER ((int32_t)(7))
+#define occ_Graphic3d_NOM_STEEL ((int32_t)(8))
+#define occ_Graphic3d_NOM_STONE ((int32_t)(9))
+#define occ_Graphic3d_NOM_SHINY_PLASTIC ((int32_t)(10))
+#define occ_Graphic3d_NOM_SATIN ((int32_t)(11))
+#define occ_Graphic3d_NOM_METALIZED ((int32_t)(12))
+#define occ_Graphic3d_NOM_NEON_GNC ((int32_t)(13))
+#define occ_Graphic3d_NOM_CHROME ((int32_t)(14))
+#define occ_Graphic3d_NOM_ALUMINIUM ((int32_t)(15))
+#define occ_Graphic3d_NOM_OBSIDIAN ((int32_t)(16))
+#define occ_Graphic3d_NOM_NEON_PHC ((int32_t)(17))
+#define occ_Graphic3d_NOM_JADE ((int32_t)(18))
+#define occ_Graphic3d_NOM_CHARCOAL ((int32_t)(19))
+#define occ_Graphic3d_NOM_WATER ((int32_t)(20))
+#define occ_Graphic3d_NOM_GLASS ((int32_t)(21))
+#define occ_Graphic3d_NOM_DIAMOND ((int32_t)(22))
+#define occ_Graphic3d_NOM_TRANSPARENT ((int32_t)(23))
+#define occ_Graphic3d_NOM_DEFAULT ((int32_t)(24))
+#define occ_Graphic3d_NOM_UserDefined ((int32_t)(25))
+typedef int32_t occ_GeomAbs_Shape;
+#define occ_GeomAbs_C0 ((int32_t)(0))
+#define occ_GeomAbs_G1 ((int32_t)(1))
+#define occ_GeomAbs_C1 ((int32_t)(2))
+#define occ_GeomAbs_G2 ((int32_t)(3))
+#define occ_GeomAbs_C2 ((int32_t)(4))
+#define occ_GeomAbs_C3 ((int32_t)(5))
+#define occ_GeomAbs_CN ((int32_t)(6))
+typedef int32_t occ_Graphic3d_HorizontalTextAlignment;
+#define occ_Graphic3d_HTA_LEFT ((int32_t)(0))
+#define occ_Graphic3d_HTA_CENTER ((int32_t)(1))
+#define occ_Graphic3d_HTA_RIGHT ((int32_t)(2))
+typedef int32_t occ_Graphic3d_VerticalTextAlignment;
+#define occ_Graphic3d_VTA_BOTTOM ((int32_t)(0))
+#define occ_Graphic3d_VTA_CENTER ((int32_t)(1))
+#define occ_Graphic3d_VTA_TOP ((int32_t)(2))
+#define occ_Graphic3d_VTA_TOPFIRSTLINE ((int32_t)(3))
+typedef int32_t occ_TopAbs_Orientation;
+#define occ_TopAbs_FORWARD ((int32_t)(0))
+#define occ_TopAbs_REVERSED ((int32_t)(1))
+#define occ_TopAbs_INTERNAL ((int32_t)(2))
+#define occ_TopAbs_EXTERNAL ((int32_t)(3))
+typedef int32_t occ_TopAbs_ShapeEnum;
+#define occ_TopAbs_COMPOUND ((int32_t)(0))
+#define occ_TopAbs_COMPSOLID ((int32_t)(1))
+#define occ_TopAbs_SOLID ((int32_t)(2))
+#define occ_TopAbs_SHELL ((int32_t)(3))
+#define occ_TopAbs_FACE ((int32_t)(4))
+#define occ_TopAbs_WIRE ((int32_t)(5))
+#define occ_TopAbs_EDGE ((int32_t)(6))
+#define occ_TopAbs_VERTEX ((int32_t)(7))
+#define occ_TopAbs_SHAPE ((int32_t)(8))
+typedef int32_t occ_AIS_DisplayMode;
+#define occ_AIS_WireFrame ((int32_t)(0))
+#define occ_AIS_Shaded ((int32_t)(1))
+typedef int32_t occ_Prs3d_DatumParts;
+#define occ_Prs3d_DatumParts_Origin ((int32_t)(0))
+#define occ_Prs3d_DatumParts_XAxis ((int32_t)(1))
+#define occ_Prs3d_DatumParts_YAxis ((int32_t)(2))
+#define occ_Prs3d_DatumParts_ZAxis ((int32_t)(3))
+#define occ_Prs3d_DatumParts_XArrow ((int32_t)(4))
+#define occ_Prs3d_DatumParts_YArrow ((int32_t)(5))
+#define occ_Prs3d_DatumParts_ZArrow ((int32_t)(6))
+#define occ_Prs3d_DatumParts_XOYAxis ((int32_t)(7))
+#define occ_Prs3d_DatumParts_YOZAxis ((int32_t)(8))
+#define occ_Prs3d_DatumParts_XOZAxis ((int32_t)(9))
+#define occ_Prs3d_DatumParts_None ((int32_t)(10))
+#define occ_Prs3d_DP_Origin ((int32_t)(0))
+#define occ_Prs3d_DP_XAxis ((int32_t)(1))
+#define occ_Prs3d_DP_YAxis ((int32_t)(2))
+#define occ_Prs3d_DP_ZAxis ((int32_t)(3))
+#define occ_Prs3d_DP_XArrow ((int32_t)(4))
+#define occ_Prs3d_DP_YArrow ((int32_t)(5))
+#define occ_Prs3d_DP_ZArrow ((int32_t)(6))
+#define occ_Prs3d_DP_XOYAxis ((int32_t)(7))
+#define occ_Prs3d_DP_YOZAxis ((int32_t)(8))
+#define occ_Prs3d_DP_XOZAxis ((int32_t)(9))
+#define occ_Prs3d_DP_None ((int32_t)(10))
+typedef int32_t occ_GeomAbs_JoinType;
+#define occ_GeomAbs_Arc ((int32_t)(0))
+#define occ_GeomAbs_Tangent ((int32_t)(1))
+#define occ_GeomAbs_Intersection ((int32_t)(2))
+typedef int32_t occ_IFSelect_ReturnStatus;
+#define occ_IFSelect_RetVoid ((int32_t)(0))
+#define occ_IFSelect_RetDone ((int32_t)(1))
+#define occ_IFSelect_RetError ((int32_t)(2))
+#define occ_IFSelect_RetFail ((int32_t)(3))
+#define occ_IFSelect_RetStop ((int32_t)(4))
+typedef int32_t occ_Prs3d_DimensionArrowOrientation;
+#define occ_Prs3d_DAO_Internal ((int32_t)(0))
+#define occ_Prs3d_DAO_External ((int32_t)(1))
+#define occ_Prs3d_DAO_Fit ((int32_t)(2))
+typedef int32_t occ_Prs3d_DimensionTextHorizontalPosition;
+#define occ_Prs3d_DTHP_Left ((int32_t)(0))
+#define occ_Prs3d_DTHP_Right ((int32_t)(1))
+#define occ_Prs3d_DTHP_Center ((int32_t)(2))
+#define occ_Prs3d_DTHP_Fit ((int32_t)(3))
+typedef int32_t occ_Prs3d_DimensionTextVerticalPosition;
+#define occ_Prs3d_DTVP_Above ((int32_t)(0))
+#define occ_Prs3d_DTVP_Below ((int32_t)(1))
+#define occ_Prs3d_DTVP_Center ((int32_t)(2))
 typedef int32_t occ_STEPControl_StepModelType;
 #define occ_STEPControl_AsIs ((int32_t)(0))
 #define occ_STEPControl_ManifoldSolidBrep ((int32_t)(1))
@@ -723,6 +901,129 @@ typedef int32_t occ_gp_TrsfForm;
 #define occ_gp_Scale ((int32_t)(6))
 #define occ_gp_CompoundTrsf ((int32_t)(7))
 #define occ_gp_Other ((int32_t)(8))
+typedef int32_t occ_Graphic3d_TypeOfMaterial;
+#define occ_Graphic3d_MATERIAL_ASPECT ((int32_t)(0))
+#define occ_Graphic3d_MATERIAL_PHYSIC ((int32_t)(1))
+typedef int32_t occ_Graphic3d_TypeOfReflection;
+#define occ_Graphic3d_TOR_AMBIENT ((int32_t)(0))
+#define occ_Graphic3d_TOR_DIFFUSE ((int32_t)(1))
+#define occ_Graphic3d_TOR_SPECULAR ((int32_t)(2))
+#define occ_Graphic3d_TOR_EMISSION ((int32_t)(3))
+typedef int32_t occ_Aspect_TypeOfHighlightMethod;
+#define occ_Aspect_TOHM_COLOR ((int32_t)(0))
+#define occ_Aspect_TOHM_BOUNDBOX ((int32_t)(1))
+typedef int32_t occ_Aspect_TypeOfDeflection;
+#define occ_Aspect_TOD_RELATIVE ((int32_t)(0))
+#define occ_Aspect_TOD_ABSOLUTE ((int32_t)(1))
+typedef int32_t occ_Prs3d_TypeOfHLR;
+#define occ_Prs3d_TOH_NotSet ((int32_t)(0))
+#define occ_Prs3d_TOH_PolyAlgo ((int32_t)(1))
+#define occ_Prs3d_TOH_Algo ((int32_t)(2))
+typedef int32_t occ_Prs3d_VertexDrawMode;
+#define occ_Prs3d_VDM_Isolated ((int32_t)(0))
+#define occ_Prs3d_VDM_All ((int32_t)(1))
+#define occ_Prs3d_VDM_Inherited ((int32_t)(2))
+typedef int32_t occ_Graphic3d_TypeOfShadingModel;
+#define occ_Graphic3d_TypeOfShadingModel_DEFAULT ((int32_t)(-1))
+#define occ_Graphic3d_TypeOfShadingModel_Unlit ((int32_t)(0))
+#define occ_Graphic3d_TypeOfShadingModel_PhongFacet ((int32_t)(1))
+#define occ_Graphic3d_TypeOfShadingModel_Gouraud ((int32_t)(2))
+#define occ_Graphic3d_TypeOfShadingModel_Phong ((int32_t)(3))
+#define occ_Graphic3d_TypeOfShadingModel_Pbr ((int32_t)(4))
+#define occ_Graphic3d_TypeOfShadingModel_PbrFacet ((int32_t)(5))
+#define occ_Graphic3d_TOSM_DEFAULT ((int32_t)(-1))
+#define occ_Graphic3d_TOSM_UNLIT ((int32_t)(0))
+#define occ_Graphic3d_TOSM_FACET ((int32_t)(1))
+#define occ_Graphic3d_TOSM_VERTEX ((int32_t)(2))
+#define occ_Graphic3d_TOSM_FRAGMENT ((int32_t)(3))
+#define occ_Graphic3d_TOSM_PBR ((int32_t)(4))
+#define occ_Graphic3d_TOSM_PBR_FACET ((int32_t)(5))
+#define occ_Graphic3d_TOSM_NONE ((int32_t)(0))
+#define occ_V3d_COLOR ((int32_t)(0))
+#define occ_V3d_FLAT ((int32_t)(1))
+#define occ_V3d_GOURAUD ((int32_t)(2))
+#define occ_V3d_PHONG ((int32_t)(3))
+typedef int32_t occ_PrsMgr_TypeOfPresentation3d;
+#define occ_PrsMgr_TOP_AllView ((int32_t)(0))
+#define occ_PrsMgr_TOP_ProjectorDependent ((int32_t)(1))
+typedef int32_t occ_PrsMgr_DisplayStatus;
+#define occ_PrsMgr_DisplayStatus_Displayed ((int32_t)(0))
+#define occ_PrsMgr_DisplayStatus_Erased ((int32_t)(1))
+#define occ_PrsMgr_DisplayStatus_None ((int32_t)(2))
+#define occ_AIS_DS_Displayed ((int32_t)(0))
+#define occ_AIS_DS_Erased ((int32_t)(1))
+#define occ_AIS_DS_None ((int32_t)(2))
+typedef int32_t occ_Aspect_TypeOfFacingModel;
+#define occ_Aspect_TOFM_BOTH_SIDE ((int32_t)(0))
+#define occ_Aspect_TOFM_BACK_SIDE ((int32_t)(1))
+#define occ_Aspect_TOFM_FRONT_SIDE ((int32_t)(2))
+typedef int32_t occ_AIS_KindOfInteractive;
+#define occ_AIS_KindOfInteractive_None ((int32_t)(0))
+#define occ_AIS_KindOfInteractive_Datum ((int32_t)(1))
+#define occ_AIS_KindOfInteractive_Shape ((int32_t)(2))
+#define occ_AIS_KindOfInteractive_Object ((int32_t)(3))
+#define occ_AIS_KindOfInteractive_Relation ((int32_t)(4))
+#define occ_AIS_KindOfInteractive_Dimension ((int32_t)(5))
+#define occ_AIS_KindOfInteractive_LightSource ((int32_t)(6))
+#define occ_AIS_KOI_None ((int32_t)(0))
+#define occ_AIS_KOI_Datum ((int32_t)(1))
+#define occ_AIS_KOI_Shape ((int32_t)(2))
+#define occ_AIS_KOI_Object ((int32_t)(3))
+#define occ_AIS_KOI_Relation ((int32_t)(4))
+#define occ_AIS_KOI_Dimension ((int32_t)(5))
+typedef int32_t occ_AIS_TypeOfAxis;
+#define occ_AIS_TOAX_Unknown ((int32_t)(0))
+#define occ_AIS_TOAX_XAxis ((int32_t)(1))
+#define occ_AIS_TOAX_YAxis ((int32_t)(2))
+#define occ_AIS_TOAX_ZAxis ((int32_t)(3))
+typedef int32_t occ_AIS_TypeOfPlane;
+#define occ_AIS_TOPL_Unknown ((int32_t)(0))
+#define occ_AIS_TOPL_XYPlane ((int32_t)(1))
+#define occ_AIS_TOPL_XZPlane ((int32_t)(2))
+#define occ_AIS_TOPL_YZPlane ((int32_t)(3))
+typedef int32_t occ_Select3D_TypeOfSensitivity;
+#define occ_Select3D_TOS_INTERIOR ((int32_t)(0))
+#define occ_Select3D_TOS_BOUNDARY ((int32_t)(1))
+typedef int32_t occ_Graphic3d_TextPath;
+#define occ_Graphic3d_TP_UP ((int32_t)(0))
+#define occ_Graphic3d_TP_DOWN ((int32_t)(1))
+#define occ_Graphic3d_TP_LEFT ((int32_t)(2))
+#define occ_Graphic3d_TP_RIGHT ((int32_t)(3))
+typedef int32_t occ_Prs3d_DatumAxes;
+#define occ_Prs3d_DatumAxes_XAxis ((int32_t)(1))
+#define occ_Prs3d_DatumAxes_YAxis ((int32_t)(2))
+#define occ_Prs3d_DatumAxes_ZAxis ((int32_t)(4))
+#define occ_Prs3d_DatumAxes_XYAxes ((int32_t)(3))
+#define occ_Prs3d_DatumAxes_YZAxes ((int32_t)(6))
+#define occ_Prs3d_DatumAxes_XZAxes ((int32_t)(5))
+#define occ_Prs3d_DatumAxes_XYZAxes ((int32_t)(7))
+#define occ_Prs3d_DA_XAxis ((int32_t)(1))
+#define occ_Prs3d_DA_YAxis ((int32_t)(2))
+#define occ_Prs3d_DA_ZAxis ((int32_t)(4))
+#define occ_Prs3d_DA_XYAxis ((int32_t)(3))
+#define occ_Prs3d_DA_YZAxis ((int32_t)(6))
+#define occ_Prs3d_DA_XZAxis ((int32_t)(5))
+#define occ_Prs3d_DA_XYZAxis ((int32_t)(7))
+typedef int32_t occ_Prs3d_DatumAttribute;
+#define occ_Prs3d_DatumAttribute_XAxisLength ((int32_t)(0))
+#define occ_Prs3d_DatumAttribute_YAxisLength ((int32_t)(1))
+#define occ_Prs3d_DatumAttribute_ZAxisLength ((int32_t)(2))
+#define occ_Prs3d_DatumAttribute_ShadingTubeRadiusPercent ((int32_t)(3))
+#define occ_Prs3d_DatumAttribute_ShadingConeRadiusPercent ((int32_t)(4))
+#define occ_Prs3d_DatumAttribute_ShadingConeLengthPercent ((int32_t)(5))
+#define occ_Prs3d_DatumAttribute_ShadingOriginRadiusPercent ((int32_t)(6))
+#define occ_Prs3d_DatumAttribute_ShadingNumberOfFacettes ((int32_t)(7))
+#define occ_Prs3d_DA_XAxisLength ((int32_t)(0))
+#define occ_Prs3d_DA_YAxisLength ((int32_t)(1))
+#define occ_Prs3d_DA_ZAxisLength ((int32_t)(2))
+#define occ_Prs3d_DP_ShadingTubeRadiusPercent ((int32_t)(3))
+#define occ_Prs3d_DP_ShadingConeRadiusPercent ((int32_t)(4))
+#define occ_Prs3d_DP_ShadingConeLengthPercent ((int32_t)(5))
+#define occ_Prs3d_DP_ShadingOriginRadiusPercent ((int32_t)(6))
+#define occ_Prs3d_DP_ShadingNumberOfFacettes ((int32_t)(7))
+typedef int32_t occ_Prs3d_DatumMode;
+#define occ_Prs3d_DM_WireFrame ((int32_t)(0))
+#define occ_Prs3d_DM_Shaded ((int32_t)(1))
 typedef int32_t occ_BOPAlgo_GlueEnum;
 #define occ_BOPAlgo_GlueOff ((int32_t)(0))
 #define occ_BOPAlgo_GlueShift ((int32_t)(1))
@@ -827,6 +1128,33 @@ typedef int32_t occ_IFSelect_PrintCount;
 typedef int32_t occ_IFSelect_PrintFail;
 #define occ_IFSelect_FailOnly ((int32_t)(0))
 #define occ_IFSelect_FailAndWarn ((int32_t)(1))
+typedef int32_t occ_PrsDim_KindOfDimension;
+#define occ_PrsDim_KOD_NONE ((int32_t)(0))
+#define occ_PrsDim_KOD_LENGTH ((int32_t)(1))
+#define occ_PrsDim_KOD_PLANEANGLE ((int32_t)(2))
+#define occ_PrsDim_KOD_SOLIDANGLE ((int32_t)(3))
+#define occ_PrsDim_KOD_AREA ((int32_t)(4))
+#define occ_PrsDim_KOD_VOLUME ((int32_t)(5))
+#define occ_PrsDim_KOD_MASS ((int32_t)(6))
+#define occ_PrsDim_KOD_TIME ((int32_t)(7))
+#define occ_PrsDim_KOD_RADIUS ((int32_t)(8))
+#define occ_PrsDim_KOD_DIAMETER ((int32_t)(9))
+#define occ_PrsDim_KOD_CHAMF2D ((int32_t)(10))
+#define occ_PrsDim_KOD_CHAMF3D ((int32_t)(11))
+#define occ_PrsDim_KOD_OFFSET ((int32_t)(12))
+#define occ_PrsDim_KOD_ELLIPSERADIUS ((int32_t)(13))
+typedef int32_t occ_PrsDim_DisplaySpecialSymbol;
+#define occ_PrsDim_DisplaySpecialSymbol_No ((int32_t)(0))
+#define occ_PrsDim_DisplaySpecialSymbol_Before ((int32_t)(1))
+#define occ_PrsDim_DisplaySpecialSymbol_After ((int32_t)(2))
+typedef int32_t occ_PrsDim_TypeOfAngle;
+#define occ_PrsDim_TypeOfAngle_Interior ((int32_t)(0))
+#define occ_PrsDim_TypeOfAngle_Exterior ((int32_t)(1))
+typedef int32_t occ_PrsDim_TypeOfAngleArrowVisibility;
+#define occ_PrsDim_TypeOfAngleArrowVisibility_Both ((int32_t)(0))
+#define occ_PrsDim_TypeOfAngleArrowVisibility_First ((int32_t)(1))
+#define occ_PrsDim_TypeOfAngleArrowVisibility_Second ((int32_t)(2))
+#define occ_PrsDim_TypeOfAngleArrowVisibility_None ((int32_t)(3))
 typedef int32_t occ_gp_EulerSequence;
 #define occ_gp_EulerAngles ((int32_t)(0))
 #define occ_gp_YawPitchRoll ((int32_t)(1))

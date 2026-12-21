@@ -25,7 +25,9 @@ public final class BoundType {
         /** const char* */
         CSTRING,
         /** TCollection_AsciiString, passed as const char* (returned as malloc'd char*) */
-        ASCII_STRING
+        ASCII_STRING,
+        /** TCollection_ExtendedString (UTF-16), passed as UTF-8 const char* (returned as malloc'd char*) */
+        EXTENDED_STRING
     }
 
     /** Ownership of a returned object. */

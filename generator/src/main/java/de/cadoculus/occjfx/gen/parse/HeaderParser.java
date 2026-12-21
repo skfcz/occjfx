@@ -357,6 +357,9 @@ public final class HeaderParser {
             if (declName.equals("TCollection_AsciiString")) {
                 return new TypeRef(TypeRef.Kind.ASCII_STRING, TypeRef.Indirection.VALUE, declName, spelling, null);
             }
+            if (declName.equals("TCollection_ExtendedString")) {
+                return new TypeRef(TypeRef.Kind.EXTENDED_STRING, TypeRef.Indirection.VALUE, declName, spelling, null);
+            }
             return new TypeRef(TypeRef.Kind.CLASS, TypeRef.Indirection.VALUE, declName, spelling, null);
         }
         return TypeRef.unsupported(spelling, "unsupported type kind " + ck);

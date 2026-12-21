@@ -1,5 +1,6 @@
 package de.cadoculus.occjfx.fx;
 
+import de.cadoculus.occjfx.occt.ais.AIS_InteractiveObject;
 import de.cadoculus.occjfx.occt.topods.TopoDS_Shape;
 import de.cadoculus.occjfx.runtime.Native;
 
@@ -29,6 +30,12 @@ public final class OcctViewer implements AutoCloseable {
     /** Display modes. */
     public enum DisplayMode { WIREFRAME, SHADED }
 
+    /** Horizontal placement of a text label relative to its point: text starts / is centred / ends there. */
+    public enum HAlign { LEFT, CENTER, RIGHT }
+
+    /** Vertical placement of a text label relative to its point: text bottom / middle / top there. */
+    public enum VAlign { BOTTOM, CENTER, TOP }
+
     /** Standard view directions. */
     public enum ViewOrientation { ISO, FRONT, BACK, TOP, BOTTOM, LEFT, RIGHT }
 
@@ -49,6 +56,14 @@ public final class OcctViewer implements AutoCloseable {
         static final MethodHandle resize = h("occjfx_viewer_resize", FunctionDescriptor.of(JAVA_BOOLEAN, ADDRESS, JAVA_INT, JAVA_INT));
         static final MethodHandle display = h("occjfx_viewer_display", FunctionDescriptor.of(JAVA_INT, ADDRESS, ADDRESS,
                 JAVA_DOUBLE, JAVA_DOUBLE, JAVA_DOUBLE, JAVA_DOUBLE, JAVA_INT));
+        static final MethodHandle displayText = h("occjfx_viewer_display_text", FunctionDescriptor.of(JAVA_INT,
+                ADDRESS, JAVA_DOUBLE, JAVA_DOUBLE, JAVA_DOUBLE, ADDRESS, JAVA_DOUBLE, JAVA_DOUBLE, JAVA_DOUBLE,
+                JAVA_DOUBLE, JAVA_INT, JAVA_INT));
+        static final MethodHandle displayObject = h("occjfx_viewer_display_object", FunctionDescriptor.of(JAVA_INT,
+                ADDRESS, ADDRESS, JAVA_INT, JAVA_BOOLEAN));
+        static final MethodHandle attach = h("occjfx_viewer_attach", FunctionDescriptor.ofVoid(ADDRESS, ADDRESS));
+        static final MethodHandle redisplay = h("occjfx_viewer_redisplay", FunctionDescriptor.of(JAVA_BOOLEAN, ADDRESS, JAVA_INT));
+        static final MethodHandle object = h("occjfx_viewer_object", FunctionDescriptor.of(ADDRESS, ADDRESS, JAVA_INT));
         static final MethodHandle remove = h("occjfx_viewer_remove", FunctionDescriptor.of(JAVA_BOOLEAN, ADDRESS, JAVA_INT));
         static final MethodHandle setColor = h("occjfx_viewer_set_color", FunctionDescriptor.of(JAVA_BOOLEAN, ADDRESS,
                 JAVA_INT, JAVA_DOUBLE, JAVA_DOUBLE, JAVA_DOUBLE));
@@ -190,6 +205,92 @@ public final class OcctViewer implements AutoCloseable {
                     mode.ordinal());
             Native.check();
             return id;
+        } catch (Throwable t) {
+            throw Native.rethrow(t);
+        }
+    }
+
+    /**
+     * Displays a text label at a 3D point. The text always faces the camera (billboard) and keeps
+     * its height in pixels when zooming; it is never picked or highlighted. Remove it with
+     * {@link #remove(int)}.
+     *
+     * @param height text height in pixels
+     * @return the object id
+     */
+    public int displayText(double x, double y, double z, String text, double r, double g, double b, double height,
+                           HAlign hAlign, VAlign vAlign) {
+        try (Arena arena = Arena.ofConfined()) {
+            int id = (int) Fn.displayText.invokeExact(self(), x, y, z, Native.cstring(arena, text), r, g, b, height,
+                    hAlign.ordinal(), vAlign.ordinal());
+            Native.check();
+            return id;
+        } catch (Throwable t) {
+            throw Native.rethrow(t);
+        }
+    }
+
+    // ---- interactive objects of the binding (hybrid API) ---------------------------------------
+
+    /**
+     * Displays an interactive object created through the binding, e.g. an {@code AIS_TextLabel},
+     * {@code PrsDim_LengthDimension}, {@code AIS_Trihedron} or a styled {@code AIS_Shape}. The
+     * viewer keeps its own reference, so the Java object may be dropped. To change the object
+     * later, change it on the viewer thread and call {@link #redisplay(int)}.
+     *
+     * @param displayMode the object's display mode, or -1 for its default (for {@code AIS_Shape}:
+     *                    0 wireframe, 1 shaded)
+     * @param selectable  whether the object is highlighted and picked (as a whole); picks report
+     *                    its id
+     * @return the object id, used by {@link #remove}, {@link #redisplay} and {@link #object}
+     */
+    public int display(AIS_InteractiveObject object, int displayMode, boolean selectable) {
+        try {
+            int id = (int) Fn.displayObject.invokeExact(self(), Native.ref(object, "object"), displayMode, selectable);
+            Native.check();
+            return id;
+        } catch (Throwable t) {
+            throw Native.rethrow(t);
+        }
+    }
+
+    /** {@link #display(AIS_InteractiveObject, int, boolean)} with the default display mode. */
+    public int display(AIS_InteractiveObject object, boolean selectable) {
+        return display(object, -1, selectable);
+    }
+
+    /**
+     * Links an object's attributes to the viewer's defaults without displaying it ({@code display}
+     * does this too). Call it before setters that read the default aspects of an object that was
+     * not displayed yet: OCCT crashes the process otherwise, e.g. in {@code AIS_Plane.setSize}
+     * or {@code AIS_Trihedron.setSize}.
+     */
+    public void attach(AIS_InteractiveObject object) {
+        call(() -> { Fn.attach.invokeExact(self(), Native.ref(object, "object")); });
+    }
+
+    /** Recomputes the presentation of a displayed object after its properties were changed. */
+    public boolean redisplay(int id) {
+        try {
+            boolean ok = (boolean) Fn.redisplay.invokeExact(self(), id);
+            Native.check();
+            return ok;
+        } catch (Throwable t) {
+            throw Native.rethrow(t);
+        }
+    }
+
+    /**
+     * The interactive object behind an id, including shapes shown with
+     * {@link #display(TopoDS_Shape, double, double, double, double, DisplayMode)} (an
+     * {@code AIS_Shape}); null if the id is unknown. Use the {@code downcast} methods of the
+     * generated classes for the concrete type, e.g. {@code AIS_Shape.downcast(viewer.object(id))}.
+     */
+    public AIS_InteractiveObject object(int id) {
+        try {
+            MemorySegment p = (MemorySegment) Fn.object.invokeExact(self(), id);
+            Native.check();
+            return Native.isNull(p) ? null : AIS_InteractiveObject.fromOwned(p);
         } catch (Throwable t) {
             throw Native.rethrow(t);
         }
