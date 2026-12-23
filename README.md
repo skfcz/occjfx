@@ -408,6 +408,34 @@ types, which the generator does not bind:
 * `connectEdges(edges, tol)`: wire from unordered edges with small gaps;
 * `sew(shapes, tol)`: `BRepBuilderAPI_Sewing`.
 
+## Intersections and distances (`de.cadoculus.occjfx.ext.GeometryAnalysis`)
+
+Hand written C functions (`native/src/occjfx_analysis.cpp`):
+
+* `intersect(curve, curve)` / `intersect(edge, edge, tol)`: intersection points and common
+  segments with their curve parameters;
+* `intersect(curve, surface)` / `intersect(edge, face, tol)`: points, and segments of the curve
+  lying in the face;
+* `distance(curve, curve)` / `distance(curve, surface)` (also for edges and faces): minimal
+  distance with the closest points and parameters.
+
+* `projectOnCurve(point, curves)` / `projectOnSurface(point, faces)`: closest point, with the edge
+  or face holding it and whether it is on the border (sew patches first);
+* `maxDeviationFromCurves(curves, curves)` / `maxDeviationFromSurface(curves, faces)`: the largest
+  distance of a curve, wire or compound of edges from the target. Sampled (32 per smooth piece by
+  default, local maxima refined), so very narrow spikes can be missed.
+
+```java
+boolean onSurface = GeometryAnalysis.maxDeviationFromSurface(wire, shell).distance() <= tolerance;
+var hits = GeometryAnalysis.intersect(edge1, edge2, 1e-3);
+double d = GeometryAnalysis.distance(edge, face).distance();
+```
+
+Curves and surfaces must be bounded (trim lines, planes, cylinders, ...). The tolerance of
+`intersect(edge, face, tol)` finds contacts, it does not tell whether a curve stays within `tol` of
+a surface: use
+`maxDeviationFromSurface`.
+
 ## Extending the binding
 
 Add classes to `bindings.conf` (glob patterns allowed), run `./build.sh`, and check

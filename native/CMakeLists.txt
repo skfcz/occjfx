@@ -36,6 +36,8 @@ add_library(occjfx SHARED
   src/occjfx_viewer.h
   src/occjfx_geom.cpp
   src/occjfx_geom.h
+  src/occjfx_analysis.cpp
+  src/occjfx_analysis.h
   src/occjfx_attributed.cpp
   src/occjfx_attributed.hxx)
 target_include_directories(occjfx PUBLIC
@@ -154,5 +156,5 @@ install(TARGETS occjfx EXPORT occjfxTargets
   LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
   RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
   ARCHIVE DESTINATION ${CMAKE_INSTALL_LIBDIR})
-install(FILES ${OCCJFX_GENERATED_HEADERS} src/occjfx_viewer.h src/occjfx_geom.h "${OCCJFX_GENERATED_DIR}/occjfx.h"
+install(FILES ${OCCJFX_GENERATED_HEADERS} src/occjfx_viewer.h src/occjfx_geom.h src/occjfx_analysis.h "${OCCJFX_GENERATED_DIR}/occjfx.h"
   DESTINATION include/occjfx)
