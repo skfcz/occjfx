@@ -61,7 +61,6 @@ public class SelectMgr_SelectableObject extends PrsMgr_PresentableObject {
         static final MethodHandle m_RecomputePrimitives_1 = Native.fn("occ_SelectMgr_SelectableObject__RecomputePrimitives_1", FunctionDescriptor.ofVoid(ADDRESS, JAVA_INT));
         static final MethodHandle m_ClearSelections = Native.fn("occ_SelectMgr_SelectableObject__ClearSelections", FunctionDescriptor.ofVoid(ADDRESS));
         static final MethodHandle m_ClearSelections_1 = Native.fn("occ_SelectMgr_SelectableObject__ClearSelections_1", FunctionDescriptor.ofVoid(ADDRESS, JAVA_BOOLEAN));
-        static final MethodHandle m_ClearSelection = Native.fn("occ_SelectMgr_SelectableObject__ClearSelection", FunctionDescriptor.ofVoid(ADDRESS, JAVA_INT));
         static final MethodHandle m_HasSelection = Native.fn("occ_SelectMgr_SelectableObject__HasSelection", FunctionDescriptor.of(JAVA_BOOLEAN, ADDRESS, JAVA_INT));
         static final MethodHandle m_ResetTransformation = Native.fn("occ_SelectMgr_SelectableObject__ResetTransformation", FunctionDescriptor.ofVoid(ADDRESS));
         static final MethodHandle m_UpdateTransformation = Native.fn("occ_SelectMgr_SelectableObject__UpdateTransformation", FunctionDescriptor.ofVoid(ADDRESS));
@@ -209,23 +208,6 @@ public class SelectMgr_SelectableObject extends PrsMgr_PresentableObject {
     public void clearSelections(boolean update) {
         try {
             Fn.m_ClearSelections_1.invokeExact(address(), update);
-            Native.check();
-        } catch (Throwable t$) {
-            throw Native.rethrow(t$);
-        }
-    }
-
-    /**
-     * Clears a mode's entities, retaining the selection for recomputation.
-     * For managed objects, first deactivate the mode and call
-     * SelectMgr_SelectionManager::ClearSelectionStructures().
-     * &#64;param[in] theMode selection mode to clear; a missing mode has no effect
-     * <p>
-     * C++: {@code void ClearSelection(const int theMode)}
-     */
-    public void clearSelection(int theMode) {
-        try {
-            Fn.m_ClearSelection.invokeExact(address(), theMode);
             Native.check();
         } catch (Throwable t$) {
             throw Native.rethrow(t$);

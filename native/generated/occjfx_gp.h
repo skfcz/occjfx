@@ -2447,13 +2447,6 @@ OCCJFX_API occ_gp_Dir* occ_gp_Dir__new_4(const occ_gp_Dir* arg0);
 /** Deletes a gp_Dir (NULL is ignored). */
 OCCJFX_API void occ_gp_Dir__delete(occ_gp_Dir* self);
 /**
- * Restore stored unit components without changing their binary values.
- * The caller must supply unit components from a valid gp_Dir.
- * Components are neither validated nor normalized.
- * C++: gp_Dir FromUnitComponents(const double theXv, const double theYv, const double theZv)
- */
-OCCJFX_API occ_gp_Dir* occ_gp_Dir__FromUnitComponents(double theXv, double theYv, double theZv);
-/**
  * For this unit vector, assigns the value Xi to:
  * -   the X coordinate if theIndex is 1, or
  * -   the Y coordinate if theIndex is 2, or
@@ -3226,13 +3219,6 @@ OCCJFX_API occ_gp_Ax3* occ_gp_Ax3__new_2(const occ_gp_Pnt* theP, const occ_gp_Di
 OCCJFX_API occ_gp_Ax3* occ_gp_Ax3__new_3(const occ_gp_Pnt* theP, const occ_gp_Dir* theV);
 /** Deletes a gp_Ax3 (NULL is ignored). */
 OCCJFX_API void occ_gp_Ax3__delete(occ_gp_Ax3* self);
-/**
- * Restore stored orthogonal axes without recomputing their binary values.
- * The caller must supply mutually orthogonal axes from a valid gp_Ax3.
- * Axes are not validated. The handedness is preserved.
- * C++: gp_Ax3 FromUnitAxes(const gp_Pnt & theP, const gp_Dir & theZ, const gp_Dir & theX, const gp_Dir & theY)
- */
-OCCJFX_API occ_gp_Ax3* occ_gp_Ax3__FromUnitAxes(const occ_gp_Pnt* theP, const occ_gp_Dir* theZ, const occ_gp_Dir* theX, const occ_gp_Dir* theY);
 /**
  * Reverses the X direction of <me>.
  * C++: void XReverse()

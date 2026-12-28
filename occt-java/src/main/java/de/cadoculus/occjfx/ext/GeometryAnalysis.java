@@ -41,6 +41,7 @@ public final class GeometryAnalysis {
     private static final int CURVE_SURFACE_SIZE = 13;
     private static final int DISTANCE_SIZE = 10;
     private static final int PROJECTION_SIZE = 7;
+    private static final int SHAPE_DISTANCE_SIZE = 7;
     private static final int DEVIATION_SIZE = 11;
 
     /** Default number of samples per smooth piece of a curve for {@link #maxDeviation}. */
@@ -67,6 +68,10 @@ public final class GeometryAnalysis {
     /** Minimal distance of a curve and a surface, with the closest points and their parameters. */
     public record SurfaceDistance(double distance, gp_Pnt pointOnCurve, gp_Pnt pointOnSurface,
                                   double t, double u, double v) {
+    }
+
+    /** Minimal distance of two shapes, with the closest point of each. */
+    public record ShapeDistance(double distance, gp_Pnt point1, gp_Pnt point2) {
     }
 
     /**
@@ -116,6 +121,8 @@ public final class GeometryAnalysis {
         static final MethodHandle intersectCurveSurface = Native.fn("occjfx_analysis_intersect_curve_surface",
                 FunctionDescriptor.of(JAVA_INT, ADDRESS, ADDRESS, JAVA_DOUBLE, ADDRESS));
         static final MethodHandle distance = Native.fn("occjfx_analysis_distance",
+                FunctionDescriptor.of(JAVA_INT, ADDRESS, ADDRESS, ADDRESS));
+        static final MethodHandle shapeDistance = Native.fn("occjfx_analysis_shape_distance",
                 FunctionDescriptor.of(JAVA_INT, ADDRESS, ADDRESS, ADDRESS));
         static final MethodHandle project = Native.fn("occjfx_analysis_project",
                 FunctionDescriptor.of(JAVA_INT, JAVA_DOUBLE, JAVA_DOUBLE, JAVA_DOUBLE, ADDRESS, ADDRESS, ADDRESS));
@@ -182,6 +189,24 @@ public final class GeometryAnalysis {
     public static SurfaceDistance distance(TopoDS_Edge edge, TopoDS_Face face) {
         double[] r = distanceValues(edge, face);
         return new SurfaceDistance(r[0], point(r, 1), point(r, 4), r[7], r[8], r[9]);
+    }
+
+    /**
+     * Minimal distance of two shapes of any type ({@code BRepExtrema_DistShapeShape}), e.g. a vertex
+     * and a face or two faces. Faces have to be bounded. If it is attained more than once, one of
+     * the solutions is returned.
+     */
+    public static ShapeDistance shapeDistance(TopoDS_Shape first, TopoDS_Shape second) {
+        try (Arena arena = Arena.ofConfined()) {
+            MemorySegment out = arena.allocate(JAVA_DOUBLE, SHAPE_DISTANCE_SIZE);
+            int ignored = (int) Fn.shapeDistance.invokeExact(Native.ref(first, "first"),
+                    Native.ref(second, "second"), out);
+            Native.check();
+            double[] r = out.toArray(JAVA_DOUBLE);
+            return new ShapeDistance(r[0], point(r, 1), point(r, 4));
+        } catch (Throwable t) {
+            throw Native.rethrow(t);
+        }
     }
 
     /**

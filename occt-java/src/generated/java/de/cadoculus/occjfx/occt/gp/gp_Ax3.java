@@ -74,7 +74,6 @@ public class gp_Ax3 extends OccObject {
         static final MethodHandle ctor_1 = Native.fn("occ_gp_Ax3__new_1", FunctionDescriptor.of(ADDRESS, ADDRESS));
         static final MethodHandle ctor_2 = Native.fn("occ_gp_Ax3__new_2", FunctionDescriptor.of(ADDRESS, ADDRESS, ADDRESS, ADDRESS));
         static final MethodHandle ctor_3 = Native.fn("occ_gp_Ax3__new_3", FunctionDescriptor.of(ADDRESS, ADDRESS, ADDRESS));
-        static final MethodHandle m_FromUnitAxes = Native.fn("occ_gp_Ax3__FromUnitAxes", FunctionDescriptor.of(ADDRESS, ADDRESS, ADDRESS, ADDRESS, ADDRESS));
         static final MethodHandle m_XReverse = Native.fn("occ_gp_Ax3__XReverse", FunctionDescriptor.ofVoid(ADDRESS));
         static final MethodHandle m_YReverse = Native.fn("occ_gp_Ax3__YReverse", FunctionDescriptor.ofVoid(ADDRESS));
         static final MethodHandle m_ZReverse = Native.fn("occ_gp_Ax3__ZReverse", FunctionDescriptor.ofVoid(ADDRESS));
@@ -209,23 +208,6 @@ public class gp_Ax3 extends OccObject {
             MemorySegment r$ = (MemorySegment) Fn.ctor_3.invokeExact(Native.ref(theP, "theP"), Native.ref(theV, "theV"));
             Native.check();
             return r$;
-        } catch (Throwable t$) {
-            throw Native.rethrow(t$);
-        }
-    }
-
-    /**
-     * Restore stored orthogonal axes without recomputing their binary values.
-     * The caller must supply mutually orthogonal axes from a valid gp_Ax3.
-     * Axes are not validated. The handedness is preserved.
-     * <p>
-     * C++: {@code gp_Ax3 FromUnitAxes(const gp_Pnt &amp; theP, const gp_Dir &amp; theZ, const gp_Dir &amp; theX, const gp_Dir &amp; theY)}
-     */
-    public static gp_Ax3 fromUnitAxes(gp_Pnt theP, gp_Dir theZ, gp_Dir theX, gp_Dir theY) {
-        try {
-            MemorySegment r$ = (MemorySegment) Fn.m_FromUnitAxes.invokeExact(Native.ref(theP, "theP"), Native.ref(theZ, "theZ"), Native.ref(theX, "theX"), Native.ref(theY, "theY"));
-            Native.check();
-            return gp_Ax3.fromOwned(r$);
         } catch (Throwable t$) {
             throw Native.rethrow(t$);
         }

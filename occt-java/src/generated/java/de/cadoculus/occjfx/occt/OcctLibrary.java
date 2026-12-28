@@ -33,7 +33,7 @@ public final class OcctLibrary {
     /** Number of bound enumerations. */
     public static final int ENUM_COUNT = 63;
     /** Number of bound functions (constructors and methods). */
-    public static final int FUNCTION_COUNT = 2706;
+    public static final int FUNCTION_COUNT = 2702;
 
     private OcctLibrary() {
     }

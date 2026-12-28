@@ -715,7 +715,7 @@ OCCJFX_API int32_t occjfx_class_count(void)
 
 OCCJFX_API int32_t occjfx_function_count(void)
 {
-  return 2706;
+  return 2702;
 }
 
 } // extern "C"

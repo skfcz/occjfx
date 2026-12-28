@@ -48,7 +48,6 @@ public class gp_Dir extends OccObject {
         static final MethodHandle ctor_2 = Native.fn("occ_gp_Dir__new_2", FunctionDescriptor.of(ADDRESS, ADDRESS));
         static final MethodHandle ctor_3 = Native.fn("occ_gp_Dir__new_3", FunctionDescriptor.of(ADDRESS, JAVA_DOUBLE, JAVA_DOUBLE, JAVA_DOUBLE));
         static final MethodHandle ctor_4 = Native.fn("occ_gp_Dir__new_4", FunctionDescriptor.of(ADDRESS, ADDRESS));
-        static final MethodHandle m_FromUnitComponents = Native.fn("occ_gp_Dir__FromUnitComponents", FunctionDescriptor.of(ADDRESS, JAVA_DOUBLE, JAVA_DOUBLE, JAVA_DOUBLE));
         static final MethodHandle m_SetCoord = Native.fn("occ_gp_Dir__SetCoord", FunctionDescriptor.ofVoid(ADDRESS, JAVA_INT, JAVA_DOUBLE));
         static final MethodHandle m_SetCoord_1 = Native.fn("occ_gp_Dir__SetCoord_1", FunctionDescriptor.ofVoid(ADDRESS, JAVA_DOUBLE, JAVA_DOUBLE, JAVA_DOUBLE));
         static final MethodHandle m_SetX = Native.fn("occ_gp_Dir__SetX", FunctionDescriptor.ofVoid(ADDRESS, JAVA_DOUBLE));
@@ -206,23 +205,6 @@ public class gp_Dir extends OccObject {
             MemorySegment r$ = (MemorySegment) Fn.ctor_4.invokeExact(Native.ref(arg0, "arg0"));
             Native.check();
             return r$;
-        } catch (Throwable t$) {
-            throw Native.rethrow(t$);
-        }
-    }
-
-    /**
-     * Restore stored unit components without changing their binary values.
-     * The caller must supply unit components from a valid gp_Dir.
-     * Components are neither validated nor normalized.
-     * <p>
-     * C++: {@code gp_Dir FromUnitComponents(const double theXv, const double theYv, const double theZv)}
-     */
-    public static gp_Dir fromUnitComponents(double theXv, double theYv, double theZv) {
-        try {
-            MemorySegment r$ = (MemorySegment) Fn.m_FromUnitComponents.invokeExact(theXv, theYv, theZv);
-            Native.check();
-            return gp_Dir.fromOwned(r$);
         } catch (Throwable t$) {
             throw Native.rethrow(t$);
         }

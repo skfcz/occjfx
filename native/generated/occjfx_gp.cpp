@@ -4976,19 +4976,6 @@ OCCJFX_API void occ_gp_Dir__delete(occ_gp_Dir* self)
   }
 }
 
-OCCJFX_API occ_gp_Dir* occ_gp_Dir__FromUnitComponents(double theXv, double theYv, double theZv)
-{
-  try
-  {
-    return reinterpret_cast<occ_gp_Dir*>(new gp_Dir(gp_Dir::FromUnitComponents(static_cast<double>(theXv), static_cast<double>(theYv), static_cast<double>(theZv))));
-  }
-  catch (...)
-  {
-    occjfx::handle_exception();
-  }
-  return {};
-}
-
 OCCJFX_API void occ_gp_Dir__SetCoord(occ_gp_Dir* self, int32_t theIndex, double theXi)
 {
   try
@@ -6330,19 +6317,6 @@ OCCJFX_API void occ_gp_Ax3__delete(occ_gp_Ax3* self)
   {
     occjfx::handle_exception();
   }
-}
-
-OCCJFX_API occ_gp_Ax3* occ_gp_Ax3__FromUnitAxes(const occ_gp_Pnt* theP, const occ_gp_Dir* theZ, const occ_gp_Dir* theX, const occ_gp_Dir* theY)
-{
-  try
-  {
-    return reinterpret_cast<occ_gp_Ax3*>(new gp_Ax3(gp_Ax3::FromUnitAxes(*reinterpret_cast<const gp_Pnt*>(theP), *reinterpret_cast<const gp_Dir*>(theZ), *reinterpret_cast<const gp_Dir*>(theX), *reinterpret_cast<const gp_Dir*>(theY))));
-  }
-  catch (...)
-  {
-    occjfx::handle_exception();
-  }
-  return {};
 }
 
 OCCJFX_API void occ_gp_Ax3__XReverse(occ_gp_Ax3* self)

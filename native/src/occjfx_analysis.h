@@ -52,6 +52,21 @@ OCCJFX_API int32_t occjfx_analysis_distance(const occ_TopoDS_Shape* edge,
                                             const occ_TopoDS_Shape* other,
                                             double*                 result);
 
+/** Values of occjfx_analysis_shape_distance: distance, point1 xyz, point2 xyz */
+#define OCCJFX_SHAPE_DISTANCE_SIZE 7
+
+/**
+ * Minimal distance of two shapes of any type, e.g. vertex and face or two faces
+ * (BRepExtrema_DistShapeShape). If it is attained more than once, one of the solutions is
+ * returned.
+ *
+ * @param result OCCJFX_SHAPE_DISTANCE_SIZE values
+ * @return the number of solutions found, or -1 on failure
+ */
+OCCJFX_API int32_t occjfx_analysis_shape_distance(const occ_TopoDS_Shape* first,
+                                                  const occ_TopoDS_Shape* second,
+                                                  double*                 result);
+
 /** Values of occjfx_analysis_project: distance, point xyz, t or u, v (0 for an edge), on boundary */
 #define OCCJFX_PROJECTION_SIZE 7
 /** Values of occjfx_analysis_deviation: distance, curve point xyz, target point xyz, curve t, t or u, v, on boundary */

@@ -89,20 +89,6 @@ OCCJFX_API occ_BRepOffsetAPI_MakePipe* occ_BRepOffsetAPI_MakePipe__new_2(const o
   return nullptr;
 }
 
-OCCJFX_API occ_BRepOffsetAPI_MakePipe* occ_BRepOffsetAPI_MakePipe__new_3(const occ_TopoDS_Wire* Spine, const occ_TopoDS_Shape* Profile, int32_t aMode, bool ForceApproxC1, double theTolerance)
-{
-  try
-  {
-    BRepOffsetAPI_MakePipe* occjfx_obj = new BRepOffsetAPI_MakePipe(*reinterpret_cast<const TopoDS_Wire*>(Spine), *reinterpret_cast<const TopoDS_Shape*>(Profile), static_cast<GeomFill_Trihedron>(aMode), static_cast<bool>(ForceApproxC1), static_cast<double>(theTolerance));
-    return reinterpret_cast<occ_BRepOffsetAPI_MakePipe*>(occjfx_obj);
-  }
-  catch (...)
-  {
-    occjfx::handle_exception();
-  }
-  return nullptr;
-}
-
 OCCJFX_API void occ_BRepOffsetAPI_MakePipe__delete(occ_BRepOffsetAPI_MakePipe* self)
 {
   if (self == nullptr)

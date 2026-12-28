@@ -442,13 +442,6 @@ OCCJFX_API occ_BRepFilletAPI_MakeFillet* occ_BRepFilletAPI_MakeFillet__new_1(con
 /** Deletes a BRepFilletAPI_MakeFillet (NULL is ignored). */
 OCCJFX_API void occ_BRepFilletAPI_MakeFillet__delete(occ_BRepFilletAPI_MakeFillet* self);
 /**
- * Sets construction and approximation tolerances.
- * @param[in] Tang angular tolerance for contour propagation, in radians
- * @param[in] Tesp spatial tolerance for blend construction
- * @param[in] T2d parametric tolerance for blend construction
- * @param[in] TApp3d spatial approximation tolerance
- * @param[in] TolApp2d parametric approximation tolerance
- * @param[in] Fleche deflection used for blend walking
  * C++: void SetParams(const double Tang, const double Tesp, const double T2d, const double TApp3d, const double TolApp2d, const double Fleche)
  */
 OCCJFX_API void occ_BRepFilletAPI_MakeFillet__SetParams(occ_BRepFilletAPI_MakeFillet* self, double Tang, double Tesp, double T2d, double TApp3d, double TolApp2d, double Fleche);

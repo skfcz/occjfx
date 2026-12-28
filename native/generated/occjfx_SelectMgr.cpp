@@ -134,18 +134,6 @@ OCCJFX_API void occ_SelectMgr_SelectableObject__ClearSelections_1(occ_SelectMgr_
   }
 }
 
-OCCJFX_API void occ_SelectMgr_SelectableObject__ClearSelection(occ_SelectMgr_SelectableObject* self, int32_t theMode)
-{
-  try
-  {
-    reinterpret_cast<SelectMgr_SelectableObject*>(self)->ClearSelection(static_cast<int>(theMode));
-  }
-  catch (...)
-  {
-    occjfx::handle_exception();
-  }
-}
-
 OCCJFX_API bool occ_SelectMgr_SelectableObject__HasSelection(const occ_SelectMgr_SelectableObject* self, int32_t theMode)
 {
   try

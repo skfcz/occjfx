@@ -833,6 +833,8 @@ public class BRepTools extends OccObject {
     /**
      * Reads a Shape from &lt;File&gt;, returns it in &lt;Sh&gt;.
      * &lt;B&gt; is used to build the shape.
+     * &#64;return false if the file cannot be opened, contains no shapes,
+     * or an input stream failure occurs.
      * <p>
      * C++: {@code bool Read(TopoDS_Shape &amp; Sh, const char *const File, const BRep_Builder &amp; B, const Message_ProgressRange &amp; theProgress = ...)}
      */

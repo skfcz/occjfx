@@ -171,13 +171,6 @@ public class BRepFilletAPI_MakeFillet extends BRepFilletAPI_LocalOperation {
     }
 
     /**
-     * Sets construction and approximation tolerances.
-     * &#64;param[in] Tang angular tolerance for contour propagation, in radians
-     * &#64;param[in] Tesp spatial tolerance for blend construction
-     * &#64;param[in] T2d parametric tolerance for blend construction
-     * &#64;param[in] TApp3d spatial approximation tolerance
-     * &#64;param[in] TolApp2d parametric approximation tolerance
-     * &#64;param[in] Fleche deflection used for blend walking
      * <p>
      * C++: {@code void SetParams(const double Tang, const double Tesp, const double T2d, const double TApp3d, const double TolApp2d, const double Fleche)}
      */

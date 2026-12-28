@@ -68,7 +68,7 @@ libraries (the binding `occjfx` and all OCCT libraries it needs, ~85 MB unpacked
 | Artifact | Content |
 |----------|---------|
 | `de.cadoculus.occjfx:occt-java:<version>` | Java runtime + generated wrappers |
-| `de.cadoculus.occjfx:occt-java:<version>:natives-linux-x86_64` | `liboccjfx.so`, `libTK*.so.8.1` |
+| `de.cadoculus.occjfx:occt-java:<version>:natives-linux-x86_64` | `liboccjfx.so`, `libTK*.so.8.0` |
 | `de.cadoculus.occjfx:occt-java:<version>:natives-windows-x86_64` | `occjfx.dll`, `TK*.dll` |
 
 Using it:
@@ -77,12 +77,12 @@ Using it:
 <dependency>
   <groupId>de.cadoculus.occjfx</groupId>
   <artifactId>occt-java</artifactId>
-  <version>0.1.0-SNAPSHOT</version>
+  <version>0.1.1</version>
 </dependency>
 <dependency>
   <groupId>de.cadoculus.occjfx</groupId>
   <artifactId>occt-java</artifactId>
-  <version>0.1.0-SNAPSHOT</version>
+  <version>0.1.1</version>
   <classifier>natives-linux-x86_64</classifier>   <!-- or natives-windows-x86_64, or both -->
   <scope>runtime</scope>
 </dependency>
@@ -373,9 +373,10 @@ of the custom programs live, in the spirit of Shadertoy:
 
 - **Presets:** "OpenCascade look (default)" (the sample programs), "Toon" (light bands, hard
   highlight, ink silhouettes) and "Neon glow + shadows" (dark bodies lit by a sun with shadows,
-  glowing silhouettes, pulsing neon edges, a glow at the 3D point under the mouse) and "X-ray"
+  glowing silhouettes, pulsing neon edges, a glow at the 3D point under the mouse), "X-ray"
   (as in MeshLab: surfaces seen face-on nearly invisible, silhouettes glowing, hidden surfaces
-  shining through; needs "Transparent", i.e. `OcctViewer.setShaderBlending(true)`). Open… / Save…
+  shining through; needs "Transparent", i.e. `OcctViewer.setShaderBlending(true)`) and "Zebra
+  stripes" (reflection lines: dents and bulges bend the stripes, kinks break them). Open… / Save…
   read and write a set as one `.glsl` file (sections `//// face.vertex`, `//// face.fragment`, …,
   see `ShaderPreset`).
 - **Compile errors:** Ctrl+Enter, "Apply" or "Auto apply" (after a typing pause) compile at once

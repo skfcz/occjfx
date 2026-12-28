@@ -2,8 +2,8 @@ occjfx binding report
 =====================
 classes:   139
 enums:     63
-functions: 2706
-skipped:   637
+functions: 2702
+skipped:   634
 
 Bound classes
 -------------
@@ -18,10 +18,10 @@ gp_Vec2d                                 5 ctors, 46 methods
 gp_Dir2d                                 4 ctors, 25 methods
 gp_Ax2d                                  2 ctors, 23 methods
 gp_Vec                                   5 ctors, 58 methods
-gp_Dir                                   5 ctors, 37 methods
+gp_Dir                                   5 ctors, 36 methods
 gp_Ax1                                   2 ctors, 27 methods
 gp_Ax2                                   3 ctors, 29 methods
-gp_Ax3                                   4 ctors, 35 methods
+gp_Ax3                                   4 ctors, 34 methods
 gp_Lin                                   3 ctors, 31 methods
 gp_Pln                                   4 ctors, 39 methods
 Quantity_Color                           3 ctors, 36 methods
@@ -31,7 +31,7 @@ Graphic3d_PresentationAttributes         1 ctors, 11 methods, transient, extends
 Prs3d_Drawer                             1 ctors, 167 methods, transient, extends Graphic3d_PresentationAttributes
 TopLoc_Location                          3 ctors, 15 methods
 PrsMgr_PresentableObject                 0 ctors, 75 methods, transient, extends Standard_Transient
-SelectMgr_SelectableObject               0 ctors, 18 methods, transient, extends PrsMgr_PresentableObject
+SelectMgr_SelectableObject               0 ctors, 17 methods, transient, extends PrsMgr_PresentableObject
 AIS_InteractiveObject                    0 ctors, 12 methods, transient, extends SelectMgr_SelectableObject
 AIS_Axis                                 5 ctors, 17 methods, transient, extends AIS_InteractiveObject
 TopoDS_Shape                             1 ctors, 44 methods
@@ -85,7 +85,7 @@ BRepMesh_DiscretRoot                     0 ctors, 5 methods, transient, extends 
 BRepMesh_IncrementalMesh                 5 ctors, 6 methods, transient, extends BRepMesh_DiscretRoot
 TopoDS_Wire                              1 ctors, 0 methods, extends TopoDS_Shape
 BRepPrimAPI_MakeSweep                    0 ctors, 2 methods, extends BRepBuilderAPI_MakeShape
-BRepOffsetAPI_MakePipe                   4 ctors, 5 methods, extends BRepPrimAPI_MakeSweep
+BRepOffsetAPI_MakePipe                   3 ctors, 5 methods, extends BRepPrimAPI_MakeSweep
 BRepOffsetAPI_MakePipeShell              1 ctors, 33 methods, extends BRepPrimAPI_MakeSweep
 BRepOffsetAPI_MakeOffsetShape            1 ctors, 10 methods, extends BRepBuilderAPI_MakeShape
 BRepOffsetAPI_MakeThickSolid             1 ctors, 2 methods, extends BRepOffsetAPI_MakeOffsetShape
@@ -183,8 +183,6 @@ gp_Pnt: void DumpJson(Standard_OStream & theOStream, int theDepth = ...) const
     -> excluded by configuration
 gp_Pnt: bool InitFromJson(const Standard_SStream & theSStream, int & theStreamPos)
     -> excluded by configuration
-gp_Trsf: gp_Trsf(const gp_Mat & theMatrix, const gp_XYZ & theTranslation, const double theScale, const gp_TrsfForm theForm)
-    -> parameter 'theMatrix': class gp_Mat is not bound
 gp_Trsf: gp_Trsf(const gp_Trsf2d & theT)
     -> parameter 'theT': class gp_Trsf2d is not bound
 gp_Trsf: gp_Mat VectorialPart() const
@@ -621,10 +619,10 @@ BRepAlgoAPI_BuilderAlgo: const NCollection_List<TopoDS_Shape> & Generated(const 
     -> return type: template class (const NCollection_List<TopoDS_Shape> &)
 BRepAlgoAPI_BuilderAlgo: const NCollection_List<TopoDS_Shape> & SectionEdges()
     -> return type: template class (const NCollection_List<TopoDS_Shape> &)
-BRepAlgoAPI_BuilderAlgo: BOPAlgo_PaveFiller *const & DSFiller() const
-    -> return type: pointer type (BOPAlgo_PaveFiller *const &)
-BRepAlgoAPI_BuilderAlgo: BOPAlgo_Builder *const & Builder() const
-    -> return type: pointer type (BOPAlgo_Builder *const &)
+BRepAlgoAPI_BuilderAlgo: const BOPAlgo_PPaveFiller & DSFiller() const
+    -> return type: pointer type (const BOPAlgo_PPaveFiller &)
+BRepAlgoAPI_BuilderAlgo: const BOPAlgo_PBuilder & Builder() const
+    -> return type: pointer type (const BOPAlgo_PBuilder &)
 BRepAlgoAPI_BuilderAlgo: occ::handle<BRepTools_History> History() const
     -> return type: class BRepTools_History is not bound
 BRepAlgoAPI_BooleanOperation: BRepAlgoAPI_BooleanOperation(const BOPAlgo_PaveFiller & thePF)
@@ -1311,10 +1309,6 @@ PrsDim_Dimension: const occ::handle<Standard_Type> & get_type_descriptor()
     -> return type: class Standard_Type is not bound
 PrsDim_Dimension: const occ::handle<Standard_Type> & DynamicType() const
     -> return type: class Standard_Type is not bound
-PrsDim_Dimension: void SetBRepFontCache(const occ::handle<StdPrs_BRepFontCache> & theCache)
-    -> parameter 'theCache': class StdPrs_BRepFontCache is not bound
-PrsDim_Dimension: const occ::handle<StdPrs_BRepFontCache> & BRepFontCache() const
-    -> return type: class StdPrs_BRepFontCache is not bound
 TopoDS: TopoDS_Vertex & Vertex(TopoDS_Shape & theShape)
     -> same Java signature as const TopoDS_Vertex & Vertex(const TopoDS_Shape & theShape)
 TopoDS: TopoDS_Edge & Edge(TopoDS_Shape & theShape)

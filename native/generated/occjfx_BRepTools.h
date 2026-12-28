@@ -349,6 +349,8 @@ OCCJFX_API bool occ_BRepTools__Write_1(const occ_TopoDS_Shape* theShape, const c
 /**
  * Reads a Shape from <File>, returns it in <Sh>.
  * <B> is used to build the shape.
+ * @return false if the file cannot be opened, contains no shapes,
+ * or an input stream failure occurs.
  * C++: bool Read(TopoDS_Shape & Sh, const char *const File, const BRep_Builder & B, const Message_ProgressRange & theProgress = ...)
  */
 OCCJFX_API bool occ_BRepTools__Read(occ_TopoDS_Shape* Sh, const char* File, const occ_BRep_Builder* B);

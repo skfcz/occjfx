@@ -172,6 +172,17 @@ class GeometryAnalysisTest {
     }
 
     @Test
+    void shapeDistanceOfVerticesAndEdges() {
+        try (var vertex = new de.cadoculus.occjfx.occt.brepbuilderapi.BRepBuilderAPI_MakeVertex(new gp_Pnt(3, 4, 0));
+             var other = new de.cadoculus.occjfx.occt.brepbuilderapi.BRepBuilderAPI_MakeVertex(new gp_Pnt(0, 0, 0))) {
+            var d = GeometryAnalysis.shapeDistance(vertex.vertex(), other.vertex());
+            assertEquals(5, d.distance(), EPS);
+            assertPoint(3, 4, 0, d.point1());
+            assertPoint(0, 0, 0, d.point2());
+        }
+    }
+
+    @Test
     void curveDistance() {
         var skew = GeometryAnalysis.distance(segment(0, 0, 0, 10, 0, 0), segment(3, -5, 2, 3, 5, 2));
         assertEquals(2, skew.distance(), EPS);

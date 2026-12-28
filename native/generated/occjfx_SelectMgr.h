@@ -85,14 +85,6 @@ OCCJFX_API void occ_SelectMgr_SelectableObject__ClearSelections(occ_SelectMgr_Se
  */
 OCCJFX_API void occ_SelectMgr_SelectableObject__ClearSelections_1(occ_SelectMgr_SelectableObject* self, bool update);
 /**
- * Clears a mode's entities, retaining the selection for recomputation.
- * For managed objects, first deactivate the mode and call
- * SelectMgr_SelectionManager::ClearSelectionStructures().
- * @param[in] theMode selection mode to clear; a missing mode has no effect
- * C++: void ClearSelection(const int theMode)
- */
-OCCJFX_API void occ_SelectMgr_SelectableObject__ClearSelection(occ_SelectMgr_SelectableObject* self, int32_t theMode);
-/**
  * Returns true if a selection corresponding to the selection mode theMode was computed for this
  * object.
  * C++: bool HasSelection(const int theMode) const

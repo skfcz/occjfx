@@ -543,20 +543,29 @@ OCCJFX_API int32_t occjfx_analysis_intersect_curves(const occ_TopoDS_Shape* theE
                    edgeParameter(aDist, false, i, anEdge2), aTol);
         }
       }
-      double                        aFirst1 = 0.0, aLast1 = 0.0, aFirst2 = 0.0, aLast2 = 0.0;
-      const occ::handle<Geom_Curve> aGeom1 = BRep_Tool::Curve(anEdge1, aFirst1, aLast1);
-      const occ::handle<Geom_Curve> aGeom2 = BRep_Tool::Curve(anEdge2, aFirst2, aLast2);
-      GeomAPI_ExtremaCurveCurve anExtrema(aGeom1, aGeom2, aFirst1, aLast1, aFirst2, aLast2);
-      // parallel or coinciding curves have no isolated extrema, asking for them crashes
-      const int aNbExtrema =
-        anExtrema.Extrema().IsDone() && !anExtrema.Extrema().IsParallel() ? anExtrema.NbExtrema() : 0;
-      for (int i = 1; i <= aNbExtrema; ++i)
+      // Between two free-form curves the search below can run practically for ever, e.g. for splines
+      // which continue each other smoothly; the contacts at the least distance are known already.
+      const auto isFreeForm = [](const BRepAdaptor_Curve& theCurve) {
+        return theCurve.GetType() == GeomAbs_BSplineCurve || theCurve.GetType() == GeomAbs_BezierCurve
+               || theCurve.GetType() == GeomAbs_OtherCurve;
+      };
+      if (!isFreeForm(aCurve1) || !isFreeForm(aCurve2))
       {
-        if (anExtrema.Distance(i) <= aTol)
+        double                        aFirst1 = 0.0, aLast1 = 0.0, aFirst2 = 0.0, aLast2 = 0.0;
+        const occ::handle<Geom_Curve> aGeom1 = BRep_Tool::Curve(anEdge1, aFirst1, aLast1);
+        const occ::handle<Geom_Curve> aGeom2 = BRep_Tool::Curve(anEdge2, aFirst2, aLast2);
+        GeomAPI_ExtremaCurveCurve anExtrema(aGeom1, aGeom2, aFirst1, aLast1, aFirst2, aLast2);
+        // parallel or coinciding curves have no isolated extrema, asking for them crashes
+        const int aNbExtrema =
+          anExtrema.Extrema().IsDone() && !anExtrema.Extrema().IsParallel() ? anExtrema.NbExtrema() : 0;
+        for (int i = 1; i <= aNbExtrema; ++i)
         {
-          double aT1 = 0.0, aT2 = 0.0;
-          anExtrema.Parameters(i, aT1, aT2);
-          addPoint(aHits, anEdge1, anEdge2, aT1, aT2, aTol);
+          if (anExtrema.Distance(i) <= aTol)
+          {
+            double aT1 = 0.0, aT2 = 0.0;
+            anExtrema.Parameters(i, aT1, aT2);
+            addPoint(aHits, anEdge1, anEdge2, aT1, aT2, aTol);
+          }
         }
       }
     }
@@ -700,6 +709,37 @@ OCCJFX_API int32_t occjfx_analysis_intersect_curve_surface(const occ_TopoDS_Shap
                      {aHit.first, aHit.second, aUV.X(), aUV.Y(), aUVEnd.X(), aUVEnd.Y()});
     }
     return publish(aValues, OCCJFX_CURVE_SURFACE_SIZE, theRecords);
+  }
+  catch (...)
+  {
+    occjfx::handle_exception();
+  }
+  return -1;
+}
+
+OCCJFX_API int32_t occjfx_analysis_shape_distance(const occ_TopoDS_Shape* theFirst,
+                                                  const occ_TopoDS_Shape* theSecond,
+                                                  double*                 theResult)
+{
+  try
+  {
+    const TopoDS_Shape* aFirst  = reinterpret_cast<const TopoDS_Shape*>(theFirst);
+    const TopoDS_Shape* aSecond = reinterpret_cast<const TopoDS_Shape*>(theSecond);
+    if (aFirst == nullptr || aFirst->IsNull() || aSecond == nullptr || aSecond->IsNull())
+    {
+      throw Standard_NullObject("occjfx_analysis: null shape");
+    }
+    BRepExtrema_DistShapeShape aDist(*aFirst, *aSecond);
+    if (!aDist.IsDone() || aDist.NbSolution() < 1)
+    {
+      throw Standard_ConstructionError("occjfx_analysis: distance computation failed");
+    }
+    const gp_Pnt aP1 = aDist.PointOnShape1(1);
+    const gp_Pnt aP2 = aDist.PointOnShape2(1);
+    const double aValues[OCCJFX_SHAPE_DISTANCE_SIZE] =
+      {aDist.Value(), aP1.X(), aP1.Y(), aP1.Z(), aP2.X(), aP2.Y(), aP2.Z()};
+    std::copy(aValues, aValues + OCCJFX_SHAPE_DISTANCE_SIZE, theResult);
+    return aDist.NbSolution();
   }
   catch (...)
   {

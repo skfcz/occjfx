@@ -54,7 +54,6 @@ public class BRepOffsetAPI_MakePipe extends BRepPrimAPI_MakeSweep {
         static final MethodHandle ctor = Native.fn("occ_BRepOffsetAPI_MakePipe__new", FunctionDescriptor.of(ADDRESS, ADDRESS, ADDRESS));
         static final MethodHandle ctor_1 = Native.fn("occ_BRepOffsetAPI_MakePipe__new_1", FunctionDescriptor.of(ADDRESS, ADDRESS, ADDRESS, JAVA_INT));
         static final MethodHandle ctor_2 = Native.fn("occ_BRepOffsetAPI_MakePipe__new_2", FunctionDescriptor.of(ADDRESS, ADDRESS, ADDRESS, JAVA_INT, JAVA_BOOLEAN));
-        static final MethodHandle ctor_3 = Native.fn("occ_BRepOffsetAPI_MakePipe__new_3", FunctionDescriptor.of(ADDRESS, ADDRESS, ADDRESS, JAVA_INT, JAVA_BOOLEAN, JAVA_DOUBLE));
         static final MethodHandle m_Build = Native.fn("occ_BRepOffsetAPI_MakePipe__Build", FunctionDescriptor.ofVoid(ADDRESS));
         static final MethodHandle m_FirstShape = Native.fn("occ_BRepOffsetAPI_MakePipe__FirstShape", FunctionDescriptor.of(ADDRESS, ADDRESS));
         static final MethodHandle m_LastShape = Native.fn("occ_BRepOffsetAPI_MakePipe__LastShape", FunctionDescriptor.of(ADDRESS, ADDRESS));
@@ -149,27 +148,6 @@ public class BRepOffsetAPI_MakePipe extends BRepPrimAPI_MakeSweep {
     private static MemorySegment ctor_2$(TopoDS_Wire Spine, TopoDS_Shape Profile, GeomFill_Trihedron aMode, boolean ForceApproxC1) {
         try {
             MemorySegment r$ = (MemorySegment) Fn.ctor_2.invokeExact(Native.ref(Spine, "Spine"), Native.ref(Profile, "Profile"), aMode.value(), ForceApproxC1);
-            Native.check();
-            return r$;
-        } catch (Throwable t$) {
-            throw Native.rethrow(t$);
-        }
-    }
-
-    /**
-     * Builds a pipe using an explicit surface approximation tolerance.
-     * &#64;param[in] theTolerance finite, positive surface approximation tolerance
-     * in model units; invalid values raise Standard_ConstructionError.
-     * <p>
-     * C++: {@code BRepOffsetAPI_MakePipe(const TopoDS_Wire &amp; Spine, const TopoDS_Shape &amp; Profile, const GeomFill_Trihedron aMode, const bool ForceApproxC1, const double theTolerance)}
-     */
-    public BRepOffsetAPI_MakePipe(TopoDS_Wire Spine, TopoDS_Shape Profile, GeomFill_Trihedron aMode, boolean ForceApproxC1, double theTolerance) {
-        this(ctor_3$(Spine, Profile, aMode, ForceApproxC1, theTolerance), Fn.delete, null);
-    }
-
-    private static MemorySegment ctor_3$(TopoDS_Wire Spine, TopoDS_Shape Profile, GeomFill_Trihedron aMode, boolean ForceApproxC1, double theTolerance) {
-        try {
-            MemorySegment r$ = (MemorySegment) Fn.ctor_3.invokeExact(Native.ref(Spine, "Spine"), Native.ref(Profile, "Profile"), aMode.value(), ForceApproxC1, theTolerance);
             Native.check();
             return r$;
         } catch (Throwable t$) {

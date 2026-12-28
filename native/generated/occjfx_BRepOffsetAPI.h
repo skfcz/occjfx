@@ -64,13 +64,6 @@ OCCJFX_API occ_BRepOffsetAPI_MakePipe* occ_BRepOffsetAPI_MakePipe__new_1(const o
  * C++: BRepOffsetAPI_MakePipe(const TopoDS_Wire & Spine, const TopoDS_Shape & Profile, const GeomFill_Trihedron aMode, const bool ForceApproxC1 = ...)
  */
 OCCJFX_API occ_BRepOffsetAPI_MakePipe* occ_BRepOffsetAPI_MakePipe__new_2(const occ_TopoDS_Wire* Spine, const occ_TopoDS_Shape* Profile, int32_t aMode, bool ForceApproxC1);
-/**
- * Builds a pipe using an explicit surface approximation tolerance.
- * @param[in] theTolerance finite, positive surface approximation tolerance
- * in model units; invalid values raise Standard_ConstructionError.
- * C++: BRepOffsetAPI_MakePipe(const TopoDS_Wire & Spine, const TopoDS_Shape & Profile, const GeomFill_Trihedron aMode, const bool ForceApproxC1, const double theTolerance)
- */
-OCCJFX_API occ_BRepOffsetAPI_MakePipe* occ_BRepOffsetAPI_MakePipe__new_3(const occ_TopoDS_Wire* Spine, const occ_TopoDS_Shape* Profile, int32_t aMode, bool ForceApproxC1, double theTolerance);
 /** Deletes a BRepOffsetAPI_MakePipe (NULL is ignored). */
 OCCJFX_API void occ_BRepOffsetAPI_MakePipe__delete(occ_BRepOffsetAPI_MakePipe* self);
 /**
