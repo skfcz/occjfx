@@ -69,9 +69,19 @@ public record ShaderPreset(String name, String faceVertex, String faceFragment, 
                 OcctShaders.resource("presets/xray_line.fs"), false, true, true);
     }
 
+    /**
+     * Zebra stripes: a striped room reflected by the surface. Dents, bulges and kinks bend or
+     * break the stripes.
+     */
+    public static ShaderPreset zebra() {
+        return new ShaderPreset("Zebra stripes", OcctShaders.resource("occjfx_face.vs"),
+                OcctShaders.resource("presets/zebra_face.fs"), OcctShaders.resource("occjfx_line.vs"),
+                OcctShaders.resource("occjfx_line.fs"), false, false, false);
+    }
+
     /** The built-in presets. */
     public static List<ShaderPreset> builtIn() {
-        return List.of(openCascade(), toon(), neon(), xray());
+        return List.of(openCascade(), toon(), neon(), xray(), zebra());
     }
 
     /** The source of a stage. */

@@ -44,7 +44,8 @@ import java.util.Map;
  * spirit of Shadertoy.
  * <ul>
  * <li>four tabs with the stage sources (face / line, fragment / vertex), started from a
- * {@link ShaderPreset} (OpenCascade look, Toon, Neon glow + shadows, or a file);</li>
+ * {@link ShaderPreset} (OpenCascade look, Toon, Neon glow + shadows, X-ray,
+ * Zebra stripes, or a file);</li>
  * <li>Ctrl+Enter (or "Apply", or "Auto apply" after a short typing pause) compiles the programs
  * at once ({@link OcctViewer#checkShaders}); errors are listed with stage and line, a click
  * jumps there. Programs that do not compile are not used: the view keeps the last working
