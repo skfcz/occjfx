@@ -5,10 +5,10 @@ set -euo pipefail
 cd "$(dirname "$0")"
 source ./env.sh
 export LIBCLANG_DISABLE_CRASH_RECOVERY=1
-if [ ! -f generator/target/occjfx-generator-0.1.1.jar ] || [ "${REBUILD_GENERATOR:-0}" = 1 ]; then
+if [ ! -f generator/target/occjfx-generator-0.1.2.jar ] || [ "${REBUILD_GENERATOR:-0}" = 1 ]; then
   mvn -q -pl generator -am install -DskipTests
 fi
-CP="generator/target/occjfx-generator-0.1.1.jar:$(ls generator/target/lib/*.jar | tr '\n' ':')"
+CP="generator/target/occjfx-generator-0.1.2.jar:$(ls generator/target/lib/*.jar | tr '\n' ':')"
 exec java --enable-native-access=ALL-UNNAMED -cp "$CP" de.cadoculus.occjfx.gen.Generator \
   --config bindings.conf \
   --native-out native/generated \

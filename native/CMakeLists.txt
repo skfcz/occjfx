@@ -5,7 +5,7 @@
 #
 # The generated sources (native/generated) are produced by ../generate.sh.
 cmake_minimum_required(VERSION 3.25)
-project(occjfx_native VERSION 0.1.1 LANGUAGES C CXX)
+project(occjfx_native VERSION 0.1.2 LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
